@@ -1,0 +1,78 @@
+/*
+  Maxpro Land: global theme
+  The only place where colors, fonts, radii and shadows are defined.
+  Change a value here and the whole website follows.
+  Dark mode is activated by <html data-theme="dark"> (see theme-init.js and app.js).
+*/
+
+:root {
+  --bg: #ffffff;
+  --surface: #f1f6fc;
+  --surface-2: #e3edf9;
+  --text: #0d1b2e;
+  --muted: #46566b;
+  --border: #d0dcec;
+
+  --brand: #1666ad;
+  --brand-strong: #0f4c81;
+  --brand-ink: #ffffff;
+  --accent: #1666ad;
+  --accent-soft: #d8e8f8;
+  --focus: #b45309;
+
+  --ok: #116329;
+  --err: #b42318;
+
+  --header-bg: rgb(255 255 255 / 88%);
+  --hero: linear-gradient(135deg, #e3effc 0%, #ffffff 70%);
+  --footer-bg: #0a1b33;
+  --footer-text: #c3d3e6;
+  --footer-head: #8fb7e0;
+  --footer-line: #1c3254;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 12px rgb(15 50 100 / 8%);
+  --shadow-lg: 0 8px 28px rgb(15 50 100 / 18%);
+
+  --header-h: 4.25rem;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a1628;
+  --surface: #10233d;
+  --surface-2: #16304f;
+  --text: #e8f0fb;
+  --muted: #9fb4cf;
+  --border: #1f3a5c;
+
+  --brand: #4da3ee;
+  --brand-strong: #7bbcf5;
+  --brand-ink: #04111f;
+  --accent: #5fb0f5;
+  --accent-soft: #16304f;
+  --focus: #fbbf24;
+
+  --ok: #5fd68a;
+  --err: #ff8a80;
+
+  --header-bg: rgb(10 22 40 / 88%);
+  --hero: linear-gradient(135deg, #0f2a4a 0%, #0a1628 70%);
+  --footer-bg: #06101f;
+  --footer-text: #a9bdd6;
+  --footer-head: #6fa8dc;
+  --footer-line: #16304f;
+
+  --shadow: none;
+  --shadow-lg: 0 8px 28px rgb(0 0 0 / 50%);
+
+  color-scheme: dark;
+}
+
+/* Brand text colors (header.html) */
+:root { --brand-max: #111827; --brand-land: #0866c6; --brand-tag: #64748b; }
+:root[data-theme="dark"] { --brand-max: #e8f0fb; --brand-land: #4da3ee; --brand-tag: #9fb4cf; }
