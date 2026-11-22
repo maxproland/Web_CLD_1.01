@@ -66,11 +66,11 @@
         <label class="sr" for="lang">Language</label>
 
         <div style="
+          position:relative;
           display:inline-flex;
           align-items:center;
-          gap:6px;
+          width:86px;
           min-height:42px;
-          padding:0 9px;
           border:1px solid var(--border);
           border-radius:var(--radius-sm);
           background:var(--surface);
@@ -78,41 +78,24 @@
           box-sizing:border-box;
         ">
 
-          <!-- EMBEDDED GLOBE ICON -->
-          <svg
-            viewBox="0 0 24 24"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            style="flex:none;">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M2 12h20"/>
-            <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
-            <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
-          </svg>
+          <!-- CLIPPED AREA: THE NAVBAR SHOWS ONLY THE SHORT CODE (EN); THE OPEN LIST SHOWS THE FULL NAMES -->
+          <span style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;">
 
-          <!-- NAVBAR SHOWS ONLY THE SHORT CODE (EN); THE OPEN LIST SHOWS THE FULL NAMES -->
-          <span style="display:inline-block;width:1.5em;overflow:hidden;white-space:nowrap;flex:none;">
-
-            <!-- FUNCTIONAL LANGUAGE SELECT -->
+            <!-- FUNCTIONAL LANGUAGE SELECT (THE WHOLE BOX IS CLICKABLE) -->
             <select
               id="lang"
               aria-label="Select language"
               style="
-                width:15em;
-                min-height:38px;
+                display:block;
+                width:12em;
+                height:100%;
                 margin:0;
-                padding:0!important;
+                padding:0 0 0 34px!important;
                 border:0!important;
                 border-radius:0!important;
                 outline:none!important;
                 box-shadow:none!important;
-                background:transparent!important;
+                background:var(--surface)!important;
                 color:var(--text)!important;
                 font:inherit;
                 font-weight:600;
@@ -136,20 +119,39 @@
             </select>
           </span>
 
-          <!-- CHEVRON -->
+          <!-- GLOBE ICON (CLICKS PASS THROUGH TO THE SELECT) -->
           <svg
             viewBox="0 0 24 24"
-            width="14"
-            height="14"
+            width="17"
+            height="17"
             fill="none"
             stroke="currentColor"
-            stroke-width="2.2"
+            stroke-width="1.7"
             stroke-linecap="round"
             stroke-linejoin="round"
             aria-hidden="true"
-            style="flex:none;pointer-events:none;">
-            <path d="M6 9l6 6 6-6"/>
+            style="position:absolute;left:9px;top:50%;margin-top:-8.5px;pointer-events:none;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
+            <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
           </svg>
+
+          <!-- CHEVRON (CLICKS PASS THROUGH TO THE SELECT) -->
+          <span style="position:absolute;top:0;right:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:0 var(--radius-sm) var(--radius-sm) 0;pointer-events:none;">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </span>
         </div>
 
         <!-- THEME TOGGLE -->
