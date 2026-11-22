@@ -17,11 +17,11 @@
       <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;">
         <span class="brand-name"
               style="display:block;font-size:1.1rem;font-weight:700;line-height:1.2;white-space:nowrap;">
-          <span style="color:var(--brand-max);">MAXPRO</span>
-          <span style="color:var(--brand-land);">LAND</span>
+          <span style="color:#111827;">MAXPRO</span>
+          <span style="color:#0866c6;">LAND</span>
         </span>
 
-        <span style="font-size:0.62rem;font-weight:600;letter-spacing:0.12em;color:var(--brand-tag);text-transform:uppercase;white-space:nowrap;">
+        <span style="font-size:0.62rem;font-weight:600;letter-spacing:0.12em;color:#64748b;text-transform:uppercase;white-space:nowrap;">
           CURATED SOLUTIONS
         </span>
       </span>
@@ -52,7 +52,7 @@
           <a href="https://maxprohealth.pages.dev"
              target="_blank" rel="noopener noreferrer">
             Healthcare
-            <span aria-hidden="true" style="color:var(--ok);">&#8599;</span>
+            <span aria-hidden="true" style="color:#16845b;">&#8599;</span>
             <span class="sr">(separate site, opens in a new tab)</span>
           </a>
         </li>
@@ -91,7 +91,6 @@
               <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
             </svg>
 
-            <!-- SHORT LANGUAGE CODE ONLY -->
             <span class="language-current" id="language-current">EN</span>
 
             <!-- DROPDOWN ARROW -->
@@ -109,13 +108,12 @@
             </svg>
           </button>
 
-          <!-- CUSTOM LANGUAGE MENU -->
-          <div
-            class="language-menu"
-            id="language-menu"
-            role="menu"
-            aria-labelledby="language-trigger"
-            hidden>
+          <!-- LANGUAGE DROPDOWN -->
+          <div class="language-menu"
+               id="language-menu"
+               role="menu"
+               aria-labelledby="language-trigger"
+               hidden>
 
             <button type="button" role="menuitemradio"
                     aria-checked="true" data-lang="en">
@@ -180,13 +178,10 @@
           </div>
         </div>
 
-        <!-- DARK / LIGHT MODE -->
-        <button id="theme-toggle"
-                class="btn icon"
-                type="button"
-                aria-pressed="false"
-                aria-label="Toggle color theme"
-                title="Toggle color theme">
+        <!-- DARK / LIGHT TOGGLE -->
+        <button id="theme-toggle" class="btn icon theme-pill"
+                type="button" aria-pressed="false"
+                aria-label="Dark mode">
 
           <span class="i-sun" aria-hidden="true">
             <span class="theme-ico">&#9790;</span>
