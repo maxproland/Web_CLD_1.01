@@ -1,26 +1,148 @@
 
-<div class="language-control"
-     style="display:inline-flex;align-items:center;gap:6px;padding:0 9px;min-height:42px;border:1px solid var(--border);border-radius:10px;background:var(--bg);">
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Maxpro Land home"
+       style="display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;">
 
-  <svg viewBox="0 0 24 24"
-       width="17" height="17"
-       fill="none"
-       stroke="currentColor"
-       stroke-width="1.7"
-       stroke-linecap="round"
-       stroke-linejoin="round"
-       aria-hidden="true">
-    <circle cx="12" cy="12" r="10"/>
-    <path d="M2 12h20"/>
-    <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
-    <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
-  </svg>
+      <img
+        src="/assets/logo-96.png"
+        srcset="/assets/logo-96.png 1x, /assets/logo-192.png 2x"
+        width="44"
+        height="44"
+        alt=""
+        style="border-radius:50%;flex:none;"
+      >
 
-  <select id="lang"
-          aria-describedby="lang-note"
-          style="border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;padding:0 2px;min-height:38px;color:var(--text);">
-    <option value="en" selected>EN</option>
-    <option disabled>ES</option>
-    <option disabled>FR</option>
-  </select>
-</div>
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;">
+        <span class="brand-name"
+              style="display:block;font-size:1.1rem;font-weight:700;line-height:1.2;white-space:nowrap;">
+          <span style="color:var(--brand-max);">MAXPRO</span>
+          <span style="color:var(--brand-land);">LAND</span>
+        </span>
+
+        <span style="font-size:0.62rem;font-weight:600;letter-spacing:0.12em;color:var(--brand-tag);text-transform:uppercase;white-space:nowrap;">
+          CURATED SOLUTIONS
+        </span>
+      </span>
+
+      <span class="sr">home</span>
+    </a>
+
+    <button class="btn icon nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav"
+            aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"
+           aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"
+              fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <nav id="nav" class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/marketplace">Marketplace</a></li>
+        <li><a href="/tools">Our Tools</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li>
+          <a href="https://maxprohealth.pages.dev"
+             target="_blank" rel="noopener noreferrer">
+            Healthcare
+            <span aria-hidden="true"
+                  style="color:var(--ok);">&#8599;</span>
+            <span class="sr">(separate site, opens in a new tab)</span>
+          </a>
+        </li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+
+      <div class="actions">
+
+        <label class="sr" for="lang">Language</label>
+
+        <span
+          style="display:inline-flex;
+                 align-items:center;
+                 justify-content:center;
+                 gap:6px;
+                 min-height:42px;
+                 padding:0 9px;
+                 border:1px solid var(--border);
+                 border-radius:10px;
+                 background:var(--bg);
+                 color:var(--text);
+                 box-sizing:border-box;">
+
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="flex:none;">
+
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
+            <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
+          </svg>
+
+          <select
+            id="lang"
+            aria-describedby="lang-note"
+            style="
+              width:auto!important;
+              min-height:38px;
+              padding:0 2px!important;
+              margin:0;
+              border:0!important;
+              border-radius:0!important;
+              outline:none!important;
+              box-shadow:none!important;
+              background:transparent!important;
+              color:var(--text)!important;
+              font:inherit;
+              cursor:pointer;
+              appearance:auto;
+              -webkit-appearance:auto;
+              box-sizing:border-box;">
+
+            <option value="en" selected>EN</option>
+            <option disabled title="Planned">ES</option>
+            <option disabled title="Planned">FR</option>
+
+          </select>
+        </span>
+
+        <span id="lang-note" class="sr">
+          Only English is currently available.
+          Other languages are planned.
+        </span>
+
+        <button
+          id="theme-toggle"
+          class="btn icon"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle color theme"
+          title="Toggle color theme">
+
+          <span class="i-sun" aria-hidden="true">
+            <span class="theme-ico">&#9790;</span>
+          </span>
+
+          <span class="i-moon" aria-hidden="true">
+            <span class="theme-ico">&#9788;</span>
+          </span>
+
+        </button>
+
+      </div>
+    </nav>
+  </div>
+</header>
