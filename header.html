@@ -48,8 +48,8 @@
         <li>
           <a href="https://maxprohealth.pages.dev"
              target="_blank" rel="noopener noreferrer">
-            Healthcare <span aria-hidden="true"
-              style="color:var(--ok);">&#8599;</span>
+            Healthcare
+            <span aria-hidden="true" style="color:var(--ok);">&#8599;</span>
             <span class="sr">(separate site, opens in a new tab)</span>
           </a>
         </li>
@@ -58,11 +58,30 @@
 
       <div class="actions">
         <label class="sr" for="lang">Language</label>
-        <select id="lang" aria-describedby="lang-note">
-          <option value="en" selected>EN</option>
-          <option disabled title="Planned">ES</option>
-          <option disabled title="Planned">FR</option>
-        </select>
+
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
+            <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
+          </svg>
+
+          <select id="lang" aria-describedby="lang-note">
+            <option value="en" selected>EN</option>
+            <option disabled title="Planned">ES</option>
+            <option disabled title="Planned">FR</option>
+          </select>
+        </span>
 
         <span id="lang-note" class="sr">
           Only English is currently available. Other languages are planned.
