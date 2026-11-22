@@ -1,4 +1,3 @@
-
 <header class="site-header">
   <div class="wrap bar">
 
@@ -97,38 +96,60 @@
             <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
           </svg>
 
-          <!-- FUNCTIONAL LANGUAGE SELECT -->
-          <select
-            id="lang"
-            aria-label="Select language"
-            style="
-              width:auto!important;
-              min-height:38px;
-              margin:0;
-              padding:0 2px!important;
-              border:0!important;
-              border-radius:0!important;
-              outline:none!important;
-              box-shadow:none!important;
-              background:transparent!important;
-              color:var(--text)!important;
-              font:inherit;
-              cursor:pointer;
-              box-sizing:border-box;
-            ">
+          <!-- NAVBAR SHOWS ONLY THE SHORT CODE (EN); THE OPEN LIST SHOWS THE FULL NAMES -->
+          <span style="display:inline-block;width:1.5em;overflow:hidden;white-space:nowrap;flex:none;">
 
-            <option value="en" selected>EN - English</option>
-            <option value="es">ES - Español</option>
-            <option value="ar">AR - العربية</option>
-            <option value="ko">KR - 한국어</option>
-            <option value="ru">RU - Русский</option>
-            <option value="fr">FR - Français</option>
-            <option value="de">DE - Deutsch</option>
-            <option value="pt">PT - Português</option>
-            <option value="ja">JP - 日本語</option>
-            <option value="th">TH - ไทย</option>
+            <!-- FUNCTIONAL LANGUAGE SELECT -->
+            <select
+              id="lang"
+              aria-label="Select language"
+              style="
+                width:15em;
+                min-height:38px;
+                margin:0;
+                padding:0!important;
+                border:0!important;
+                border-radius:0!important;
+                outline:none!important;
+                box-shadow:none!important;
+                background:transparent!important;
+                color:var(--text)!important;
+                font:inherit;
+                font-weight:600;
+                cursor:pointer;
+                box-sizing:border-box;
+                -webkit-appearance:none;
+                appearance:none;
+              ">
 
-          </select>
+              <option value="en" selected>EN - English</option>
+              <option value="es">ES - Español</option>
+              <option value="ar">AR - العربية</option>
+              <option value="ko">KR - 한국어</option>
+              <option value="ru">RU - Русский</option>
+              <option value="fr">FR - Français</option>
+              <option value="de">DE - Deutsch</option>
+              <option value="pt">PT - Português</option>
+              <option value="ja">JP - 日本語</option>
+              <option value="th">TH - ไทย</option>
+
+            </select>
+          </span>
+
+          <!-- CHEVRON -->
+          <svg
+            viewBox="0 0 24 24"
+            width="14"
+            height="14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="flex:none;pointer-events:none;">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
         </div>
 
         <!-- THEME TOGGLE -->
