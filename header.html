@@ -59,24 +59,26 @@
       <div class="actions">
         <label class="sr" for="lang">Language</label>
 
-        <span style="display:inline-flex;align-items:center;gap:6px;">
-          <svg
-            viewBox="0 0 24 24"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true">
+        <span style="display:inline-flex;align-items:center;gap:6px;padding:0 8px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);min-height:44px;">
+
+          <svg viewBox="0 0 24 24"
+               width="17" height="17"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.7"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true"
+               style="flex:none;">
             <circle cx="12" cy="12" r="10"/>
             <path d="M2 12h20"/>
             <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
             <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
           </svg>
 
-          <select id="lang" aria-describedby="lang-note">
+          <select id="lang"
+                  aria-describedby="lang-note"
+                  style="border:0;background:transparent;min-height:40px;padding:0 2px;outline-offset:2px;">
             <option value="en" selected>EN</option>
             <option disabled title="Planned">ES</option>
             <option disabled title="Planned">FR</option>
