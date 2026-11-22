@@ -270,3 +270,41 @@ dl.facts dd { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Language dropdown (header.html) ---------- */
+.lang { position: relative; display: inline-block; }
+.lang-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer; box-sizing: border-box;
+}
+.lang-btn:hover { background: var(--surface-2); }
+.lang-btn:focus-visible,
+.lang-menu button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lang-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 60;
+  min-width: 200px; padding: 6px;
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-lg);
+}
+.lang-menu[hidden] { display: none; }
+.lang-menu button {
+  display: block; width: 100%; padding: 10px 12px; border: 0;
+  border-radius: var(--radius-sm); background: transparent; color: var(--text);
+  font: inherit; font-size: 0.95rem; text-align: left; cursor: pointer;
+}
+.lang-menu button:hover,
+.lang-menu button[aria-selected="true"] { background: var(--accent-soft); color: var(--brand-strong); }
+/* Dark mode: card lifted from the page, soft blue rows clearly visible */
+:root[data-theme="dark"] .lang-menu { background: var(--surface); border-color: var(--surface-2); }
+:root[data-theme="dark"] .lang-menu button:hover,
+:root[data-theme="dark"] .lang-menu button[aria-selected="true"] { background: rgb(77 163 238 / 24%); color: #a9d4fb; }
+.lang-menu button[aria-selected="true"] { font-weight: 600; }
+/* Mobile and tablet: the list opens inside the menu panel */
+@media (max-width: 63.99rem) {
+  .actions { align-items: flex-start; }
+  .lang { display: block; }
+  .lang-menu { position: static; margin-top: 8px; min-width: 0; box-shadow: none; }
+}
