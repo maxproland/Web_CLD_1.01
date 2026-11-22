@@ -99,6 +99,41 @@
       }
     });
 
+    /* Language dropdown: the navbar shows the short code, the list shows the full names. */
+    const langBtn = doc.getElementById('lang-btn');
+    const langMenu = doc.getElementById('lang-menu');
+    const langCode = doc.getElementById('lang-code');
+    if (langBtn && langMenu && langCode) {
+      const langOptions = [...langMenu.querySelectorAll('[role="option"]')];
+      const setLang = (choice) => {
+        langOptions.forEach((option) => option.setAttribute('aria-selected', String(option === choice)));
+        langCode.textContent = choice.dataset.code;
+        try { localStorage.setItem('mxp-lang', choice.dataset.lang); } catch (error) { /* storage blocked */ }
+      };
+      const setLangOpen = (open) => {
+        langMenu.hidden = !open;
+        langBtn.setAttribute('aria-expanded', String(open));
+      };
+
+      let savedLang = null;
+      try { savedLang = localStorage.getItem('mxp-lang'); } catch (error) { /* storage blocked */ }
+      const startLang = langOptions.find((option) => option.dataset.lang === savedLang);
+      if (startLang) setLang(startLang);
+
+      langBtn.addEventListener('click', () => setLangOpen(langMenu.hidden));
+      langMenu.addEventListener('click', (event) => {
+        const choice = event.target.closest('[role="option"]');
+        if (!choice) return;
+        setLang(choice);
+        setLangOpen(false);
+        langBtn.focus();
+      });
+      doc.addEventListener('click', (event) => { if (!event.target.closest('.lang')) setLangOpen(false); });
+      doc.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !langMenu.hidden) { setLangOpen(false); langBtn.focus(); }
+      });
+    }
+
     /* Dark / light toggle. The saved choice is applied earlier by theme-init.js. */
     const themeButton = doc.getElementById('theme-toggle');
     if (themeButton) {
