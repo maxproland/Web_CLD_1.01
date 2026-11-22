@@ -62,46 +62,96 @@
       <!-- NAVIGATION ACTIONS -->
       <div class="actions">
 
-        <!-- LANGUAGE SELECTOR (styled in assets/styles.css, behaviour in assets/app.js) -->
-        <div class="lang">
+        <!-- LANGUAGE SELECTOR -->
+        <label class="sr" for="lang">Language</label>
 
-          <button id="lang-btn" class="lang-btn" type="button"
-                  aria-haspopup="listbox" aria-expanded="false"
-                  aria-controls="lang-menu" aria-label="Select language">
+        <div style="
+          position:relative;
+          display:inline-flex;
+          align-items:center;
+          width:86px;
+          min-height:42px;
+          border:1px solid var(--border);
+          border-radius:var(--radius-sm);
+          background:var(--surface);
+          color:var(--text);
+          box-sizing:border-box;
+        ">
 
-            <!-- EMBEDDED GLOBE ICON -->
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none"
-                 stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-                 stroke-linejoin="round" aria-hidden="true" style="flex:none;">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M2 12h20"/>
-              <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
-              <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
-            </svg>
+          <!-- CLIPPED AREA: THE NAVBAR SHOWS ONLY THE SHORT CODE (EN); THE OPEN LIST SHOWS THE FULL NAMES -->
+          <span style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;">
 
-            <!-- NAVBAR SHOWS ONLY THE SHORT CODE -->
-            <span id="lang-code">EN</span>
+            <!-- FUNCTIONAL LANGUAGE SELECT (THE WHOLE BOX IS CLICKABLE) -->
+            <select
+              id="lang"
+              aria-label="Select language"
+              style="
+                display:block;
+                width:12em;
+                height:100%;
+                margin:0;
+                padding:0 0 0 34px!important;
+                border:0!important;
+                border-radius:0!important;
+                outline:none!important;
+                box-shadow:none!important;
+                background:var(--surface)!important;
+                color:var(--text)!important;
+                font:inherit;
+                font-weight:600;
+                cursor:pointer;
+                box-sizing:border-box;
+                -webkit-appearance:none;
+                appearance:none;
+              ">
 
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none"
-                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                 stroke-linejoin="round" aria-hidden="true" style="flex:none;">
+              <option value="en" selected>EN - English</option>
+              <option value="es">ES - Español</option>
+              <option value="ar">AR - العربية</option>
+              <option value="ko">KR - 한국어</option>
+              <option value="ru">RU - Русский</option>
+              <option value="fr">FR - Français</option>
+              <option value="de">DE - Deutsch</option>
+              <option value="pt">PT - Português</option>
+              <option value="ja">JP - 日本語</option>
+              <option value="th">TH - ไทย</option>
+
+            </select>
+          </span>
+
+          <!-- GLOBE ICON (CLICKS PASS THROUGH TO THE SELECT) -->
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="position:absolute;left:9px;top:50%;margin-top:-8.5px;pointer-events:none;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
+            <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
+          </svg>
+
+          <!-- CHEVRON (CLICKS PASS THROUGH TO THE SELECT) -->
+          <span style="position:absolute;top:0;right:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:0 var(--radius-sm) var(--radius-sm) 0;pointer-events:none;">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
               <path d="M6 9l6 6 6-6"/>
             </svg>
-          </button>
-
-          <!-- DROPDOWN LIST: FULL LANGUAGE NAMES -->
-          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Language" hidden>
-            <button type="button" role="option" aria-selected="true" data-lang="en" data-code="EN">EN - English</button>
-            <button type="button" role="option" aria-selected="false" data-lang="es" data-code="ES">ES - Español</button>
-            <button type="button" role="option" aria-selected="false" data-lang="ar" data-code="AR">AR - العربية</button>
-            <button type="button" role="option" aria-selected="false" data-lang="ko" data-code="KR">KR - 한국어</button>
-            <button type="button" role="option" aria-selected="false" data-lang="ru" data-code="RU">RU - Русский</button>
-            <button type="button" role="option" aria-selected="false" data-lang="fr" data-code="FR">FR - Français</button>
-            <button type="button" role="option" aria-selected="false" data-lang="de" data-code="DE">DE - Deutsch</button>
-            <button type="button" role="option" aria-selected="false" data-lang="pt" data-code="PT">PT - Português</button>
-            <button type="button" role="option" aria-selected="false" data-lang="ja" data-code="JP">JP - 日本語</button>
-            <button type="button" role="option" aria-selected="false" data-lang="th" data-code="TH">TH - ไทย</button>
-          </div>
+          </span>
         </div>
 
         <!-- THEME TOGGLE -->
