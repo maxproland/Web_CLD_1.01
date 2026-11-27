@@ -99,39 +99,221 @@
       }
     });
 
-    /* Language dropdown: the navbar shows the short code, the list shows the full names. */
-    const langBtn = doc.getElementById('lang-btn');
-    const langMenu = doc.getElementById('lang-menu');
-    const langCode = doc.getElementById('lang-code');
-    if (langBtn && langMenu && langCode) {
-      const langOptions = [...langMenu.querySelectorAll('[role="option"]')];
-      const setLang = (choice) => {
-        langOptions.forEach((option) => option.setAttribute('aria-selected', String(option === choice)));
-        langCode.textContent = choice.dataset.code;
-        try { localStorage.setItem('mxp-lang', choice.dataset.lang); } catch (error) { /* storage blocked */ }
+    /* Language: auto-translation (Chrome Translator API, Google Translate fallback). */
+    const langSelect = doc.getElementById('lang');
+    if (langSelect) {
+      const LANGS = ['en', 'es', 'ar', 'ko', 'ru', 'fr', 'de', 'pt', 'ja', 'th'];
+      const SKIP_TAGS = /^(SCRIPT|STYLE|NOSCRIPT|SELECT|OPTION|CODE|PRE|TEXTAREA|SVG)$/i;
+      const store = {
+        get: (key) => { try { return localStorage.getItem(key); } catch (error) { return null; } },
+        set: (key, value) => { try { localStorage.setItem(key, value); } catch (error) { /* storage blocked */ } },
       };
-      const setLangOpen = (open) => {
-        langMenu.hidden = !open;
-        langBtn.setAttribute('aria-expanded', String(open));
+      const originals = new Map();
+      const translators = {};
+      let run = 0;
+      let current = 'en';
+      let engine = null; /* null | 'browser' | 'google' */
+      let googleLoad = null;
+      let topUpTimer = null;
+
+      const setDir = (code) => { root.lang = code; root.dir = code === 'ar' ? 'rtl' : 'ltr'; };
+      const setLoading = (on) => {
+        langSelect.classList.toggle('is-loading', on);
+        langSelect.setAttribute('aria-busy', String(on));
       };
 
-      let savedLang = null;
-      try { savedLang = localStorage.getItem('mxp-lang'); } catch (error) { /* storage blocked */ }
-      const startLang = langOptions.find((option) => option.dataset.lang === savedLang);
-      if (startLang) setLang(startLang);
+      /* Engine 1: Chrome built-in Translator API */
+      async function getTranslator(code) {
+        if (!('Translator' in window)) throw new Error('Translator API unavailable');
+        if (translators[code]) return translators[code];
+        const availability = await window.Translator.availability({ sourceLanguage: 'en', targetLanguage: code });
+        if (availability === 'unavailable') throw new Error('Language unavailable');
+        translators[code] = await window.Translator.create({ sourceLanguage: 'en', targetLanguage: code });
+        return translators[code];
+      }
 
-      langBtn.addEventListener('click', () => setLangOpen(langMenu.hidden));
-      langMenu.addEventListener('click', (event) => {
-        const choice = event.target.closest('[role="option"]');
-        if (!choice) return;
-        setLang(choice);
-        setLangOpen(false);
-        langBtn.focus();
-      });
-      doc.addEventListener('click', (event) => { if (!event.target.closest('.lang')) setLangOpen(false); });
-      doc.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !langMenu.hidden) { setLangOpen(false); langBtn.focus(); }
-      });
+      function collectNodes() {
+        const nodes = [];
+        const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const parent = node.parentElement;
+          const text = node.nodeValue.trim();
+          if (!parent || !text || originals.has(node)) continue;
+          if (SKIP_TAGS.test(parent.tagName)) continue;
+          if (parent.closest('[translate="no"], .notranslate, .brand, #lang, .goog-te-banner-frame')) continue;
+          if (/^[\d\s\W]+$/.test(text)) continue;
+          nodes.push(node);
+        }
+        return nodes;
+      }
+
+      async function translateNodes(nodes, translator, id) {
+        for (let i = 0; i < nodes.length; i += 8) {
+          if (id !== run) return;
+          await Promise.all(nodes.slice(i, i + 8).map(async (node) => {
+            if (!node.isConnected) return;
+            if (!originals.has(node)) originals.set(node, node.nodeValue);
+            const original = originals.get(node);
+            try {
+              const translated = await translator.translate(original.trim());
+              if (id === run && node.isConnected) {
+                node.nodeValue = original.replace(original.trim(), () => translated);
+              }
+            } catch (error) { /* skip this node */ }
+          }));
+        }
+      }
+
+      async function translateWithBrowser(code) {
+        const translator = await getTranslator(code);
+        const id = ++run;
+        current = code;
+        const nodes = [...originals.keys()].filter((node) => node.isConnected).concat(collectNodes());
+        await translateNodes(nodes, translator, id);
+        if (id === run) setDir(code);
+      }
+
+      /* Engine 2: Google Translate (hidden widget, works on every browser) */
+      function setGoogleCookie(code) {
+        const host = location.hostname;
+        const expired = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+        try {
+          if (code && code !== 'en') {
+            doc.cookie = 'googtrans=/en/' + code + ';path=/;max-age=31536000;SameSite=Lax';
+          } else {
+            doc.cookie = expired;
+            doc.cookie = expired + ';domain=' + host;
+            doc.cookie = expired + ';domain=.' + host;
+          }
+        } catch (error) { /* cookies blocked */ }
+      }
+
+      function loadGoogle() {
+        if (googleLoad) return googleLoad;
+        googleLoad = new Promise((resolve, reject) => {
+          let settled = false;
+          const fail = (message) => {
+            if (settled) return;
+            settled = true;
+            googleLoad = null;
+            reject(new Error(message));
+          };
+          if (!doc.getElementById('mxpGoogleTranslate')) {
+            doc.body.append(el('div', { id: 'mxpGoogleTranslate', class: 'mxp-gt-host notranslate', translate: 'no', 'aria-hidden': 'true' }));
+          }
+          window.mxpGoogleInit = () => {
+            try {
+              new window.google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: LANGS.filter((code) => code !== 'en').join(','),
+                autoDisplay: false,
+              }, 'mxpGoogleTranslate');
+              settled = true;
+              resolve();
+            } catch (error) { fail('Google Translate init failed'); }
+          };
+          const script = doc.createElement('script');
+          script.src = 'https://translate.google.com/translate_a/element.js?cb=mxpGoogleInit';
+          script.async = true;
+          script.onerror = () => fail('Google Translate load failed');
+          doc.head.append(script);
+          setTimeout(() => fail('Google Translate timed out'), 12000);
+        });
+        return googleLoad;
+      }
+
+      function waitForCombo() {
+        return new Promise((resolve, reject) => {
+          let tries = 0;
+          (function check() {
+            const combo = doc.querySelector('#mxpGoogleTranslate select.goog-te-combo');
+            if (combo && combo.options.length > 1) return resolve(combo);
+            if (++tries > 100) return reject(new Error('Google combo not ready'));
+            setTimeout(check, 100);
+          })();
+        });
+      }
+
+      async function translateWithGoogle(code) {
+        await loadGoogle();
+        const combo = await waitForCombo();
+        setGoogleCookie(code);
+        combo.value = code;
+        combo.dispatchEvent(new Event('change'));
+        current = code;
+        setDir(code);
+      }
+
+      /* Selection flow */
+      function restartWithGoogle(code) {
+        store.set('mxp-lang', code);
+        setGoogleCookie(code);
+        location.reload();
+      }
+
+      async function selectLanguage(code) {
+        if (!LANGS.includes(code)) return;
+        langSelect.value = code;
+        store.set('mxp-lang', code);
+
+        if (code === 'en') {
+          current = 'en';
+          run++;
+          setGoogleCookie('en');
+          location.reload();
+          return;
+        }
+
+        setLoading(true);
+        try {
+          if (engine !== 'google' && 'Translator' in window) {
+            try {
+              await translateWithBrowser(code);
+              engine = 'browser';
+              return;
+            } catch (error) {
+              if (engine === 'browser') { restartWithGoogle(code); return; }
+            }
+          }
+          if (engine === 'browser') { restartWithGoogle(code); return; }
+          await translateWithGoogle(code);
+          engine = 'google';
+        } catch (error) {
+          store.set('mxp-lang', 'en');
+          setGoogleCookie('en');
+          langSelect.value = 'en';
+          alert('Translation could not be loaded. Please check your connection and try again.');
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      langSelect.addEventListener('change', () => selectLanguage(langSelect.value));
+
+      /* Translate content added later (footer, products): built-in engine only, Google handles its own. */
+      new MutationObserver(() => {
+        if (engine !== 'browser' || current === 'en' || !translators[current]) return;
+        clearTimeout(topUpTimer);
+        topUpTimer = setTimeout(() => {
+          const nodes = collectNodes();
+          if (nodes.length) translateNodes(nodes, translators[current], run);
+        }, 400);
+      }).observe(doc.body, { childList: true, subtree: true });
+
+      /* Restore the saved language on every page. */
+      const saved = store.get('mxp-lang');
+      if (saved && LANGS.includes(saved)) {
+        langSelect.value = saved;
+        if (saved !== 'en') {
+          setTimeout(async () => {
+            if ('Translator' in window) {
+              try { await translateWithBrowser(saved); engine = 'browser'; return; } catch (error) { /* fall through */ }
+            }
+            try { await translateWithGoogle(saved); engine = 'google'; } catch (error) { /* stay in English */ }
+          }, 1200);
+        }
+      }
     }
 
     /* Dark / light toggle. The saved choice is applied earlier by theme-init.js. */
