@@ -308,3 +308,14 @@ dl.facts dd { margin: 0; }
   .lang { display: block; }
   .lang-menu { position: static; margin-top: 8px; min-width: 0; box-shadow: none; }
 }
+/* Auto-translation: hide the Google Translate widget UI, only the Maxpro language menu is visible */
+.mxp-gt-host { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+iframe.skiptranslate,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-te-spinner-pos { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+body { top: 0 !important; }
+#lang.is-loading { opacity: 0.6; cursor: progress; }
