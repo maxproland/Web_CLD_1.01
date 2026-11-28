@@ -287,6 +287,149 @@ label {
 .banner h2 { margin: 0 0 0.3rem; font-size: 1.25rem; }
 .banner p { margin: 0; }
 
+/* ---------- Healthcare banner: green identity ---------- */
+.healthcare-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem;
+  background: #edf8f0;
+  border: 1px solid #c5e5ce;
+  border-radius: var(--radius);
+  color: #245b37;
+}
+
+.healthcare-banner h2 {
+  margin: 0 0 0.5rem;
+  color: #245b37;
+}
+
+.healthcare-banner p {
+  margin: 0;
+  color: #426c50;
+}
+
+.healthcare-banner .eyebrow {
+  margin-bottom: 0.5rem;
+  color: #398451;
+}
+
+.healthcare-banner .btn.primary {
+  background: #287b45;
+  border-color: #287b45;
+  color: #ffffff;
+}
+
+.healthcare-banner .btn.primary:hover {
+  background: #1e6538;
+  border-color: #1e6538;
+  filter: none;
+}
+
+/* Dark theme healthcare banner */
+:root[data-theme="dark"] .healthcare-banner {
+  background: #244a35;
+  border-color: #4e8962;
+  color: #e8f7ec;
+}
+
+:root[data-theme="dark"] .healthcare-banner h2 {
+  color: #e8f7ec;
+}
+
+:root[data-theme="dark"] .healthcare-banner p {
+  color: #c7e5d0;
+}
+
+:root[data-theme="dark"] .healthcare-banner .eyebrow {
+  color: #9bd4aa;
+}
+
+:root[data-theme="dark"] .healthcare-banner .btn.primary {
+  background: #347c4c;
+  border-color: #73b886;
+  color: #ffffff;
+}
+
+/* ---------- Home hero: two-column layout ---------- */
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+.hero-main > .eyebrow {
+  margin-top: 28px;
+  margin-bottom: 0.5rem;
+}
+
+.hero-main h1 {
+  margin-top: 0;
+}
+
+.hero-about {
+  min-width: 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero-about > .eyebrow {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.hero-about h2 {
+  margin: 0 0 0.75rem;
+}
+
+.hero-about p {
+  margin: 0.55rem 0;
+  line-height: 1.55;
+}
+
+.hero-about .hero-about-intro {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (min-width: 64rem) {
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 50rem) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .hero-main > .eyebrow {
+    margin-top: 0;
+  }
+
+  .hero-about {
+    padding: 1.25rem;
+  }
+
+  .healthcare-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+}
+
 .toc {
   padding: 0.6rem 1.4rem; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -456,6 +599,12 @@ body { top: 0 !important; }
   background: #f8fafd;
 }
 
+/* LIGHT MODE HERO ABOUT CARD */
+:root:not([data-theme="dark"]) .hero-about {
+  background: #f8fafd;
+  border-color: #c4d5e8;
+}
+
 /* DARK MODE */
 :root[data-theme="dark"] body {
   background: #496584;
@@ -505,6 +654,12 @@ body { top: 0 !important; }
 :root[data-theme="dark"] .banner,
 :root[data-theme="dark"] .toc,
 :root[data-theme="dark"] .notice {
+  background: #607e9e;
+  border-color: #9bb2ca;
+}
+
+/* DARK MODE HERO ABOUT CARD */
+:root[data-theme="dark"] .hero-about {
   background: #607e9e;
   border-color: #9bb2ca;
 }
