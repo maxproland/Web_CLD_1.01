@@ -1,20 +1,20 @@
 /*
   Maxpro Land — Global Theme
-  Background visibility and color system.
-  Preserves existing layouts, components and functionality.
+  Background-only visual refinement.
+  Existing layouts, components and functionality preserved.
 */
 
 :root {
   /* LIGHT MODE */
-  --bg: #f3f6fb;
-  --surface: #eaf0f8;
-  --surface-2: #dce7f4;
-  --text: #142943;
-  --muted: #536780;
-  --border: #c6d5e7;
+  --bg: #edf2f8;
+  --surface: #f7f9fc;
+  --surface-2: #e1eaf5;
+  --text: #0d1b2e;
+  --muted: #465a73;
+  --border: #c3d2e4;
 
   --brand: #1666ad;
-  --brand-strong: #104e85;
+  --brand-strong: #0f4c81;
   --brand-ink: #ffffff;
   --accent: #1666ad;
   --accent-soft: #dceafa;
@@ -23,18 +23,22 @@
   --ok: #116329;
   --err: #b42318;
 
-  --header-bg: rgb(243 246 251 / 96%);
-  --hero: linear-gradient(135deg, #e2ecf8 0%, #f3f6fb 75%);
+  /* Clearly separated header */
+  --header-bg: #dce8f5;
 
-  --footer-bg: #102b49;
-  --footer-text: #d1dfef;
-  --footer-head: #91bce8;
-  --footer-line: #294765;
+  /* Soft blue hero */
+  --hero: linear-gradient(135deg, #d9e7f7 0%, #edf2f8 100%);
+
+  /* Distinct footer */
+  --footer-bg: #173b61;
+  --footer-text: #e0eaf5;
+  --footer-head: #a9d2fa;
+  --footer-line: #426487;
 
   --radius: 14px;
   --radius-sm: 10px;
 
-  --shadow: 0 2px 12px rgb(15 50 100 / 8%);
+  --shadow: 0 2px 12px rgb(15 50 100 / 9%);
   --shadow-lg: 0 8px 28px rgb(15 50 100 / 16%);
 
   --header-h: 4.25rem;
@@ -44,105 +48,66 @@
   color-scheme: light;
 }
 
-/* ==================================================
-   DARK MODE — LIGHTER BLUE COLOR SYSTEM
-   ================================================== */
+/* =====================================================
+   DARK MODE — LIGHTER BLUE, CLEAR SECTION SEPARATION
+   ===================================================== */
 
 :root[data-theme="dark"] {
-  /* Main page background */
-  --bg: #172d49;
 
-  /* Cards and individual content sections */
-  --surface: #223e5f;
-  --surface-2: #2d4c70;
+  /* Main page: medium blue, NOT nearly black */
+  --bg: #304966;
 
-  /* Text visibility */
-  --text: #f0f5fc;
-  --muted: #c0d0e3;
+  /* Cards and content areas */
+  --surface: #405f80;
+  --surface-2: #506f90;
 
-  /* Section separation */
-  --border: #466586;
+  /* Text */
+  --text: #f5f8fd;
+  --muted: #d3dfed;
 
-  /* Brand colors */
-  --brand: #69b5fa;
-  --brand-strong: #8ac8ff;
-  --brand-ink: #10243b;
+  /* Visible boundaries */
+  --border: #7893b0;
 
-  --accent: #82c4ff;
-  --accent-soft: #304f73;
-  --focus: #ffd166;
+  /* Brand */
+  --brand: #91caff;
+  --brand-strong: #b0dcff;
+  --brand-ink: #17334f;
 
-  /* Status colors */
-  --ok: #82e6a5;
-  --err: #ff9999;
+  --accent: #a5d5ff;
+  --accent-soft: #506f90;
+  --focus: #ffe09a;
 
-  /* Header */
-  --header-bg: rgb(19 42 68 / 97%);
+  /* Status */
+  --ok: #a2edba;
+  --err: #ffb0aa;
 
-  /* Hero section */
+  /* HEADER: visibly different from page */
+  --header-bg: #203c59;
+
+  /* HERO: lighter blue section */
   --hero: linear-gradient(
     135deg,
-    #29496d 0%,
-    #203c5c 55%,
-    #172d49 100%
+    #506f90 0%,
+    #405f80 55%,
+    #304966 100%
   );
 
-  /* Footer */
-  --footer-bg: #10243b;
-  --footer-text: #d0deef;
-  --footer-head: #91c9ff;
-  --footer-line: #385777;
+  /* FOOTER: separate, deeper blue section */
+  --footer-bg: #192f49;
+  --footer-text: #e0eaf5;
+  --footer-head: #a9d7ff;
+  --footer-line: #526d89;
 
-  /* Shadows */
-  --shadow: 0 3px 12px rgb(0 0 0 / 15%);
-  --shadow-lg: 0 8px 28px rgb(0 0 0 / 25%);
+  /* Visible depth */
+  --shadow: 0 3px 12px rgb(0 0 0 / 16%);
+  --shadow-lg: 0 8px 28px rgb(0 0 0 / 24%);
 
   color-scheme: dark;
 }
 
-/* ==================================================
-   DARK MODE — FORM FIELD VISIBILITY
-   ================================================== */
-
-/* Contact form, search fields and other inputs */
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea {
-  color: #f0f5fc;
-  background-color: #2a486b;
-  border-color: #6283a7;
-}
-
-/* Input focus */
-:root[data-theme="dark"] input:focus,
-:root[data-theme="dark"] select:focus,
-:root[data-theme="dark"] textarea:focus {
-  background-color: #304f73;
-  border-color: #91caff;
-  outline-color: #91caff;
-}
-
-/* Placeholder visibility */
-:root[data-theme="dark"] input::placeholder,
-:root[data-theme="dark"] textarea::placeholder {
-  color: #c0d0e3;
-  opacity: 1;
-}
-
-/* Select dropdown visibility */
-:root[data-theme="dark"] select option {
-  color: #f0f5fc;
-  background-color: #2a486b;
-}
-
-/* Checkbox visibility */
-:root[data-theme="dark"] input[type="checkbox"] {
-  accent-color: #82c4ff;
-}
-
-/* ==================================================
-   BRAND TEXT COLORS
-   ================================================== */
+/* =====================================================
+   BRAND COLORS
+   ===================================================== */
 
 :root {
   --brand-max: #111827;
@@ -151,7 +116,7 @@
 }
 
 :root[data-theme="dark"] {
-  --brand-max: #f0f5fc;
-  --brand-land: #82c4ff;
-  --brand-tag: #c0d0e3;
+  --brand-max: #f5f8fd;
+  --brand-land: #a5d5ff;
+  --brand-tag: #d3dfed;
 }
