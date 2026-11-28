@@ -4,7 +4,7 @@
 
     <!-- BRAND -->
     <a class="brand notranslate" translate="no" href="/" aria-label="Maxpro Land home"
-       style="display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;">
+       style="display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;direction:ltr;unicode-bidi:isolate;">
 
       <img
         src="/assets/logo-96.png"
@@ -70,6 +70,8 @@
           position:relative;
           display:inline-flex;
           align-items:center;
+          direction:ltr;
+          unicode-bidi:isolate;
           width:86px;
           min-height:42px;
           border:1px solid var(--border);
@@ -79,10 +81,18 @@
           box-sizing:border-box;
         ">
 
-          <!-- CLIPPED AREA -->
-          <span style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;">
+          <span style="
+            position:absolute;
+            top:0;
+            left:0;
+            right:0;
+            bottom:0;
+            overflow:hidden;
+            border-radius:inherit;
+            direction:ltr;
+            unicode-bidi:isolate;
+          ">
 
-            <!-- FUNCTIONAL LANGUAGE SELECT -->
             <select
               id="lang"
               class="notranslate"
@@ -90,6 +100,9 @@
               aria-label="Select language"
               style="
                 display:block;
+                direction:ltr!important;
+                unicode-bidi:isolate;
+                text-align:left;
                 width:12em;
                 height:100%;
                 margin:0;
