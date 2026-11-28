@@ -1,39 +1,41 @@
 /*
-  Maxpro Land: global theme
-  The only place where colors, fonts, radii and shadows are defined.
-  Change a value here and the whole website follows.
-  Dark mode is activated by <html data-theme="dark"> (see theme-init.js and app.js).
+  Maxpro Land — Global Theme
+  Background visibility and color system.
+  Preserves existing layouts, components and functionality.
 */
 
 :root {
-  --bg: #ffffff;
-  --surface: #f1f6fc;
-  --surface-2: #e3edf9;
-  --text: #0d1b2e;
-  --muted: #46566b;
-  --border: #d0dcec;
+  /* LIGHT MODE */
+  --bg: #f3f6fb;
+  --surface: #eaf0f8;
+  --surface-2: #dce7f4;
+  --text: #142943;
+  --muted: #536780;
+  --border: #c6d5e7;
 
   --brand: #1666ad;
-  --brand-strong: #0f4c81;
+  --brand-strong: #104e85;
   --brand-ink: #ffffff;
   --accent: #1666ad;
-  --accent-soft: #d8e8f8;
+  --accent-soft: #dceafa;
   --focus: #b45309;
 
   --ok: #116329;
   --err: #b42318;
 
-  --header-bg: rgb(255 255 255 / 88%);
-  --hero: linear-gradient(135deg, #e3effc 0%, #ffffff 70%);
-  --footer-bg: #0a1b33;
-  --footer-text: #c3d3e6;
-  --footer-head: #8fb7e0;
-  --footer-line: #1c3254;
+  --header-bg: rgb(243 246 251 / 96%);
+  --hero: linear-gradient(135deg, #e2ecf8 0%, #f3f6fb 75%);
+
+  --footer-bg: #102b49;
+  --footer-text: #d1dfef;
+  --footer-head: #91bce8;
+  --footer-line: #294765;
 
   --radius: 14px;
   --radius-sm: 10px;
+
   --shadow: 0 2px 12px rgb(15 50 100 / 8%);
-  --shadow-lg: 0 8px 28px rgb(15 50 100 / 18%);
+  --shadow-lg: 0 8px 28px rgb(15 50 100 / 16%);
 
   --header-h: 4.25rem;
 
@@ -42,37 +44,114 @@
   color-scheme: light;
 }
 
+/* ==================================================
+   DARK MODE — LIGHTER BLUE COLOR SYSTEM
+   ================================================== */
+
 :root[data-theme="dark"] {
-  --bg: #0a1628;
-  --surface: #10233d;
-  --surface-2: #16304f;
-  --text: #e8f0fb;
-  --muted: #9fb4cf;
-  --border: #1f3a5c;
+  /* Main page background */
+  --bg: #172d49;
 
-  --brand: #4da3ee;
-  --brand-strong: #7bbcf5;
-  --brand-ink: #04111f;
-  --accent: #5fb0f5;
-  --accent-soft: #16304f;
-  --focus: #fbbf24;
+  /* Cards and individual content sections */
+  --surface: #223e5f;
+  --surface-2: #2d4c70;
 
-  --ok: #5fd68a;
-  --err: #ff8a80;
+  /* Text visibility */
+  --text: #f0f5fc;
+  --muted: #c0d0e3;
 
-  --header-bg: rgb(10 22 40 / 88%);
-  --hero: linear-gradient(135deg, #0f2a4a 0%, #0a1628 70%);
-  --footer-bg: #06101f;
-  --footer-text: #a9bdd6;
-  --footer-head: #6fa8dc;
-  --footer-line: #16304f;
+  /* Section separation */
+  --border: #466586;
 
-  --shadow: none;
-  --shadow-lg: 0 8px 28px rgb(0 0 0 / 50%);
+  /* Brand colors */
+  --brand: #69b5fa;
+  --brand-strong: #8ac8ff;
+  --brand-ink: #10243b;
+
+  --accent: #82c4ff;
+  --accent-soft: #304f73;
+  --focus: #ffd166;
+
+  /* Status colors */
+  --ok: #82e6a5;
+  --err: #ff9999;
+
+  /* Header */
+  --header-bg: rgb(19 42 68 / 97%);
+
+  /* Hero section */
+  --hero: linear-gradient(
+    135deg,
+    #29496d 0%,
+    #203c5c 55%,
+    #172d49 100%
+  );
+
+  /* Footer */
+  --footer-bg: #10243b;
+  --footer-text: #d0deef;
+  --footer-head: #91c9ff;
+  --footer-line: #385777;
+
+  /* Shadows */
+  --shadow: 0 3px 12px rgb(0 0 0 / 15%);
+  --shadow-lg: 0 8px 28px rgb(0 0 0 / 25%);
 
   color-scheme: dark;
 }
 
-/* Brand text colors (header.html) */
-:root { --brand-max: #111827; --brand-land: #0866c6; --brand-tag: #64748b; }
-:root[data-theme="dark"] { --brand-max: #e8f0fb; --brand-land: #4da3ee; --brand-tag: #9fb4cf; }
+/* ==================================================
+   DARK MODE — FORM FIELD VISIBILITY
+   ================================================== */
+
+/* Contact form, search fields and other inputs */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea {
+  color: #f0f5fc;
+  background-color: #2a486b;
+  border-color: #6283a7;
+}
+
+/* Input focus */
+:root[data-theme="dark"] input:focus,
+:root[data-theme="dark"] select:focus,
+:root[data-theme="dark"] textarea:focus {
+  background-color: #304f73;
+  border-color: #91caff;
+  outline-color: #91caff;
+}
+
+/* Placeholder visibility */
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #c0d0e3;
+  opacity: 1;
+}
+
+/* Select dropdown visibility */
+:root[data-theme="dark"] select option {
+  color: #f0f5fc;
+  background-color: #2a486b;
+}
+
+/* Checkbox visibility */
+:root[data-theme="dark"] input[type="checkbox"] {
+  accent-color: #82c4ff;
+}
+
+/* ==================================================
+   BRAND TEXT COLORS
+   ================================================== */
+
+:root {
+  --brand-max: #111827;
+  --brand-land: #0866c6;
+  --brand-tag: #64748b;
+}
+
+:root[data-theme="dark"] {
+  --brand-max: #f0f5fc;
+  --brand-land: #82c4ff;
+  --brand-tag: #c0d0e3;
+}
