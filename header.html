@@ -1,8 +1,9 @@
+
 <header class="site-header">
   <div class="wrap bar">
 
     <!-- BRAND -->
-    <a class="brand" href="/" aria-label="Maxpro Land home"
+    <a class="brand notranslate" translate="no" href="/" aria-label="Maxpro Land home"
        style="display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;">
 
       <img
@@ -65,7 +66,7 @@
         <!-- LANGUAGE SELECTOR -->
         <label class="sr" for="lang">Language</label>
 
-        <div style="
+        <div class="notranslate" translate="no" style="
           position:relative;
           display:inline-flex;
           align-items:center;
@@ -78,12 +79,14 @@
           box-sizing:border-box;
         ">
 
-          <!-- CLIPPED AREA: THE NAVBAR SHOWS ONLY THE SHORT CODE (EN); THE OPEN LIST SHOWS THE FULL NAMES -->
+          <!-- CLIPPED AREA -->
           <span style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;border-radius:inherit;">
 
-            <!-- FUNCTIONAL LANGUAGE SELECT (THE WHOLE BOX IS CLICKABLE) -->
+            <!-- FUNCTIONAL LANGUAGE SELECT -->
             <select
               id="lang"
+              class="notranslate"
+              translate="no"
               aria-label="Select language"
               style="
                 display:block;
@@ -119,7 +122,7 @@
             </select>
           </span>
 
-          <!-- GLOBE ICON (CLICKS PASS THROUGH TO THE SELECT) -->
+          <!-- GLOBE ICON -->
           <svg
             viewBox="0 0 24 24"
             width="17"
@@ -137,7 +140,7 @@
             <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
           </svg>
 
-          <!-- CHEVRON (CLICKS PASS THROUGH TO THE SELECT) -->
+          <!-- CHEVRON -->
           <span style="position:absolute;top:0;right:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:0 var(--radius-sm) var(--radius-sm) 0;pointer-events:none;">
             <svg
               viewBox="0 0 24 24"
