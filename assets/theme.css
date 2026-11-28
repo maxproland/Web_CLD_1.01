@@ -1,35 +1,32 @@
+
 /*
-  Maxpro Land — Global Theme
-  Background-only visual refinement.
-  Existing layouts, components and functionality preserved.
+  Maxpro Land: global theme
+  Background visibility refinement.
+  Existing layout, typography, components and functionality preserved.
 */
 
 :root {
   /* LIGHT MODE */
-  --bg: #edf2f8;
-  --surface: #f7f9fc;
-  --surface-2: #e1eaf5;
+  --bg: #eaf0f7;
+  --surface: #f8fafd;
+  --surface-2: #dce7f3;
   --text: #0d1b2e;
-  --muted: #465a73;
-  --border: #c3d2e4;
+  --muted: #46566b;
+  --border: #bdcfe2;
 
   --brand: #1666ad;
   --brand-strong: #0f4c81;
   --brand-ink: #ffffff;
   --accent: #1666ad;
-  --accent-soft: #dceafa;
+  --accent-soft: #d8e8f8;
   --focus: #b45309;
 
   --ok: #116329;
   --err: #b42318;
 
-  /* Clearly separated header */
-  --header-bg: #dce8f5;
+  --header-bg: #d5e3f2;
+  --hero: linear-gradient(135deg, #d7e6f7 0%, #eaf0f7 100%);
 
-  /* Soft blue hero */
-  --hero: linear-gradient(135deg, #d9e7f7 0%, #edf2f8 100%);
-
-  /* Distinct footer */
   --footer-bg: #173b61;
   --footer-text: #e0eaf5;
   --footer-head: #a9d2fa;
@@ -37,78 +34,64 @@
 
   --radius: 14px;
   --radius-sm: 10px;
-
   --shadow: 0 2px 12px rgb(15 50 100 / 9%);
   --shadow-lg: 0 8px 28px rgb(15 50 100 / 16%);
 
   --header-h: 4.25rem;
-
   --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   color-scheme: light;
 }
 
-/* =====================================================
-   DARK MODE — LIGHTER BLUE, CLEAR SECTION SEPARATION
-   ===================================================== */
-
+/* DARK MODE */
 :root[data-theme="dark"] {
+  /* Main page background */
+  --bg: #496584;
 
-  /* Main page: medium blue, NOT nearly black */
-  --bg: #304966;
-
-  /* Cards and content areas */
-  --surface: #405f80;
-  --surface-2: #506f90;
+  /* Content and cards */
+  --surface: #607e9e;
+  --surface-2: #7895b3;
 
   /* Text */
-  --text: #f5f8fd;
-  --muted: #d3dfed;
-
-  /* Visible boundaries */
-  --border: #7893b0;
+  --text: #ffffff;
+  --muted: #e1eaf4;
+  --border: #9bb2ca;
 
   /* Brand */
-  --brand: #91caff;
-  --brand-strong: #b0dcff;
-  --brand-ink: #17334f;
-
-  --accent: #a5d5ff;
-  --accent-soft: #506f90;
+  --brand: #a4d5ff;
+  --brand-strong: #c1e2ff;
+  --brand-ink: #18334e;
+  --accent: #b0dcff;
+  --accent-soft: #526f90;
   --focus: #ffe09a;
 
-  /* Status */
   --ok: #a2edba;
   --err: #ffb0aa;
 
-  /* HEADER: visibly different from page */
-  --header-bg: #203c59;
+  /* Header clearly separated */
+  --header-bg: #294764;
 
-  /* HERO: lighter blue section */
+  /* Hero */
   --hero: linear-gradient(
     135deg,
-    #506f90 0%,
-    #405f80 55%,
-    #304966 100%
+    #7895b3 0%,
+    #607e9e 55%,
+    #496584 100%
   );
 
-  /* FOOTER: separate, deeper blue section */
-  --footer-bg: #192f49;
-  --footer-text: #e0eaf5;
-  --footer-head: #a9d7ff;
-  --footer-line: #526d89;
+  /* Footer clearly separated */
+  --footer-bg: #203b57;
+  --footer-text: #edf4fc;
+  --footer-head: #b8ddff;
+  --footer-line: #6b88a6;
 
-  /* Visible depth */
   --shadow: 0 3px 12px rgb(0 0 0 / 16%);
   --shadow-lg: 0 8px 28px rgb(0 0 0 / 24%);
 
   color-scheme: dark;
 }
 
-/* =====================================================
-   BRAND COLORS
-   ===================================================== */
-
+/* BRAND TEXT */
 :root {
   --brand-max: #111827;
   --brand-land: #0866c6;
@@ -116,7 +99,7 @@
 }
 
 :root[data-theme="dark"] {
-  --brand-max: #f5f8fd;
-  --brand-land: #a5d5ff;
-  --brand-tag: #d3dfed;
+  --brand-max: #ffffff;
+  --brand-land: #b0dcff;
+  --brand-tag: #e1eaf4;
 }
