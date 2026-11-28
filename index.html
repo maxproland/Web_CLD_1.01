@@ -40,6 +40,54 @@
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/styles.css">
 
+<style>
+/* HERO TWO-COLUMN LAYOUT */
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.hero-main {
+  min-width: 0;
+}
+
+.hero-about {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.hero-about h2 {
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.hero-about p {
+  line-height: 1.7;
+}
+
+.hero-about-intro {
+  font-weight: 600;
+}
+
+/* RESPONSIVE HERO */
+@media (max-width: 800px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-about {
+    padding: 20px;
+  }
+}
+</style>
+
 <script src="/assets/app.js" defer></script>
 
 <script type="application/ld+json">
@@ -98,53 +146,100 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-layout">
 
-      <p class="eyebrow">Discover. Explore. Make Better Choices.</p>
+      <!-- LEFT: MAIN HERO CONTENT -->
+      <div class="hero-main">
 
-      <h1>
-        Find the Digital Solutions That Move You Forward.
-      </h1>
+        <p class="eyebrow">Discover. Explore. Make Better Choices.</p>
 
-      <p class="lead">
-        Maxpro Land is your destination for discovering useful digital
-        products, software, SaaS platforms and practical online tools.
-        We bring relevant solutions together, present clear product
-        information and help you make more informed decisions.
-      </p>
+        <h1>
+          Find the Digital Solutions That Move You Forward.
+        </h1>
 
-      <form class="searchrow"
-            role="search"
-            action="/marketplace"
-            method="get">
+        <p class="lead">
+          Maxpro Land is your destination for discovering useful digital
+          products, software, SaaS platforms and practical online tools.
+          We bring relevant solutions together, present clear product
+          information and help you make more informed decisions.
+        </p>
 
-        <label class="sr" for="hero-q">
-          Search digital products and tools
-        </label>
+        <form class="searchrow"
+              role="search"
+              action="/marketplace"
+              method="get">
 
-        <input
-          id="hero-q"
-          name="q"
-          type="search"
-          placeholder="Search software, SaaS, tools and digital products..."
-          autocomplete="off"
-        >
+          <label class="sr" for="hero-q">
+            Search digital products and tools
+          </label>
 
-        <button class="btn primary" type="submit">
-          Search
-        </button>
+          <input
+            id="hero-q"
+            name="q"
+            type="search"
+            placeholder="Search software, SaaS, tools and digital products..."
+            autocomplete="off"
+          >
 
-      </form>
+          <button class="btn primary" type="submit">
+            Search
+          </button>
 
-      <p class="cta">
-        <a class="btn primary" href="/marketplace">
-          Explore Marketplace
-        </a>
+        </form>
 
-        <a class="btn" href="/tools">
-          Discover Our Tools
-        </a>
-      </p>
+        <p class="cta">
+          <a class="btn primary" href="/marketplace">
+            Explore Marketplace
+          </a>
+
+          <a class="btn" href="/tools">
+            Discover Our Tools
+          </a>
+        </p>
+
+      </div>
+
+      <!-- RIGHT: ABOUT MAXPRO LAND CARD -->
+      <aside class="hero-about" aria-labelledby="hero-about-heading">
+
+        <p class="eyebrow">About Us</p>
+
+        <h2 id="hero-about-heading">
+          Welcome to Maxpro Land
+        </h2>
+
+        <p class="hero-about-intro">
+          A curated destination for discovering digital products,
+          useful software and practical online solutions.
+        </p>
+
+        <p>
+          The digital world offers countless products, platforms
+          and tools, but finding suitable solutions among so many
+          options can be challenging.
+        </p>
+
+        <p>
+          Maxpro Land was created to make that process more
+          straightforward by bringing relevant digital solutions
+          together in one place.
+        </p>
+
+        <p>
+          Our focus is on presenting useful products, organizing
+          information clearly and helping visitors explore solutions
+          that may suit their individual needs. We also develop our
+          own digital tools and utilities to provide practical
+          solutions beyond product discovery.
+        </p>
+
+        <p>
+          Whether you are exploring software for business, looking
+          for productivity tools or searching for practical digital
+          resources, Maxpro Land is here to help you discover more.
+        </p>
+
+      </aside>
 
     </div>
   </section>
@@ -188,7 +283,6 @@
         </p>
 
       </article>
-
 
       <article class="card own">
 
@@ -357,7 +451,6 @@
 
       </article>
 
-
       <article class="card">
 
         <h3>Clear Product Information</h3>
@@ -370,7 +463,6 @@
         </p>
 
       </article>
-
 
       <article class="card">
 
@@ -422,57 +514,6 @@
       </p>
 
     </div>
-
-  </section>
-
-
-  <!-- ABOUT -->
-  <section id="about" class="wrap sec"
-           aria-labelledby="about-heading">
-
-    <p class="eyebrow">About Us</p>
-
-    <h2 id="about-heading">
-      Welcome to Maxpro Land
-    </h2>
-
-    <p class="lead">
-      A curated destination for discovering digital
-      products, useful software and practical online solutions.
-    </p>
-
-    <p>
-      The digital world offers countless products,
-      platforms and tools, but finding suitable solutions
-      among so many options can be challenging.
-    </p>
-
-    <p>
-      Maxpro Land was created to make that process
-      more straightforward by bringing relevant digital
-      solutions together in one place.
-    </p>
-
-    <p>
-      Our focus is on presenting useful products,
-      organizing information clearly and helping visitors
-      explore solutions that may suit their individual needs.
-      We also develop our own digital tools and utilities
-      to provide practical solutions beyond product discovery.
-    </p>
-
-    <p>
-      Whether you are exploring software for business,
-      looking for productivity tools or searching for
-      practical digital resources, Maxpro Land is here
-      to help you discover more.
-    </p>
-
-    <p>
-      <a class="btn" href="/about">
-        Learn More About Us
-      </a>
-    </p>
 
   </section>
 
