@@ -22,7 +22,7 @@
   --ok: #116329;
   --err: #b42318;
 
-  --header-bg: #d5e3f2;
+  --header-bg: #bcd1e8;
   --hero: linear-gradient(135deg, #d7e6f7 0%, #eaf0f7 100%);
 
   --footer-bg: #173b61;
@@ -77,8 +77,8 @@
 /* BRAND TEXT */
 :root {
   --brand-max: #111827;
-  --brand-land: #0a5cb0;
-  --brand-tag: #4f5d73;
+  --brand-land: #084f98;
+  --brand-tag: #435068;
 }
 
 :root[data-theme="dark"] {
