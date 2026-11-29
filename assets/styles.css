@@ -1,4 +1,3 @@
-
 /*
   Maxpro Land: layout and components
   Background visibility refinement.
@@ -573,18 +572,8 @@ iframe.skiptranslate,
 body { top: 0 !important; }
 #lang.is-loading { opacity: 0.6; cursor: progress; }
 
-/* =====================================================
-   BACKGROUND VISIBILITY REFINEMENT
-   ===================================================== */
-
-/* LIGHT MODE */
-:root:not([data-theme="dark"]) .site-header {
-  background: #d5e3f2;
-}
-
-:root:not([data-theme="dark"]) .nav {
-  background: #e1ebf6;
-}
+/* ---------- Theme refinements ---------- */
+:root:not([data-theme="dark"]) .nav { background: #e1ebf6; }
 
 :root:not([data-theme="dark"]) input,
 :root:not([data-theme="dark"]) select,
@@ -593,113 +582,10 @@ body { top: 0 !important; }
   border-color: #b8cbe0;
 }
 
-:root:not([data-theme="dark"]) .card,
-:root:not([data-theme="dark"]) .banner,
-:root:not([data-theme="dark"]) .toc {
-  background: #f8fafd;
-}
-
-/* LIGHT MODE HERO ABOUT CARD */
-:root:not([data-theme="dark"]) .hero-about {
-  background: #f8fafd;
-  border-color: #c4d5e8;
-}
-
-/* DARK MODE */
-:root[data-theme="dark"] body {
-  background: #496584;
-}
-
-:root[data-theme="dark"] .site-header {
-  background: #294764;
-  border-bottom: 2px solid #7895b3;
-}
-
-:root[data-theme="dark"] .nav {
-  background: #405f80;
-  border-bottom: 2px solid #91aac3;
-}
-
-:root[data-theme="dark"] .nav li a:hover {
-  background: #7895b3;
-}
-
-:root[data-theme="dark"] .nav li a[aria-current="page"] {
-  background: #506f90;
-  color: #ffffff;
-}
-
-:root[data-theme="dark"] input,
-:root[data-theme="dark"] select,
-:root[data-theme="dark"] textarea {
-  background: #7895b3;
-  color: #ffffff;
-  border: 1px solid #b0c5db;
-}
+:root[data-theme="dark"] .site-header { border-bottom-color: var(--border); }
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
-  color: #eaf2fa;
+  color: var(--muted);
   opacity: 1;
-}
-
-:root[data-theme="dark"] input:focus,
-:root[data-theme="dark"] select:focus,
-:root[data-theme="dark"] textarea:focus {
-  background: #8ba6c2;
-  border-color: #d0e6ff;
-}
-
-:root[data-theme="dark"] .card,
-:root[data-theme="dark"] .banner,
-:root[data-theme="dark"] .toc,
-:root[data-theme="dark"] .notice {
-  background: #607e9e;
-  border-color: #9bb2ca;
-}
-
-/* DARK MODE HERO ABOUT CARD */
-:root[data-theme="dark"] .hero-about {
-  background: #607e9e;
-  border-color: #9bb2ca;
-}
-
-:root[data-theme="dark"] .btn,
-:root[data-theme="dark"] .lang-btn {
-  background: #506f90;
-  color: #ffffff;
-  border-color: #91aac3;
-}
-
-:root[data-theme="dark"] .btn:hover,
-:root[data-theme="dark"] .lang-btn:hover {
-  background: #7895b3;
-}
-
-:root[data-theme="dark"] .lang-menu {
-  background: #405f80;
-  border-color: #91aac3;
-}
-
-:root[data-theme="dark"] .lang-menu button {
-  color: #ffffff;
-}
-
-:root[data-theme="dark"] .lang-menu button:hover,
-:root[data-theme="dark"] .lang-menu button[aria-selected="true"] {
-  background: #7895b3;
-  color: #ffffff;
-}
-
-:root[data-theme="dark"] .chips button,
-:root[data-theme="dark"] .chips a {
-  background: #506f90;
-  color: #ffffff;
-  border-color: #91aac3;
-}
-
-:root[data-theme="dark"] .chips [aria-pressed="true"] {
-  background: #a4d5ff;
-  color: #18334e;
-  border-color: #a4d5ff;
 }
