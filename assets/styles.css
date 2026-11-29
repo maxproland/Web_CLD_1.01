@@ -582,7 +582,9 @@ body { top: 0 !important; }
   border-color: #b8cbe0;
 }
 
-:root[data-theme="dark"] .site-header { border-bottom-color: var(--border); }
+:root:not([data-theme="dark"]) .site-header { border-bottom: 1px solid #6f93b8; }
+
+:root[data-theme="dark"] .site-header { border-bottom: 1px solid #6a97c4; }
 
 :root[data-theme="dark"] input::placeholder,
 :root[data-theme="dark"] textarea::placeholder {
