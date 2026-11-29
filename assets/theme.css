@@ -1,8 +1,6 @@
-
 /*
   Maxpro Land: global theme
-  Background visibility refinement.
-  Existing layout, typography, components and functionality preserved.
+  Single source of truth for light and dark colours.
 */
 
 :root {
@@ -45,48 +43,33 @@
 
 /* DARK MODE */
 :root[data-theme="dark"] {
-  /* Main page background */
-  --bg: #496584;
+  --bg: #0f1b2b;
+  --surface: #172a40;
+  --surface-2: #1f3650;
+  --text: #f1f6fc;
+  --muted: #b8c8da;
+  --border: #3a5675;
 
-  /* Content and cards */
-  --surface: #607e9e;
-  --surface-2: #7895b3;
+  --brand: #7cc0ff;
+  --brand-strong: #a8d6ff;
+  --brand-ink: #0b1d30;
+  --accent: #8cc8ff;
+  --accent-soft: #24435f;
+  --focus: #ffd27a;
 
-  /* Text */
-  --text: #ffffff;
-  --muted: #e1eaf4;
-  --border: #9bb2ca;
+  --ok: #86e0a3;
+  --err: #ffa39b;
 
-  /* Brand */
-  --brand: #a4d5ff;
-  --brand-strong: #c1e2ff;
-  --brand-ink: #18334e;
-  --accent: #b0dcff;
-  --accent-soft: #526f90;
-  --focus: #ffe09a;
+  --header-bg: #0b1523;
+  --hero: linear-gradient(135deg, #1f3650 0%, #172a40 55%, #0f1b2b 100%);
 
-  --ok: #a2edba;
-  --err: #ffb0aa;
+  --footer-bg: #08111d;
+  --footer-text: #dbe6f2;
+  --footer-head: #9fd0fa;
+  --footer-line: #2e4863;
 
-  /* Header clearly separated */
-  --header-bg: #294764;
-
-  /* Hero */
-  --hero: linear-gradient(
-    135deg,
-    #7895b3 0%,
-    #607e9e 55%,
-    #496584 100%
-  );
-
-  /* Footer clearly separated */
-  --footer-bg: #203b57;
-  --footer-text: #edf4fc;
-  --footer-head: #b8ddff;
-  --footer-line: #6b88a6;
-
-  --shadow: 0 3px 12px rgb(0 0 0 / 16%);
-  --shadow-lg: 0 8px 28px rgb(0 0 0 / 24%);
+  --shadow: 0 3px 12px rgb(0 0 0 / 30%);
+  --shadow-lg: 0 8px 28px rgb(0 0 0 / 45%);
 
   color-scheme: dark;
 }
@@ -94,12 +77,12 @@
 /* BRAND TEXT */
 :root {
   --brand-max: #111827;
-  --brand-land: #0866c6;
-  --brand-tag: #64748b;
+  --brand-land: #0a5cb0;
+  --brand-tag: #4f5d73;
 }
 
 :root[data-theme="dark"] {
   --brand-max: #ffffff;
-  --brand-land: #b0dcff;
-  --brand-tag: #e1eaf4;
+  --brand-land: #8cc8ff;
+  --brand-tag: #b8c8da;
 }
