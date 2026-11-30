@@ -3,40 +3,913 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Privacy Policy | Maxpro Land</title>
-<meta name="description" content="How Maxpro Land handles data, the contact form and third-party links.">
+<meta name="description" content="Learn how Maxpro Land handles contact information, browser storage, language preferences, technical data and third-party services.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://mxpland1.pages.dev/privacy-policy">
+<link rel="canonical" href="https://maxproland.pages.dev/privacy-policy">
+
 <meta property="og:site_name" content="Maxpro Land">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy Policy | Maxpro Land">
-<meta property="og:description" content="How Maxpro Land handles data, the contact form and third-party links.">
-<meta property="og:url" content="https://mxpland1.pages.dev/privacy-policy">
-<meta property="og:image" content="https://mxpland1.pages.dev/assets/og-image.png">
+<meta property="og:description" content="Learn how Maxpro Land handles contact information, browser storage, language preferences, technical data and third-party services.">
+<meta property="og:url" content="https://maxproland.pages.dev/privacy-policy">
+<meta property="og:image" content="https://maxproland.pages.dev/assets/og-image.png">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy | Maxpro Land">
+<meta name="twitter:description" content="Learn how Maxpro Land handles contact information, browser storage, language preferences, technical data and third-party services.">
+<meta name="twitter:image" content="https://maxproland.pages.dev/assets/og-image.png">
+
 <meta name="theme-color" content="#1666ad" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)">
+
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
 <script src="/assets/theme-init.js"></script>
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/styles.css">
+
+<style>
+/* =====================================================
+   MAXPRO LAND — PRIVACY POLICY
+   Page-specific CSS embedded in this file
+===================================================== */
+
+#main,
+#main * {
+  box-sizing: border-box;
+}
+
+#main {
+  min-width: 0;
+  color: var(--text);
+}
+
+/* PAGE HERO */
+
+#main .privacy-hero {
+  padding: clamp(2.5rem, 6vw, 4rem) 1rem clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  background: var(--hero);
+  border-bottom: 1px solid var(--border);
+}
+
+#main .privacy-hero-inner {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+}
+
+#main .privacy-eyebrow {
+  margin: 0 0 .65rem;
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+#main .privacy-hero h1 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+#main .privacy-intro {
+  max-width: 42rem;
+  margin: 0 auto 1.2rem;
+  color: var(--muted);
+  font-size: clamp(.98rem, 2vw, 1.08rem);
+  line-height: 1.7;
+}
+
+#main .privacy-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: .4rem .9rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+/* MAIN LAYOUT */
+
+#main .privacy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 3vw, 1.5rem) 3rem;
+}
+
+/* CONTENT NAVIGATION */
+
+#main .privacy-toc {
+  align-self: start;
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#main .privacy-toc h2 {
+  margin: 0 0 .7rem;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#main .privacy-toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .2rem .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: privacy-toc;
+}
+
+#main .privacy-toc li {
+  min-width: 0;
+  counter-increment: privacy-toc;
+}
+
+#main .privacy-toc a {
+  display: block;
+  min-height: 2.45rem;
+  padding: .55rem .65rem;
+  color: var(--text);
+  border-radius: 8px;
+  font-size: .91rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+#main .privacy-toc a::before {
+  content: counter(privacy-toc) ". ";
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#main .privacy-toc a:hover,
+#main .privacy-toc a:focus-visible {
+  color: var(--brand-strong);
+  background: var(--accent-soft);
+}
+
+/* POLICY DOCUMENT */
+
+#main .privacy-document {
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: .98rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#main .privacy-notice {
+  margin: 0 0 2rem;
+  padding: 1rem 1.15rem;
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-sm);
+}
+
+#main .privacy-notice p {
+  margin: 0;
+}
+
+/* POLICY SECTIONS */
+
+#main .privacy-section {
+  margin: 0 0 1.8rem;
+  padding: 0 0 1.65rem;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 1rem);
+}
+
+#main .privacy-section h2 {
+  margin: 0 0 .8rem;
+  color: var(--text);
+  font-size: clamp(1.22rem, 2.5vw, 1.55rem);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+
+#main .privacy-section h3 {
+  margin: 1rem 0 .35rem;
+  color: var(--text);
+  font-size: 1.04rem;
+  line-height: 1.4;
+}
+
+#main .privacy-section p {
+  margin: .6rem 0;
+}
+
+#main .privacy-section ul {
+  margin: .65rem 0;
+  padding-left: 1.35rem;
+}
+
+#main .privacy-section li {
+  margin: .4rem 0;
+  padding-left: .15rem;
+}
+
+#main .privacy-section a {
+  color: var(--brand-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+#main .privacy-section a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* INFORMATION CARDS */
+
+#main .privacy-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+#main .privacy-card {
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#main .privacy-card h3 {
+  margin: .2rem 0 .5rem;
+}
+
+#main .privacy-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+/* CONTACT AREA */
+
+#main .privacy-contact-section {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#main .privacy-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.2rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#main .privacy-contact p {
+  margin: .15rem 0;
+}
+
+#main .privacy-contact .muted {
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+#main .privacy-contact-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: .7rem 1.4rem;
+  color: #ffffff;
+  background: #0f4c81;
+  border: 2px solid #0f4c81;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgb(15 76 129 / 22%);
+  transition: background-color .18s ease, transform .18s ease;
+}
+
+#main .privacy-contact-link:hover {
+  color: #ffffff;
+  background: #08375e;
+  border-color: #08375e;
+  transform: translateY(-2px);
+}
+
+:root[data-theme="dark"] #main .privacy-contact-link {
+  color: #0b1d30;
+  background: #7cc0ff;
+  border-color: #7cc0ff;
+}
+
+:root[data-theme="dark"] #main .privacy-contact-link:hover {
+  color: #0b1d30;
+  background: #a8d6ff;
+  border-color: #a8d6ff;
+}
+
+#main .privacy-contact-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* RELATED POLICIES */
+
+#main .privacy-related {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+/* DESKTOP */
+
+@media (min-width: 58rem) {
+  #main .privacy-layout {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  #main .privacy-toc {
+    position: sticky;
+    top: calc(var(--header-h, 4.25rem) + 1.25rem);
+    max-height: calc(100vh - var(--header-h, 4.25rem) - 2.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #main .privacy-toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 40rem) {
+  #main .privacy-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #main .privacy-contact {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #main .privacy-contact-link {
+    width: 100%;
+  }
+
+  #main .privacy-document {
+    padding: 1rem;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  #main .privacy-toc a,
+  #main .privacy-contact-link {
+    transition: none;
+  }
+}
+</style>
+
 <script src="/assets/app.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
-<div id="site-header" data-include="/header.html"><noscript><nav class="nojs-nav" aria-label="Primary"><a href="/">Home</a><a href="/marketplace">Marketplace</a><a href="/tools">Our Tools</a><a href="/guides">Guides</a><a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare</a><a href="/contact">Contact</a></nav></noscript></div>
+
+<div id="site-header" data-include="/header.html">
+  <noscript>
+    <nav class="nojs-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/tools">Our Tools</a>
+      <a href="/guides">Guides</a>
+      <a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </noscript>
+</div>
+
 <main id="main">
-<section class="hero compact"><div class="wrap"><h1>Privacy Policy</h1><p class="muted">Last updated 2026-10-24</p></div></section>
-<div class="wrap sec prose narrow"><p class="notice"><strong>Draft for owner review.</strong> This text is a general starting point, not legal advice. The site owner should have it reviewed and add business details before relying on it.</p>
-<h2>What we collect</h2><p>Maxpro Land has no accounts, analytics, advertising cookies or tracking scripts. The only thing stored in your browser is your light/dark theme choice, which stays on your device.</p>
-<h2>Contact form</h2><p>If you use the contact form we receive the name, email address, optional subject and message you enter, plus a consent confirmation. We use them only to reply to you. The message is processed by our hosting provider (Cloudflare) and delivered to our mailbox through Google's email service (Gmail), so those providers handle it under their own policies. We keep messages only as long as needed to answer and handle follow-up. You can ask us to delete your message through the contact form.</p>
-<h2>Hosting and technical data</h2><p>The site is hosted on Cloudflare Pages, which may process technical data such as IP addresses to deliver and protect the site.</p>
-<h2>External links</h2><p>Partner and affiliate links lead to other sites that have their own privacy practices and may set cookies, including affiliate-tracking cookies. Our <a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">healthcare site</a> is separate and has its own policy.</p>
-<h2>Your choices</h2><p>Depending on where you live, you may have rights to access, correct or delete your data. Contact us through the <a href="/contact">contact form</a>. [Owner: add legal entity, jurisdiction and a postal or email contact for privacy requests.]</p></div>
+
+  <section class="privacy-hero">
+    <div class="privacy-hero-inner">
+      <p class="privacy-eyebrow">Your privacy matters</p>
+      <h1>Privacy Policy</h1>
+      <p class="privacy-intro">
+        This policy explains what information may be handled when you visit
+        Maxpro Land, use our contact form, choose a language or follow links
+        to external websites.
+      </p>
+      <p class="privacy-date">
+        Last updated:
+        <time datetime="2026-12-01">2026-12-01</time>
+      </p>
+    </div>
+  </section>
+
+  <div class="privacy-layout">
+
+    <nav class="privacy-toc" aria-labelledby="privacy-toc-title">
+      <h2 id="privacy-toc-title">On this page</h2>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#information-collected">Information we handle</a></li>
+        <li><a href="#contact-form">Contact form</a></li>
+        <li><a href="#browser-storage">Browser storage and cookies</a></li>
+        <li><a href="#technical-data">Hosting and technical data</a></li>
+        <li><a href="#how-we-use">How information is used</a></li>
+        <li><a href="#third-parties">Third-party services and links</a></li>
+        <li><a href="#affiliate-links">Affiliate links</a></li>
+        <li><a href="#retention">Data retention</a></li>
+        <li><a href="#security">Data security</a></li>
+        <li><a href="#your-rights">Your choices and rights</a></li>
+        <li><a href="#children">Children's privacy</a></li>
+        <li><a href="#external-sites">Separate healthcare website</a></li>
+        <li><a href="#policy-changes">Changes to this policy</a></li>
+        <li><a href="#contact-us">Contact</a></li>
+      </ol>
+    </nav>
+
+    <article class="privacy-document">
+
+      <div class="privacy-notice">
+        <p>
+          <strong>Important:</strong>
+          Maxpro Land is a digital product discovery platform. We do not
+          operate user accounts or require visitors to register to browse
+          the website. Some information may still be processed when you
+          contact us, use optional website features or access third-party
+          services.
+        </p>
+      </div>
+
+      <section class="privacy-section" id="introduction">
+        <h2>1. Introduction</h2>
+        <p>
+          Welcome to Maxpro Land. We respect your privacy and aim to handle
+          personal information responsibly and transparently.
+        </p>
+        <p>
+          This Privacy Policy describes the information that may be collected
+          or processed through our website, how it is used, which service
+          providers may be involved and what choices may be available to you.
+        </p>
+        <p>
+          This policy applies to the Maxpro Land website and its own website
+          features. External websites and services linked from our pages
+          operate under their own privacy policies.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="information-collected">
+        <h2>2. Information We Handle</h2>
+
+        <h3>Information you provide</h3>
+        <p>
+          If you contact us through the website, you may provide information
+          such as:
+        </p>
+        <ul>
+          <li>Your name.</li>
+          <li>Your email address.</li>
+          <li>An optional subject line.</li>
+          <li>The message or request you submit.</li>
+        </ul>
+        <p>
+          We use this information to receive, review and respond to your
+          enquiry.
+        </p>
+
+        <h3>Information handled automatically</h3>
+        <p>
+          When you visit a website, the hosting and delivery infrastructure
+          may process technical information needed to deliver pages,
+          maintain security and operate the service. This may include
+          IP addresses, browser information, device information,
+          requested pages and related connection data.
+        </p>
+
+        <h3>Information we do not request for ordinary browsing</h3>
+        <p>
+          Maxpro Land does not require visitors to create an account,
+          provide a profile or submit personal information simply to
+          browse its public pages.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="contact-form">
+        <h2>3. Contact Form</h2>
+        <p>
+          When you submit our contact form, the information you enter is
+          sent to Maxpro Land so we can respond to your message.
+        </p>
+
+        <p>The form may process the following fields:</p>
+        <ul>
+          <li><strong>Name:</strong> used to identify and address you in our reply.</li>
+          <li><strong>Email address:</strong> used to respond to your enquiry.</li>
+          <li><strong>Subject:</strong> an optional description of your enquiry.</li>
+          <li><strong>Message:</strong> the question, request or information you choose to send.</li>
+          <li><strong>Consent confirmation:</strong> confirms that you have acknowledged the form's privacy notice.</li>
+        </ul>
+
+        <p>
+          The form sends submitted information to our website's contact
+          processing endpoint. The website is hosted through Cloudflare,
+          and the contact message is delivered to our designated mailbox
+          through Gmail using an email service connection.
+        </p>
+
+        <p>
+          Cloudflare and Google may process information as part of providing
+          their respective hosting, infrastructure and email services.
+          Their handling of information is also subject to their own
+          applicable policies.
+        </p>
+
+        <p>
+          Please do not include passwords, payment details, identity
+          documents or other sensitive information in the contact form.
+          We only ask you to provide information relevant to your enquiry.
+        </p>
+
+        <p>
+          You can contact us through the contact page if you want to ask
+          about a message you previously submitted or request its deletion.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="browser-storage">
+        <h2>4. Browser Storage and Cookies</h2>
+        <p>
+          Maxpro Land uses limited browser storage to remember certain
+          website preferences. These preferences help the website work
+          consistently when you return.
+        </p>
+
+        <div class="privacy-cards">
+          <div class="privacy-card">
+            <h3>Display preference</h3>
+            <p>
+              Your light or dark theme selection is stored in your browser
+              using local storage under the key <code>mxp-theme</code>.
+              It is used to restore your selected appearance.
+            </p>
+          </div>
+
+          <div class="privacy-card">
+            <h3>Language preference</h3>
+            <p>
+              Your selected language is stored in your browser using local
+              storage under the key <code>mxp-lang</code>, so the website
+              can restore your language selection.
+            </p>
+          </div>
+        </div>
+
+        <h3>Language translation cookies</h3>
+        <p>
+          If you select a language other than English, the website may load
+          Google Translate. The translation feature uses a Google language
+          cookie, including the <code>googtrans</code> cookie, to support
+          the selected language.
+        </p>
+        <p>
+          Google may process technical information and use its own
+          technologies when the translation feature is loaded. This
+          processing is subject to Google's applicable privacy and
+          cookie policies.
+        </p>
+
+        <h3>Managing browser storage and cookies</h3>
+        <p>
+          You can manage or clear local storage and cookies through your
+          browser settings. Clearing these items may reset your saved
+          theme or language preference.
+        </p>
+        <p>
+          Blocking cookies or browser storage may affect optional
+          preferences and translation features.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="technical-data">
+        <h2>5. Hosting and Technical Data</h2>
+        <p>
+          Maxpro Land is hosted using Cloudflare Pages. When your browser
+          requests a page or website resource, Cloudflare may process
+          technical information necessary to deliver, secure and maintain
+          the website.
+        </p>
+        <p>
+          Such information may include IP addresses, request details,
+          browser and device information, timestamps and security-related
+          data.
+        </p>
+        <p>
+          We do not operate a separate website analytics or advertising
+          tracking system in the current website codebase. However,
+          hosting infrastructure and optional third-party features may
+          process technical information as described in this policy.
+        </p>
+        <p>
+          For details about Cloudflare's data practices, please consult
+          <a href="https://www.cloudflare.com/privacypolicy/"
+             target="_blank"
+             rel="noopener noreferrer">Cloudflare's Privacy Policy</a>.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="how-we-use">
+        <h2>6. How We Use Information</h2>
+        <p>
+          Information handled through Maxpro Land may be used for the
+          following purposes:
+        </p>
+        <ul>
+          <li>To receive and respond to questions, requests and feedback.</li>
+          <li>To operate and maintain the website and its features.</li>
+          <li>To remember your selected display and language preferences.</li>
+          <li>To protect the website against spam, misuse and unauthorized activity.</li>
+          <li>To maintain website security, reliability and functionality.</li>
+          <li>To address follow-up questions or requests relating to previous communications.</li>
+        </ul>
+        <p>
+          We do not use contact form information to create visitor accounts
+          or to send unrelated marketing emails.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="third-parties">
+        <h2>7. Third-Party Services and Links</h2>
+        <p>
+          Some website features rely on third-party service providers.
+          These providers may process information when their services
+          are used or loaded.
+        </p>
+
+        <h3>Services used by the website</h3>
+        <ul>
+          <li>
+            <strong>Cloudflare:</strong> website hosting, delivery,
+            infrastructure and contact request processing.
+          </li>
+          <li>
+            <strong>Google:</strong> Gmail email delivery for contact
+            messages and Google Translate when a visitor uses the
+            optional translation feature.
+          </li>
+        </ul>
+
+        <p>
+          We may also link to external websites, product providers,
+          software platforms and other online services. When you follow
+          an external link, the destination website may collect
+          information according to its own privacy policy.
+        </p>
+        <p>
+          We do not control the privacy practices, security measures
+          or data handling of external websites and services.
+          You should review their policies before providing personal
+          information or using their services.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="affiliate-links">
+        <h2>8. Affiliate Links and Partner Websites</h2>
+        <p>
+          Some product links on Maxpro Land may be affiliate links.
+          If you follow an affiliate link, the relevant partner or
+          tracking system may use cookies or similar technologies
+          to recognize referrals and attribute qualifying activity.
+        </p>
+        <p>
+          These technologies are controlled by the relevant third-party
+          provider or affiliate service, not by Maxpro Land.
+        </p>
+        <p>
+          Any information collected after you leave our website is
+          subject to the destination provider's privacy policy and
+          applicable terms.
+        </p>
+        <p>
+          For more information about our affiliate relationships,
+          please read our
+          <a href="/affiliate-disclosure">Affiliate Disclosure</a>.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="retention">
+        <h2>9. Data Retention</h2>
+        <p>
+          We retain contact messages for as long as reasonably necessary
+          to review and respond to the enquiry, manage relevant follow-up
+          communication and address related administrative matters.
+        </p>
+        <p>
+          Messages stored in our designated mailbox are subject to the
+          mailbox's retention and deletion practices. We may retain
+          information for longer where required to address legal
+          obligations or legitimate administrative needs.
+        </p>
+        <p>
+          Browser preferences remain in your browser until you change
+          or clear them. Technical records held by service providers
+          are subject to their respective retention policies.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="security">
+        <h2>10. Data Security</h2>
+        <p>
+          We use the website's available technical and operational
+          safeguards to help protect information handled through
+          Maxpro Land.
+        </p>
+        <p>
+          The website uses HTTPS for secure connections, and its
+          contact processing endpoint includes basic request
+          validation and spam-prevention measures.
+        </p>
+        <p>
+          No method of transmitting or storing information over
+          the internet can be guaranteed to be completely secure.
+          We therefore cannot promise absolute security.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="your-rights">
+        <h2>11. Your Choices and Privacy Rights</h2>
+        <p>
+          Depending on your location and applicable privacy laws,
+          you may have rights concerning personal information
+          relating to you.
+        </p>
+        <p>These rights may include:</p>
+        <ul>
+          <li>Requesting access to personal information you have provided.</li>
+          <li>Requesting correction of inaccurate information.</li>
+          <li>Requesting deletion of personal information, where applicable.</li>
+          <li>Objecting to or requesting restriction of certain processing, where applicable.</li>
+          <li>Withdrawing consent where processing is based on consent.</li>
+        </ul>
+        <p>
+          You can also manage browser preferences by changing or clearing
+          local storage and cookies in your browser.
+        </p>
+        <p>
+          To make a privacy-related request, contact us through our
+          <a href="/contact">Contact Us page</a>. We may need to verify
+          your request before taking action.
+        </p>
+        <p>
+          The rights available to you depend on the laws that apply
+          to your circumstances.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="children">
+        <h2>12. Children's Privacy</h2>
+        <p>
+          Maxpro Land is a general digital product discovery website
+          and is not designed to request personal information from
+          children.
+        </p>
+        <p>
+          If you believe a child has submitted personal information
+          through our contact form, please contact us so that we
+          can review the matter and take appropriate action.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="external-sites">
+        <h2>13. Separate Healthcare Website</h2>
+        <p>
+          Maxpro Land and MaxproHealth are separate websites.
+          Health and wellness content is handled through our
+          separate healthcare-focused website rather than
+          Maxpro Land's core product listings.
+        </p>
+        <p>
+          If you visit
+          <a href="https://maxprohealth.pages.dev"
+             target="_blank"
+             rel="noopener noreferrer">MaxproHealth</a>,
+          your activity on that website is subject to its own
+          privacy policy and applicable practices.
+        </p>
+        <p>
+          This Privacy Policy applies to Maxpro Land and does not
+          replace the privacy policy published on MaxproHealth.
+        </p>
+      </section>
+
+      <section class="privacy-section" id="policy-changes">
+        <h2>14. Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy when website features,
+          service providers, data handling practices or applicable
+          requirements change.
+        </p>
+        <p>
+          When an updated version is published, the date at the
+          beginning of this page will be revised.
+        </p>
+        <p>
+          We encourage visitors to review this page periodically
+          to stay informed about how information is handled.
+        </p>
+      </section>
+
+      <section class="privacy-section privacy-contact-section" id="contact-us">
+        <h2>15. Contact</h2>
+        <p>
+          If you have questions about this Privacy Policy or want
+          to make a privacy-related request, please contact
+          Maxpro Land through our official contact page.
+        </p>
+
+        <div class="privacy-contact">
+          <div>
+            <p><strong>Privacy questions and requests</strong></p>
+            <p class="muted">
+              Send us your question or privacy request through
+              the contact form.
+            </p>
+          </div>
+
+          <a class="privacy-contact-link" href="/contact">
+            Contact Us
+          </a>
+        </div>
+
+        <p class="privacy-related">
+          Related policies:
+          <a href="/terms">Terms of Use</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/affiliate-disclosure">Affiliate Disclosure</a>
+        </p>
+      </section>
+
+    </article>
+  </div>
 </main>
-<div id="site-footer" data-include="/footer.html"><noscript><nav class="nojs-nav" aria-label="Legal"><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms of Use</a><a href="/privacy-policy">Privacy Policy</a></nav></noscript></div>
+
+<div id="site-footer" data-include="/footer.html">
+  <noscript>
+    <nav class="nojs-nav" aria-label="Legal">
+      <a href="/affiliate-disclosure">Affiliate Disclosure</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </nav>
+  </noscript>
+</div>
+
 <div data-include="/scroll-up.html"></div>
+
 </body>
 </html>
