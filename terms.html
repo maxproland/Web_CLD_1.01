@@ -1,43 +1,965 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Terms of Use | Maxpro Land</title>
-<meta name="description" content="Terms of use for Maxpro Land.">
+<meta name="description" content="Read the Terms of Use governing access to Maxpro Land, including digital product information, third-party services, our tools, intellectual property and acceptable use.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://mxpland1.pages.dev/terms">
+
 <meta property="og:site_name" content="Maxpro Land">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Terms of Use | Maxpro Land">
-<meta property="og:description" content="Terms of use for Maxpro Land.">
+<meta property="og:description" content="Terms governing your use of Maxpro Land and its digital resources, products and tools.">
 <meta property="og:url" content="https://mxpland1.pages.dev/terms">
 <meta property="og:image" content="https://mxpland1.pages.dev/assets/og-image.png">
+
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms of Use | Maxpro Land">
+<meta name="twitter:description" content="Terms governing your use of Maxpro Land and its digital resources, products and tools.">
+<meta name="twitter:image" content="https://mxpland1.pages.dev/assets/og-image.png">
+
 <meta name="theme-color" content="#1666ad" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)">
+
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
 <script src="/assets/theme-init.js"></script>
 <link rel="stylesheet" href="/assets/theme.css">
-<link rel="stylesheet" href="/assets/styles.css">
+
+<style>
+/* =====================================================
+   MAXPRO LAND — TERMS OF USE
+   Self-contained page styling
+   Responsive / Light & Dark themes
+===================================================== */
+
+#main,
+#main * {
+  box-sizing: border-box;
+}
+
+#main {
+  min-width: 0;
+  color: var(--text);
+}
+
+/* HERO */
+
+#main .terms-hero {
+  padding: clamp(2.7rem, 6vw, 4.2rem) 1rem clamp(2.2rem, 4vw, 3rem);
+  text-align: center;
+  background: var(--hero);
+  border-bottom: 1px solid var(--border);
+}
+
+#main .terms-hero-inner {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+}
+
+#main .terms-eyebrow {
+  margin: 0 0 .65rem;
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+#main .terms-hero h1 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+#main .terms-date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: .4rem .9rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 650;
+}
+
+/* MAIN LAYOUT */
+
+#main .terms-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  width: min(100%, 72rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 3vw, 1.5rem) 3rem;
+}
+
+/* CONTENT NAVIGATION */
+
+#main .terms-toc {
+  align-self: start;
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+#main .terms-toc h2 {
+  margin: 0 0 .7rem;
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#main .terms-toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .2rem .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: terms-toc;
+}
+
+#main .terms-toc li {
+  min-width: 0;
+  counter-increment: terms-toc;
+}
+
+#main .terms-toc a {
+  display: block;
+  min-height: 2.45rem;
+  padding: .55rem .65rem;
+  color: var(--text);
+  border-radius: 8px;
+  font-size: .91rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+#main .terms-toc a::before {
+  content: counter(terms-toc) ". ";
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#main .terms-toc a:hover,
+#main .terms-toc a:focus-visible {
+  color: var(--brand-strong);
+  background: var(--accent-soft);
+}
+
+/* DOCUMENT */
+
+#main .terms-document {
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 2.25rem);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: .98rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#main .terms-notice {
+  margin: 0 0 2rem;
+  padding: 1rem 1.15rem;
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-sm);
+}
+
+#main .terms-notice p {
+  margin: 0;
+}
+
+/* SECTIONS */
+
+#main .terms-section {
+  margin: 0 0 1.8rem;
+  padding: 0 0 1.65rem;
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-h, 4.25rem) + 1rem);
+}
+
+#main .terms-section h2 {
+  margin: 0 0 .8rem;
+  color: var(--text);
+  font-size: clamp(1.22rem, 2.5vw, 1.55rem);
+  line-height: 1.3;
+  letter-spacing: -.015em;
+}
+
+#main .terms-section h3 {
+  margin: 1rem 0 .35rem;
+  color: var(--text);
+  font-size: 1.04rem;
+  line-height: 1.4;
+}
+
+#main .terms-section p {
+  margin: .6rem 0;
+}
+
+#main .terms-section ul {
+  margin: .65rem 0;
+  padding-left: 1.35rem;
+}
+
+#main .terms-section li {
+  margin: .4rem 0;
+  padding-left: .15rem;
+}
+
+#main .terms-section a {
+  color: var(--brand-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+#main .terms-section a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* INFORMATION CARDS */
+
+#main .terms-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+#main .terms-card {
+  min-width: 0;
+  padding: 1.1rem 1.15rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#main .terms-card h3 {
+  margin: .55rem 0;
+}
+
+#main .terms-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+#main .terms-label {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: .22rem .55rem;
+  color: var(--brand-strong);
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 750;
+}
+
+/* CONTACT AREA */
+
+#main .terms-final {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#main .terms-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 1.2rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#main .terms-contact p {
+  margin: .15rem 0;
+}
+
+#main .terms-contact .muted {
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+#main .terms-contact-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.7rem;
+  padding: .65rem 1.05rem;
+  color: var(--brand-ink);
+  background: var(--brand);
+  border: 1px solid var(--brand);
+  border-radius: 9px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color .18s ease, transform .18s ease;
+}
+
+#main .terms-contact-link:hover {
+  color: var(--brand-ink);
+  background: var(--brand-strong);
+  transform: translateY(-1px);
+}
+
+/* FINAL LINKS */
+
+#main .terms-related {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: .93rem;
+}
+
+/* DESKTOP */
+
+@media (min-width: 58rem) {
+  #main .terms-layout {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  #main .terms-toc {
+    position: sticky;
+    top: calc(var(--header-h, 4.25rem) + 1.25rem);
+    max-height: calc(100vh - var(--header-h, 4.25rem) - 2.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #main .terms-toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 40rem) {
+  #main .terms-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #main .terms-contact {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #main .terms-contact-link {
+    width: 100%;
+  }
+
+  #main .terms-document {
+    padding: 1rem;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  #main .terms-toc a,
+  #main .terms-contact-link {
+    transition: none;
+  }
+}
+</style>
+
 <script src="/assets/app.js" defer></script>
 </head>
+
 <body>
+
 <a class="skip" href="#main">Skip to content</a>
-<div id="site-header" data-include="/header.html"><noscript><nav class="nojs-nav" aria-label="Primary"><a href="/">Home</a><a href="/marketplace">Marketplace</a><a href="/tools">Our Tools</a><a href="/guides">Guides</a><a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare</a><a href="/contact">Contact</a></nav></noscript></div>
+
+<div id="site-header" data-include="/header.html">
+  <noscript>
+    <nav class="nojs-nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/tools">Our Tools</a>
+      <a href="/guides">Guides</a>
+      <a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </noscript>
+</div>
+
 <main id="main">
-<section class="hero compact"><div class="wrap"><h1>Terms of Use</h1><p class="muted">Last updated 2026-10-24</p></div></section>
-<div class="wrap sec prose narrow"><p class="notice"><strong>Draft for owner review.</strong> This text is a general starting point, not legal advice. The site owner should have it reviewed and add business details before relying on it.</p>
-<h2>Use of this site</h2><p>Maxpro Land provides general information about digital products and tools. By using the site you agree to use it lawfully and not to disrupt it.</p>
-<h2>Third-party products</h2><p>Products listed are supplied by third parties under their own terms. Any purchase is a contract between you and the vendor or its payment processor, not Maxpro Land. Product details such as features and prices can change, so check the vendor's official page before buying.</p>
-<h2>Affiliate links</h2><p>Some links earn us a commission. See the <a href="/affiliate-disclosure">Affiliate Disclosure</a>.</p>
-<h2>Disclaimer</h2><p>Content is provided as is, with no promise of results, income or suitability for your purposes. It is not financial, legal or professional advice. Maxpro Land does not provide medical advice and does not list health products here; health and wellness products are offered on a <a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">separate site</a> with its own terms and policies.</p>
-<h2>Our own tools</h2><p>Tools we build may be released with additional terms, which will be shown with each tool.</p>
-<h2>Changes and contact</h2><p>We may update these terms and the site at any time. Questions can be sent through the <a href="/contact">contact form</a>. [Owner: add legal entity name, governing law and jurisdiction.]</p></div>
+
+  <!-- PAGE INTRODUCTION -->
+
+  <section class="terms-hero">
+    <div class="terms-hero-inner">
+      <p class="terms-eyebrow">Legal information</p>
+      <h1>Terms of Use</h1>
+      <p class="terms-date">
+        Last updated:
+        <time datetime="2026-10-24">2026-10-24</time>
+      </p>
+    </div>
+  </section>
+
+  <div class="terms-layout">
+
+    <!-- CONTENT NAVIGATION -->
+
+    <nav class="terms-toc" aria-labelledby="terms-toc-title">
+      <h2 id="terms-toc-title">On this page</h2>
+
+      <ol>
+        <li><a href="#acceptance">Acceptance of terms</a></li>
+        <li><a href="#about">About Maxpro Land</a></li>
+        <li><a href="#eligibility">Eligibility and access</a></li>
+        <li><a href="#acceptable-use">Acceptable use</a></li>
+        <li><a href="#information">Product information</a></li>
+        <li><a href="#third-party">Third-party services</a></li>
+        <li><a href="#affiliate">Affiliate relationships</a></li>
+        <li><a href="#our-tools">Our products and tools</a></li>
+        <li><a href="#intellectual-property">Intellectual property</a></li>
+        <li><a href="#disclaimer">Disclaimers</a></li>
+        <li><a href="#liability">Limitation of liability</a></li>
+        <li><a href="#availability">Availability and changes</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#separate-site">Separate healthcare site</a></li>
+        <li><a href="#general">General provisions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
+
+    <!-- TERMS DOCUMENT -->
+
+    <article class="terms-document">
+
+      <div class="terms-notice">
+        <p>
+          <strong>Important:</strong>
+          Please read these Terms of Use before accessing or using Maxpro Land.
+          They explain the conditions that apply to our website, digital product
+          information, resources and tools.
+        </p>
+      </div>
+
+      <section class="terms-section" id="acceptance">
+        <h2>1. Acceptance of Terms</h2>
+
+        <p>
+          These Terms of Use govern your access to and use of the Maxpro Land
+          website, including its pages, content, product listings, guides,
+          resources and tools.
+        </p>
+
+        <p>
+          By accessing or using the website, you acknowledge that you have
+          read and understood these Terms and agree to comply with them.
+          If you do not agree, please discontinue using the website.
+        </p>
+      </section>
+
+      <section class="terms-section" id="about">
+        <h2>2. About Maxpro Land</h2>
+
+        <p>
+          Maxpro Land is a digital discovery platform focused on presenting
+          digital products, software, online services, applications, APIs,
+          practical tools and other technology-based solutions.
+        </p>
+
+        <p>
+          The platform organizes and presents information to help visitors
+          explore available solutions and make more informed decisions.
+          Depending on the listing, products may be developed by independent
+          third parties or published as Maxpro Land's own products.
+        </p>
+
+        <p>
+          Maxpro Land is an information and discovery platform. Unless
+          expressly stated otherwise, we are not the developer, manufacturer,
+          seller, payment processor or service provider of third-party
+          products displayed on the website.
+        </p>
+      </section>
+
+      <section class="terms-section" id="eligibility">
+        <h2>3. Eligibility and Access</h2>
+
+        <p>
+          You may use Maxpro Land only in compliance with applicable laws
+          and these Terms.
+        </p>
+
+        <p>
+          You are responsible for ensuring that your access to and use of
+          the website is lawful in your location and that you have the
+          necessary authority to use any services or products you access
+          through it.
+        </p>
+      </section>
+
+      <section class="terms-section" id="acceptable-use">
+        <h2>4. Acceptable Use</h2>
+
+        <p>
+          You agree to use Maxpro Land responsibly and not to interfere
+          with the website, its infrastructure, its security or the
+          experience of other visitors.
+        </p>
+
+        <p>You must not:</p>
+
+        <ul>
+          <li>
+            Use the website for unlawful, fraudulent or misleading purposes.
+          </li>
+          <li>
+            Attempt unauthorized access to the website, its systems,
+            accounts, services or underlying infrastructure.
+          </li>
+          <li>
+            Introduce malicious software, harmful code or activities
+            intended to disrupt website operations.
+          </li>
+          <li>
+            Attempt to overload, damage, interfere with or compromise
+            the website or its services.
+          </li>
+          <li>
+            Scrape, copy, reproduce or commercially exploit website content
+            in ways that violate applicable laws or intellectual property rights.
+          </li>
+          <li>
+            Misrepresent your identity, affiliation or relationship with
+            Maxpro Land.
+          </li>
+        </ul>
+
+        <p>
+          We reserve the right to restrict access where reasonably necessary
+          to protect the website, its visitors or its operations.
+        </p>
+      </section>
+
+      <section class="terms-section" id="information">
+        <h2>5. Product Information and Listings</h2>
+
+        <p>
+          Maxpro Land aims to present useful, relevant and clearly organized
+          information about digital products and services. Product descriptions,
+          features, availability, compatibility, pricing and other details
+          may originate from vendors, developers, publicly available sources
+          or our own research.
+        </p>
+
+        <p>
+          Although we make reasonable efforts to maintain useful and accurate
+          information, we cannot guarantee that every listing is complete,
+          current, error-free or suitable for every visitor.
+        </p>
+
+        <p>
+          Product providers may change their services, features, subscription
+          plans, prices, policies or availability without notifying us.
+        </p>
+
+        <p>
+          Before making a purchase, subscription or other commitment, you
+          should independently verify the relevant information on the
+          provider's official website.
+        </p>
+
+        <p>
+          A listing or presentation on Maxpro Land does not constitute
+          a guarantee, endorsement or promise of performance or results.
+        </p>
+      </section>
+
+      <section class="terms-section" id="third-party">
+        <h2>6. Third-Party Websites and Services</h2>
+
+        <p>
+          Maxpro Land may contain links to external websites, applications,
+          platforms and services operated by independent third parties.
+          These links are provided to help visitors access additional
+          information or explore available products and services.
+        </p>
+
+        <p>
+          External websites and services operate independently of Maxpro Land.
+          We do not control their content, security, availability, policies,
+          products, transactions or business practices.
+        </p>
+
+        <p>
+          When you follow an external link, you leave our website and become
+          subject to the destination provider's applicable terms, privacy
+          policy and other conditions.
+        </p>
+
+        <p>
+          Any purchase, subscription, registration, payment, download or
+          agreement made with a third-party provider is your responsibility
+          and is governed by that provider's terms.
+        </p>
+      </section>
+
+      <section class="terms-section" id="affiliate">
+        <h2>7. Affiliate Relationships</h2>
+
+        <p>
+          Some product links and recommendations on Maxpro Land may be
+          affiliate links. This means we may receive a commission when
+          visitors complete qualifying purchases or actions through
+          certain links.
+        </p>
+
+        <p>
+          Affiliate commissions are generally paid by the relevant vendor
+          or affiliate program and do not increase the purchase price
+          charged to you.
+        </p>
+
+        <p>
+          We aim to identify monetized links clearly and maintain transparent
+          product presentations.
+        </p>
+
+        <p>
+          Affiliate relationships do not constitute a guarantee of product
+          quality, performance, suitability or results.
+        </p>
+
+        <p>
+          For additional information, please read our
+          <a href="/affiliate-disclosure">Affiliate Disclosure</a>.
+        </p>
+      </section>
+
+      <section class="terms-section" id="our-tools">
+        <h2>8. Our Products and Tools</h2>
+
+        <p>
+          Maxpro Land may develop, publish or provide its own digital
+          products and tools, including software utilities, APIs,
+          converters, online applications and other technology-based
+          resources.
+        </p>
+
+        <p>
+          Individual products or tools may have additional instructions,
+          usage restrictions, technical requirements or specific terms.
+          Where applicable, those conditions will be presented alongside
+          the relevant product or service.
+        </p>
+
+        <p>
+          Unless expressly stated otherwise, access to a tool or resource
+          does not imply a guarantee of uninterrupted operation,
+          compatibility or suitability for a particular purpose.
+        </p>
+      </section>
+
+      <section class="terms-section" id="intellectual-property">
+        <h2>9. Intellectual Property</h2>
+
+        <p>
+          The website's original design, branding, written content,
+          graphics, layout and other materials created for Maxpro Land
+          are protected by applicable intellectual property laws.
+        </p>
+
+        <p>
+          Third-party names, logos, trademarks, product images and other
+          materials remain the property of their respective owners.
+          Their appearance on Maxpro Land does not imply ownership or
+          a partnership unless expressly stated.
+        </p>
+
+        <p>
+          You may access and use website content for personal,
+          non-commercial informational purposes.
+        </p>
+
+        <p>
+          You must not reproduce, republish, distribute, modify or
+          commercially exploit protected website materials without
+          appropriate authorization, except where permitted by law.
+        </p>
+      </section>
+
+      <section class="terms-section" id="disclaimer">
+        <h2>10. Disclaimers</h2>
+
+        <p>
+          Maxpro Land and its content are provided on an
+          "as available" and "as is" basis, to the extent permitted
+          by applicable law.
+        </p>
+
+        <p>
+          We make no express or implied guarantees regarding the
+          accuracy, completeness, availability, reliability or
+          suitability of website content, product information
+          or external services.
+        </p>
+
+        <p>
+          Information published on Maxpro Land is provided for
+          general informational and discovery purposes. It does
+          not constitute professional, financial, legal, technical
+          or other specialized advice.
+        </p>
+
+        <p>
+          Product performance, availability, compatibility and
+          results depend on factors that may be outside our control.
+          Visitors should independently evaluate products and
+          services before relying on them.
+        </p>
+
+        <p>
+          Maxpro Land does not provide medical advice and does
+          not list health products on this platform.
+        </p>
+      </section>
+
+      <section class="terms-section" id="liability">
+        <h2>11. Limitation of Liability</h2>
+
+        <p>
+          To the maximum extent permitted by applicable law,
+          Maxpro Land shall not be liable for indirect, incidental,
+          special, consequential or punitive losses arising from
+          or related to your access to or use of the website.
+        </p>
+
+        <p>
+          This includes, without limitation, losses resulting from:
+        </p>
+
+        <ul>
+          <li>
+            Reliance on information, descriptions or recommendations
+            published on the website.
+          </li>
+          <li>
+            Purchases, subscriptions or transactions involving
+            third-party providers.
+          </li>
+          <li>
+            Errors, interruptions, technical failures or temporary
+            unavailability of the website.
+          </li>
+          <li>
+            Unauthorized access, data loss or security incidents
+            beyond our reasonable control.
+          </li>
+          <li>
+            Changes, discontinuation or unavailability of
+            third-party products and services.
+          </li>
+        </ul>
+
+        <p>
+          Nothing in these Terms excludes or limits liability
+          where such exclusion or limitation is prohibited
+          by applicable law.
+        </p>
+      </section>
+
+      <section class="terms-section" id="availability">
+        <h2>12. Website Availability and Changes</h2>
+
+        <p>
+          We aim to keep Maxpro Land accessible and functional.
+          However, we do not guarantee uninterrupted or
+          error-free availability.
+        </p>
+
+        <p>
+          Website content, product listings, features, tools
+          and services may be updated, modified, suspended
+          or discontinued as the platform develops.
+        </p>
+
+        <p>
+          We may also revise these Terms when necessary.
+          Updated versions will be published on this page
+          with a revised last-updated date where appropriate.
+        </p>
+
+        <p>
+          Your continued use of the website after revised
+          Terms are published constitutes acceptance of
+          those changes, to the extent permitted by law.
+        </p>
+      </section>
+
+      <section class="terms-section" id="privacy">
+        <h2>13. Privacy and Data Protection</h2>
+
+        <p>
+          Your use of Maxpro Land may involve the processing
+          of certain information as described in our
+          <a href="/privacy-policy">Privacy Policy</a>.
+        </p>
+
+        <p>
+          Our Privacy Policy explains how information may
+          be collected, used, stored and handled when you
+          visit or interact with the website.
+        </p>
+
+        <p>
+          By using the website, you acknowledge that you
+          should review the Privacy Policy to understand
+          the relevant privacy practices.
+        </p>
+      </section>
+
+      <section class="terms-section" id="separate-site">
+        <h2>14. Separate Healthcare Website</h2>
+
+        <p>
+          Health and wellness products are not part of
+          Maxpro Land's core product listings.
+        </p>
+
+        <p>
+          Visitors looking for healthcare-related content
+          can access our separate healthcare-focused website:
+        </p>
+
+        <p>
+          <a href="https://maxprohealth.pages.dev"
+             target="_blank"
+             rel="noopener noreferrer">
+            MaxproHealth
+            <span aria-hidden="true">↗</span>
+            <span class="sr">(opens in a new tab)</span>
+          </a>
+        </p>
+
+        <p>
+          The separate website operates under its own
+          applicable terms, privacy practices and disclosures.
+          These Maxpro Land Terms do not replace the policies
+          published on that website.
+        </p>
+      </section>
+
+      <section class="terms-section" id="general">
+        <h2>15. General Provisions</h2>
+
+        <h3>Severability</h3>
+        <p>
+          If any provision of these Terms is found to be
+          invalid or unenforceable, the remaining provisions
+          will continue to apply to the extent permitted by law.
+        </p>
+
+        <h3>No Waiver</h3>
+        <p>
+          Failure to enforce any provision of these Terms
+          does not constitute a waiver of the right to
+          enforce that provision later.
+        </p>
+
+        <h3>Applicable Law</h3>
+        <p>
+          These Terms are subject to applicable laws.
+          Any mandatory consumer rights or legal protections
+          available to you under applicable law remain
+          unaffected by these Terms.
+        </p>
+
+        <h3>Entire Agreement</h3>
+        <p>
+          These Terms, together with the applicable policies
+          referenced on the website, govern your use of
+          Maxpro Land.
+        </p>
+      </section>
+
+      <section class="terms-section terms-final" id="contact">
+        <h2>16. Contact</h2>
+
+        <p>
+          If you have questions about these Terms, website
+          policies or the operation of Maxpro Land, please
+          contact us through our official contact page.
+        </p>
+
+        <div class="terms-contact">
+          <div>
+            <p><strong>Contact Maxpro Land</strong></p>
+            <p class="muted">
+              Send us your question or request through
+              the contact form.
+            </p>
+          </div>
+
+          <a class="terms-contact-link" href="/contact">
+            Contact Us
+          </a>
+        </div>
+
+        <p class="terms-related">
+          Related policies:
+          <a href="/privacy-policy">Privacy Policy</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/affiliate-disclosure">Affiliate Disclosure</a>
+        </p>
+      </section>
+
+    </article>
+  </div>
 </main>
-<div id="site-footer" data-include="/footer.html"><noscript><nav class="nojs-nav" aria-label="Legal"><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms of Use</a><a href="/privacy-policy">Privacy Policy</a></nav></noscript></div>
+
+<!-- EXISTING HEADER AND FOOTER -->
+
+<div id="site-footer" data-include="/footer.html">
+  <noscript>
+    <nav class="nojs-nav" aria-label="Legal">
+      <a href="/affiliate-disclosure">Affiliate Disclosure</a>
+      <a href="/terms">Terms of Use</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+    </nav>
+  </noscript>
+</div>
+
+<!-- EXISTING SCROLL-UP CONTROL -->
+
 <div data-include="/scroll-up.html"></div>
+
 </body>
 </html>
