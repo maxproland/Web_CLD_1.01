@@ -2,7 +2,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-   
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -32,15 +31,12 @@
 
 <script src="/assets/theme-init.js"></script>
 <link rel="stylesheet" href="/assets/theme.css">
-
-<link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/styles.css">
-   
+
 <style>
 /* =====================================================
    MAXPRO LAND — TERMS OF USE
-   Self-contained page styling
-   Responsive / Light & Dark themes
+   Self-contained responsive page styling
 ===================================================== */
 
 #main,
@@ -317,29 +313,53 @@
   font-size: .93rem;
 }
 
+/* CONTACT BUTTON — BOTH THEMES */
+
 #main .terms-contact-link {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  min-height: 2.7rem;
-  padding: .65rem 1.05rem;
-  color: var(--brand-ink);
-  background: var(--brand);
-  border: 1px solid var(--brand);
+  min-height: 2.9rem;
+  padding: .7rem 1.4rem;
+  color: #ffffff;
+  background: #0f4c81;
+  border: 2px solid #0f4c81;
   border-radius: 9px;
-  font-weight: 700;
+  font-weight: 750;
   text-decoration: none !important;
+  box-shadow: 0 3px 8px rgb(15 76 129 / 22%);
   transition: background-color .18s ease, transform .18s ease;
 }
 
 #main .terms-contact-link:hover {
-  color: var(--brand-ink);
-  background: var(--brand-strong);
-  transform: translateY(-1px);
+  color: #ffffff;
+  background: #08375e;
+  border-color: #08375e;
+  transform: translateY(-2px);
 }
 
-/* FINAL LINKS */
+/* DARK THEME */
+
+:root[data-theme="dark"] #main .terms-contact-link {
+  color: #0b1d30;
+  background: #7cc0ff;
+  border-color: #7cc0ff;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 30%);
+}
+
+:root[data-theme="dark"] #main .terms-contact-link:hover {
+  color: #0b1d30;
+  background: #a8d6ff;
+  border-color: #a8d6ff;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+#main .terms-contact-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
 
 #main .terms-related {
   margin-top: 1.25rem;
@@ -389,7 +409,7 @@
   }
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
   #main .terms-toc a,
@@ -421,8 +441,6 @@
 
 <main id="main">
 
-  <!-- PAGE INTRODUCTION -->
-
   <section class="terms-hero">
     <div class="terms-hero-inner">
       <p class="terms-eyebrow">Legal information</p>
@@ -436,11 +454,8 @@
 
   <div class="terms-layout">
 
-    <!-- CONTENT NAVIGATION -->
-
     <nav class="terms-toc" aria-labelledby="terms-toc-title">
       <h2 id="terms-toc-title">On this page</h2>
-
       <ol>
         <li><a href="#acceptance">Acceptance of terms</a></li>
         <li><a href="#about">About Maxpro Land</a></li>
@@ -461,8 +476,6 @@
       </ol>
     </nav>
 
-    <!-- TERMS DOCUMENT -->
-
     <article class="terms-document">
 
       <div class="terms-notice">
@@ -476,13 +489,11 @@
 
       <section class="terms-section" id="acceptance">
         <h2>1. Acceptance of Terms</h2>
-
         <p>
           These Terms of Use govern your access to and use of the Maxpro Land
           website, including its pages, content, product listings, guides,
           resources and tools.
         </p>
-
         <p>
           By accessing or using the website, you acknowledge that you have
           read and understood these Terms and agree to comply with them.
@@ -492,20 +503,17 @@
 
       <section class="terms-section" id="about">
         <h2>2. About Maxpro Land</h2>
-
         <p>
           Maxpro Land is a digital discovery platform focused on presenting
           digital products, software, online services, applications, APIs,
           practical tools and other technology-based solutions.
         </p>
-
         <p>
           The platform organizes and presents information to help visitors
           explore available solutions and make more informed decisions.
           Depending on the listing, products may be developed by independent
           third parties or published as Maxpro Land's own products.
         </p>
-
         <p>
           Maxpro Land is an information and discovery platform. Unless
           expressly stated otherwise, we are not the developer, manufacturer,
@@ -516,12 +524,10 @@
 
       <section class="terms-section" id="eligibility">
         <h2>3. Eligibility and Access</h2>
-
         <p>
           You may use Maxpro Land only in compliance with applicable laws
           and these Terms.
         </p>
-
         <p>
           You are responsible for ensuring that your access to and use of
           the website is lawful in your location and that you have the
@@ -532,41 +538,20 @@
 
       <section class="terms-section" id="acceptable-use">
         <h2>4. Acceptable Use</h2>
-
         <p>
           You agree to use Maxpro Land responsibly and not to interfere
           with the website, its infrastructure, its security or the
           experience of other visitors.
         </p>
-
         <p>You must not:</p>
-
         <ul>
-          <li>
-            Use the website for unlawful, fraudulent or misleading purposes.
-          </li>
-          <li>
-            Attempt unauthorized access to the website, its systems,
-            accounts, services or underlying infrastructure.
-          </li>
-          <li>
-            Introduce malicious software, harmful code or activities
-            intended to disrupt website operations.
-          </li>
-          <li>
-            Attempt to overload, damage, interfere with or compromise
-            the website or its services.
-          </li>
-          <li>
-            Scrape, copy, reproduce or commercially exploit website content
-            in ways that violate applicable laws or intellectual property rights.
-          </li>
-          <li>
-            Misrepresent your identity, affiliation or relationship with
-            Maxpro Land.
-          </li>
+          <li>Use the website for unlawful, fraudulent or misleading purposes.</li>
+          <li>Attempt unauthorized access to the website, its systems, accounts, services or underlying infrastructure.</li>
+          <li>Introduce malicious software, harmful code or activities intended to disrupt website operations.</li>
+          <li>Attempt to overload, damage, interfere with or compromise the website or its services.</li>
+          <li>Scrape, copy, reproduce or commercially exploit website content in ways that violate applicable laws or intellectual property rights.</li>
+          <li>Misrepresent your identity, affiliation or relationship with Maxpro Land.</li>
         </ul>
-
         <p>
           We reserve the right to restrict access where reasonably necessary
           to protect the website, its visitors or its operations.
@@ -575,7 +560,6 @@
 
       <section class="terms-section" id="information">
         <h2>5. Product Information and Listings</h2>
-
         <p>
           Maxpro Land aims to present useful, relevant and clearly organized
           information about digital products and services. Product descriptions,
@@ -583,24 +567,20 @@
           may originate from vendors, developers, publicly available sources
           or our own research.
         </p>
-
         <p>
           Although we make reasonable efforts to maintain useful and accurate
           information, we cannot guarantee that every listing is complete,
           current, error-free or suitable for every visitor.
         </p>
-
         <p>
           Product providers may change their services, features, subscription
           plans, prices, policies or availability without notifying us.
         </p>
-
         <p>
           Before making a purchase, subscription or other commitment, you
           should independently verify the relevant information on the
           provider's official website.
         </p>
-
         <p>
           A listing or presentation on Maxpro Land does not constitute
           a guarantee, endorsement or promise of performance or results.
@@ -609,26 +589,22 @@
 
       <section class="terms-section" id="third-party">
         <h2>6. Third-Party Websites and Services</h2>
-
         <p>
           Maxpro Land may contain links to external websites, applications,
           platforms and services operated by independent third parties.
           These links are provided to help visitors access additional
           information or explore available products and services.
         </p>
-
         <p>
           External websites and services operate independently of Maxpro Land.
           We do not control their content, security, availability, policies,
           products, transactions or business practices.
         </p>
-
         <p>
           When you follow an external link, you leave our website and become
           subject to the destination provider's applicable terms, privacy
           policy and other conditions.
         </p>
-
         <p>
           Any purchase, subscription, registration, payment, download or
           agreement made with a third-party provider is your responsibility
@@ -638,30 +614,25 @@
 
       <section class="terms-section" id="affiliate">
         <h2>7. Affiliate Relationships</h2>
-
         <p>
           Some product links and recommendations on Maxpro Land may be
           affiliate links. This means we may receive a commission when
           visitors complete qualifying purchases or actions through
           certain links.
         </p>
-
         <p>
           Affiliate commissions are generally paid by the relevant vendor
           or affiliate program and do not increase the purchase price
           charged to you.
         </p>
-
         <p>
           We aim to identify monetized links clearly and maintain transparent
           product presentations.
         </p>
-
         <p>
           Affiliate relationships do not constitute a guarantee of product
           quality, performance, suitability or results.
         </p>
-
         <p>
           For additional information, please read our
           <a href="/affiliate-disclosure">Affiliate Disclosure</a>.
@@ -670,21 +641,18 @@
 
       <section class="terms-section" id="our-tools">
         <h2>8. Our Products and Tools</h2>
-
         <p>
           Maxpro Land may develop, publish or provide its own digital
           products and tools, including software utilities, APIs,
           converters, online applications and other technology-based
           resources.
         </p>
-
         <p>
           Individual products or tools may have additional instructions,
           usage restrictions, technical requirements or specific terms.
           Where applicable, those conditions will be presented alongside
           the relevant product or service.
         </p>
-
         <p>
           Unless expressly stated otherwise, access to a tool or resource
           does not imply a guarantee of uninterrupted operation,
@@ -694,25 +662,21 @@
 
       <section class="terms-section" id="intellectual-property">
         <h2>9. Intellectual Property</h2>
-
         <p>
           The website's original design, branding, written content,
           graphics, layout and other materials created for Maxpro Land
           are protected by applicable intellectual property laws.
         </p>
-
         <p>
           Third-party names, logos, trademarks, product images and other
           materials remain the property of their respective owners.
           Their appearance on Maxpro Land does not imply ownership or
           a partnership unless expressly stated.
         </p>
-
         <p>
           You may access and use website content for personal,
           non-commercial informational purposes.
         </p>
-
         <p>
           You must not reproduce, republish, distribute, modify or
           commercially exploit protected website materials without
@@ -722,34 +686,29 @@
 
       <section class="terms-section" id="disclaimer">
         <h2>10. Disclaimers</h2>
-
         <p>
           Maxpro Land and its content are provided on an
           "as available" and "as is" basis, to the extent permitted
           by applicable law.
         </p>
-
         <p>
           We make no express or implied guarantees regarding the
           accuracy, completeness, availability, reliability or
           suitability of website content, product information
           or external services.
         </p>
-
         <p>
           Information published on Maxpro Land is provided for
           general informational and discovery purposes. It does
           not constitute professional, financial, legal, technical
           or other specialized advice.
         </p>
-
         <p>
           Product performance, availability, compatibility and
           results depend on factors that may be outside our control.
           Visitors should independently evaluate products and
           services before relying on them.
         </p>
-
         <p>
           Maxpro Land does not provide medical advice and does
           not list health products on this platform.
@@ -758,41 +717,20 @@
 
       <section class="terms-section" id="liability">
         <h2>11. Limitation of Liability</h2>
-
         <p>
           To the maximum extent permitted by applicable law,
           Maxpro Land shall not be liable for indirect, incidental,
           special, consequential or punitive losses arising from
           or related to your access to or use of the website.
         </p>
-
-        <p>
-          This includes, without limitation, losses resulting from:
-        </p>
-
+        <p>This includes, without limitation, losses resulting from:</p>
         <ul>
-          <li>
-            Reliance on information, descriptions or recommendations
-            published on the website.
-          </li>
-          <li>
-            Purchases, subscriptions or transactions involving
-            third-party providers.
-          </li>
-          <li>
-            Errors, interruptions, technical failures or temporary
-            unavailability of the website.
-          </li>
-          <li>
-            Unauthorized access, data loss or security incidents
-            beyond our reasonable control.
-          </li>
-          <li>
-            Changes, discontinuation or unavailability of
-            third-party products and services.
-          </li>
+          <li>Reliance on information, descriptions or recommendations published on the website.</li>
+          <li>Purchases, subscriptions or transactions involving third-party providers.</li>
+          <li>Errors, interruptions, technical failures or temporary unavailability of the website.</li>
+          <li>Unauthorized access, data loss or security incidents beyond our reasonable control.</li>
+          <li>Changes, discontinuation or unavailability of third-party products and services.</li>
         </ul>
-
         <p>
           Nothing in these Terms excludes or limits liability
           where such exclusion or limitation is prohibited
@@ -802,25 +740,21 @@
 
       <section class="terms-section" id="availability">
         <h2>12. Website Availability and Changes</h2>
-
         <p>
           We aim to keep Maxpro Land accessible and functional.
           However, we do not guarantee uninterrupted or
           error-free availability.
         </p>
-
         <p>
           Website content, product listings, features, tools
           and services may be updated, modified, suspended
           or discontinued as the platform develops.
         </p>
-
         <p>
           We may also revise these Terms when necessary.
           Updated versions will be published on this page
           with a revised last-updated date where appropriate.
         </p>
-
         <p>
           Your continued use of the website after revised
           Terms are published constitutes acceptance of
@@ -830,19 +764,16 @@
 
       <section class="terms-section" id="privacy">
         <h2>13. Privacy and Data Protection</h2>
-
         <p>
           Your use of Maxpro Land may involve the processing
           of certain information as described in our
           <a href="/privacy-policy">Privacy Policy</a>.
         </p>
-
         <p>
           Our Privacy Policy explains how information may
           be collected, used, stored and handled when you
           visit or interact with the website.
         </p>
-
         <p>
           By using the website, you acknowledge that you
           should review the Privacy Policy to understand
@@ -852,17 +783,14 @@
 
       <section class="terms-section" id="separate-site">
         <h2>14. Separate Healthcare Website</h2>
-
         <p>
           Health and wellness products are not part of
           Maxpro Land's core product listings.
         </p>
-
         <p>
           Visitors looking for healthcare-related content
           can access our separate healthcare-focused website:
         </p>
-
         <p>
           <a href="https://maxprohealth.pages.dev"
              target="_blank"
@@ -872,7 +800,6 @@
             <span class="sr">(opens in a new tab)</span>
           </a>
         </p>
-
         <p>
           The separate website operates under its own
           applicable terms, privacy practices and disclosures.
@@ -916,7 +843,6 @@
 
       <section class="terms-section terms-final" id="contact">
         <h2>16. Contact</h2>
-
         <p>
           If you have questions about these Terms, website
           policies or the operation of Maxpro Land, please
@@ -949,8 +875,6 @@
   </div>
 </main>
 
-<!-- EXISTING HEADER AND FOOTER -->
-
 <div id="site-footer" data-include="/footer.html">
   <noscript>
     <nav class="nojs-nav" aria-label="Legal">
@@ -960,8 +884,6 @@
     </nav>
   </noscript>
 </div>
-
-<!-- EXISTING SCROLL-UP CONTROL -->
 
 <div data-include="/scroll-up.html"></div>
 
