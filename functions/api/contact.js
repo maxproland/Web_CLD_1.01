@@ -75,7 +75,7 @@ async function sendMail({ host, port, secure, user, pass, from, to, replyTo, sub
 
   try {
     await expect('220');
-    await command('EHLO mxpland1.pages.dev', '250');
+    await command('EHLO maxproland.pages.dev', '250');
     await command('AUTH LOGIN', '334');
     await command(base64(user), '334');
     await command(base64(pass), '235');
