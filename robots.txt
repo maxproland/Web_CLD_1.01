@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://mxpland1.pages.dev/sitemap.xml
+Sitemap: https://maxproland.pages.dev/sitemap.xml
