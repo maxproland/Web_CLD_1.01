@@ -422,8 +422,7 @@
           setDir('en');
 
           alert(
-            'Translation could not be loaded: ' +
-            (error && error.message ? error.message : 'unknown error')
+            'Translation could not be loaded. Please check your connection and try again.'
           );
 
         } finally {
@@ -781,4 +780,242 @@
 
       /* Filters. */
 
-      const
+      const fillSelect = (select, values, current) => {
+        values.forEach((value) => {
+          select.append(el('option', {
+            value,
+            text: value
+          }));
+        });
+
+        select.value = values.includes(current) ? current : '';
+      };
+
+      const categories = unique(all.map((p) => p.category));
+
+      fillSelect(category, categories, params.get('cat'));
+
+      fillSelect(
+        type,
+        unique(all.map((p) => p.type)),
+        params.get('type')
+      );
+
+      query.value = params.get('q') || '';
+
+      const run = () => {
+        const term = query.value.trim().toLowerCase();
+
+        const matches = all.filter((p) =>
+          (!category.value || p.category === category.value) &&
+          (!type.value || p.type === type.value) &&
+          (
+            !term ||
+            [
+              p.name,
+              p.description,
+              p.vendor,
+              p.category,
+              (p.tags || []).join(' ')
+            ].join(' ').toLowerCase().includes(term)
+          )
+        );
+
+        results.replaceChildren(...matches.map(productCard));
+
+        chips.querySelectorAll('button').forEach((chip) => {
+          chip.setAttribute(
+            'aria-pressed',
+            String(chip.textContent === category.value)
+          );
+        });
+
+        if (!all.length) {
+          status.textContent =
+            'No products have been published yet. The marketplace is being curated, so please check back soon or read our guides.';
+        } else if (matches.length) {
+          status.textContent =
+            matches.length + ' product' +
+            (matches.length > 1 ? 's' : '') +
+            ' found.';
+        } else {
+          status.textContent =
+            'No products match your search. Try different words or reset the filters.';
+        }
+
+        const next = new URLSearchParams();
+
+        if (query.value.trim()) {
+          next.set('q', query.value.trim());
+        }
+
+        if (category.value) next.set('cat', category.value);
+        if (type.value) next.set('type', type.value);
+
+        history.replaceState(
+          null,
+          '',
+          '/marketplace' + (next.toString() ? '?' + next : '')
+        );
+      };
+
+      if (categories.length) {
+        chips.hidden = false;
+
+        chips.replaceChildren(
+          ...categories.map((name) => {
+            const chip = el('button', {
+              type: 'button',
+              'aria-pressed': 'false',
+              text: name
+            });
+
+            chip.addEventListener('click', () => {
+              category.value =
+                category.value === name ? '' : name;
+
+              run();
+            });
+
+            return chip;
+          })
+        );
+      }
+
+      ['input', 'change'].forEach((name) => {
+        form.addEventListener(name, run);
+      });
+
+      form.addEventListener('reset', () => {
+        setTimeout(run);
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+      });
+
+      run();
+
+    }).catch(() => {
+      status.textContent =
+        'The product catalog could not be loaded. Please try again later.';
+    });
+  }
+
+  function initFeatured() {
+    const box = doc.getElementById('featured');
+    const status = doc.getElementById('featured-status');
+
+    if (!box) return;
+
+    loadProducts().then((all) => {
+      const featured = all
+        .filter((p) => p.featured)
+        .slice(0, 6);
+
+      box.replaceChildren(...featured.map(productCard));
+
+      status.textContent = featured.length
+        ? ''
+        : 'No featured products yet. The marketplace is being curated.';
+
+      const categories = unique(all.map((p) => p.category));
+
+      const chips = doc.getElementById('cat-chips');
+
+      if (categories.length) {
+        chips.hidden = false;
+
+        chips.replaceChildren(
+          ...categories.map((name) =>
+            el('a', {
+              href: '/marketplace?cat=' + encodeURIComponent(name),
+              text: name
+            })
+          )
+        );
+      }
+
+    }).catch(() => {
+      status.textContent =
+        'Featured products are unavailable right now.';
+    });
+  }
+
+  /* ---------- 5. Contact form ---------- */
+
+  function initContactForm() {
+    const form = doc.getElementById('contact-form');
+
+    if (!form) return;
+
+    const status = doc.getElementById('form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const openedAt = Date.now();
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form));
+
+      data.consent = form.consent.checked;
+
+      data.t = Date.now() - openedAt;
+
+      button.disabled = true;
+
+      status.className = '';
+      status.textContent = 'Sending…';
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+
+          headers: {
+            'content-type': 'application/json'
+          },
+
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.ok) {
+          location.assign('/thank-you');
+          return;
+        }
+
+        status.className = 'err';
+
+        status.textContent =
+          result.error ||
+          'Sorry, your message could not be sent. Please try again later.';
+
+      } catch (error) {
+        status.className = 'err';
+
+        status.textContent =
+          'Network problem. Please check your connection and try again.';
+      }
+
+      button.disabled = false;
+    });
+  }
+
+  /* ---------- Start ---------- */
+
+  Promise.all(
+    [...doc.querySelectorAll('[data-include]')].map(loadInclude)
+  ).then(() => {
+    initHeader();
+    initFooter();
+    initScrollUp();
+  });
+
+  initMarketplace();
+  initFeatured();
+  initContactForm();
+
+})();
