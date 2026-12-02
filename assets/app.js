@@ -50,15 +50,64 @@
 
   /* ---------- 1. Global components ---------- */
 
+  /* Fallback links shown when a component cannot be loaded (network error, blocked fetch). */
+  const FALLBACK_LINKS = {
+    '/header.html': {
+      label: 'Primary',
+      links: [
+        ['Home', '/'],
+        ['Marketplace', '/marketplace'],
+        ['Our Tools', '/tools'],
+        ['Guides', '/guides'],
+        ['Healthcare', 'https://maxprohealth.pages.dev', true],
+        ['Contact', '/contact'],
+      ],
+    },
+    '/footer.html': {
+      label: 'Legal',
+      links: [
+        ['Affiliate Disclosure', '/affiliate-disclosure'],
+        ['Terms of Use', '/terms'],
+        ['Privacy Policy', '/privacy-policy'],
+      ],
+    },
+  };
+
+  function buildFallback(path) {
+    const config = FALLBACK_LINKS[path];
+    if (!config) return null;
+
+    const nav = el('nav', { class: 'nojs-nav', 'aria-label': config.label });
+    config.links.forEach(([text, href, external]) => {
+      const attrs = { href, text };
+      if (external) {
+        attrs.target = '_blank';
+        attrs.rel = 'noopener noreferrer';
+      }
+      nav.append(el('a', attrs));
+    });
+    return nav;
+  }
+
+  async function fetchInclude(path) {
+    const response = await fetch(path, { headers: { accept: 'text/html' } });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return response.text();
+  }
+
   async function loadInclude(mount) {
     const path = mount.dataset.include;
     if (!ALLOWED_INCLUDES.includes(path)) return;
 
     try {
-      const response = await fetch(path, { headers: { accept: 'text/html' } });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      let html;
+      try {
+        html = await fetchInclude(path);
+      } catch (firstError) {
+        html = await fetchInclude(path); /* one retry for a temporary network error */
+      }
 
-      const parsed = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const parsed = new DOMParser().parseFromString(html, 'text/html');
       const fragment = doc.createDocumentFragment();
 
       [...parsed.body.childNodes].forEach((node) => {
@@ -67,7 +116,9 @@
 
       mount.replaceChildren(sanitize(fragment));
     } catch (error) {
-      /* Keep the noscript fallback links. */
+      /* Show plain fallback links so the page is never left without navigation. */
+      const fallback = buildFallback(path);
+      if (fallback) mount.replaceChildren(fallback);
     }
   }
 
