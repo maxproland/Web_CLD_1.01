@@ -328,7 +328,10 @@
   box-shadow: 0 3px 8px rgb(15 76 129 / 22%);
   transition: background-color .18s ease, transform .18s ease;
 }
-
+:root:not([data-theme="dark"]) #main .privacy-contact-link {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
 #main .privacy-contact-link:hover {
   color: #ffffff;
   background: #08375e;
