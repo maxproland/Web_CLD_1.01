@@ -17,7 +17,8 @@
   /* ---------- GAS CONTACT ENDPOINT ---------- */
 
   const CONTACT_API =
-    'https://script.google.com/macros/s/AKfycbxHwbHBxpXsl3iHoRrQsk1KllQVeO7kYv-qJU7ENPXxzCZLpEM6FUScVajjk13lXiWDeA/exec';
+    "https://script.google.com/macros/s/AKfycbzrevtdQAbtmVdti4ng3e4VQBLmGf35ivvKfEmL1gGEBNXYdPU04PjKnoA_H2U2F32uwg/exec";
+    
 
   /* ---------- Helpers ---------- */
 
