@@ -3,10 +3,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Contact Us | Maxpro Land</title>
-<meta name="description" content="Get in touch with Maxpro Land for general inquiries, partnerships, feedback and corrections.">
+<meta name="description" content="Contact Maxpro Land with questions, partnership opportunities, feedback or corrections.">
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="https://maxproland.pages.dev/contact">
@@ -14,13 +14,12 @@
 <meta property="og:site_name" content="Maxpro Land">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact Us | Maxpro Land">
-<meta property="og:description" content="Questions, feedback or partnership opportunities? Connect with Maxpro Land.">
+<meta property="og:description" content="Questions, feedback or business inquiries? Get in touch with Maxpro Land.">
 <meta property="og:url" content="https://maxproland.pages.dev/contact">
 <meta property="og:image" content="https://maxproland.pages.dev/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="theme-color" content="#1666ad" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1666ad">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
@@ -32,294 +31,163 @@
 <script src="/assets/app.js" defer></script>
 
 <style>
-/* =========================================
+/* ==========================================
    MAXPRO LAND — CONTACT PAGE
-   Integrated global light/dark theme
-========================================= */
+   Integrated global theme
+========================================== */
 
 .contact-page {
   padding-bottom: 4rem;
 }
 
-/* Hero */
+/* HERO */
 
 .contact-hero {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  padding: 3.8rem 1.25rem 2.5rem;
+  text-align: center;
   background: var(--hero);
   border-bottom: 1px solid var(--border);
 }
 
 .contact-hero-inner {
-  max-width: 72rem;
-  margin: auto;
-  padding: 0 1.5rem;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .contact-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  margin: 0 0 1rem;
+  margin: 0 0 .8rem;
   color: var(--accent);
   font-size: .82rem;
-  font-weight: 750;
-  letter-spacing: .12em;
+  font-weight: 800;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
-.contact-eyebrow::before {
-  content: "";
-  width: 25px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 2px;
-}
-
 .contact-hero h1 {
-  max-width: 750px;
-  margin: 0 0 1.2rem;
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  line-height: 1.08;
+  margin: 0 0 .8rem;
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  line-height: 1.15;
   letter-spacing: -.045em;
   color: var(--text);
 }
 
-.contact-hero h1 span {
-  color: var(--accent);
-}
-
 .contact-hero-description {
-  max-width: 650px;
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  line-height: 1.85;
-}
-
-/* Main layout */
-
-.contact-main {
-  width: 100%;
-  max-width: 72rem;
+  max-width: 680px;
   margin: 0 auto;
-  padding: 3.5rem 1.5rem 1rem;
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: clamp(2rem, 5vw, 5rem);
-}
-
-/* Information column */
-
-.contact-info {
-  padding: .75rem 0;
-}
-
-.contact-info h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.65rem, 3vw, 2.15rem);
-  line-height: 1.25;
-  letter-spacing: -.025em;
-}
-
-.contact-info > p {
-  margin: 0;
-  max-width: 440px;
   color: var(--muted);
-  line-height: 1.85;
+  font-size: 1.02rem;
+  line-height: 1.8;
 }
 
-.contact-divider {
-  height: 1px;
-  margin: 2rem 0;
-  background: var(--border);
+/* FORM AREA */
+
+.contact-content {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.8rem 1.25rem 1rem;
 }
 
-.contact-topics-heading {
-  margin: 0 0 1.2rem;
-  font-size: 1rem;
-  font-weight: 750;
-}
-
-.contact-topic {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1.35rem;
-}
-
-.contact-topic-icon {
-  display: flex;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--accent);
-}
-
-.contact-topic-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.contact-topic h3 {
-  margin: 0 0 .25rem;
-  font-size: .98rem;
-  font-weight: 700;
-}
-
-.contact-topic p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.65;
-}
-
-.contact-note {
-  margin-top: 2rem;
-  padding: 1.2rem 1.3rem;
+.contact-card {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.contact-note h3 {
-  margin: 0 0 .4rem;
-  font-size: .95rem;
-}
-
-.contact-note p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .88rem;
-  line-height: 1.7;
-}
-
-/* Form card */
-
-.contact-form-card {
-  padding: clamp(1.4rem, 4vw, 2.25rem);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: 22px;
   box-shadow: var(--shadow);
 }
 
-.contact-form-header {
-  margin-bottom: 1.8rem;
-}
-
-.contact-form-header h2 {
-  margin: 0 0 .5rem;
-  font-size: 1.55rem;
-  letter-spacing: -.025em;
-}
-
-.contact-form-header p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .92rem;
-  line-height: 1.7;
-}
-
 .contact-form {
-  display: grid;
-  gap: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
 }
 
-.contact-field {
-  display: grid;
-  gap: .45rem;
-}
+/* INPUTS */
 
-.contact-field label {
-  margin: 0;
-  font-size: .9rem;
-  font-weight: 700;
-}
-
-.contact-field label .required {
-  color: var(--accent);
-}
-
-.contact-field input,
-.contact-field select,
-.contact-field textarea {
+.contact-form input:not([type="checkbox"]),
+.contact-form select,
+.contact-form textarea {
+  display: block;
   width: 100%;
-  min-height: 49px;
-  padding: .75rem .9rem;
+  max-width: none;
+  min-height: 54px;
+  padding: .85rem 1rem;
   color: var(--text);
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 14px;
   font: inherit;
-  font-size: .94rem;
-  transition: border-color .2s, box-shadow .2s, background .2s;
+  font-size: .96rem;
+  line-height: 1.5;
+  transition: border-color .2s, box-shadow .2s;
 }
 
-.contact-field textarea {
-  min-height: 155px;
-  resize: vertical;
-  line-height: 1.7;
-}
-
-.contact-field input::placeholder,
-.contact-field textarea::placeholder {
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
   color: var(--muted);
-  opacity: .75;
+  opacity: .85;
 }
 
-.contact-field input:focus,
-.contact-field select:focus,
-.contact-field textarea:focus {
+.contact-form select {
+  cursor: pointer;
+}
+
+.contact-form textarea {
+  min-height: 220px;
+  resize: vertical;
+  padding: 1rem;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
   outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.contact-field select {
-  cursor: pointer;
-}
-
-.contact-field select:invalid {
-  color: var(--muted);
-}
-
-.contact-field option {
+.contact-form option {
   color: var(--text);
   background: var(--surface);
 }
 
-.contact-field .field-hint {
-  margin: 0;
-  color: var(--muted);
-  font-size: .8rem;
+/* NAME AND EMAIL */
+
+.contact-form input[type="text"],
+.contact-form input[type="email"] {
+  height: 55px;
 }
 
-/* Consent */
+/* SUBJECT */
+
+.contact-form .subject-select {
+  appearance: auto;
+}
+
+/* MESSAGE COUNTER */
+
+.contact-message-info {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -.7rem;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+/* PRIVACY CONSENT */
 
 .contact-consent {
   display: flex;
   align-items: flex-start;
   gap: .7rem;
-  margin-top: .15rem;
+  margin-top: .35rem;
 }
 
 .contact-consent input {
   flex: 0 0 17px;
   width: 17px;
   height: 17px;
-  min-height: 17px;
-  margin: .25rem 0 0;
+  margin: .22rem 0 0;
   accent-color: var(--brand);
   cursor: pointer;
 }
@@ -327,45 +195,51 @@
 .contact-consent label {
   margin: 0;
   color: var(--muted);
-  font-size: .84rem;
+  font-size: .86rem;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.7;
   cursor: pointer;
 }
 
 .contact-consent a {
   color: var(--accent);
-  font-weight: 650;
+  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* Submit */
+/* REQUIRED FIELDS */
+
+.contact-required-note {
+  margin: .3rem 0 0;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+/* SUBMIT BUTTON */
 
 .contact-submit {
   display: flex;
   width: 100%;
-  min-height: 52px;
+  min-height: 56px;
   align-items: center;
   justify-content: center;
-  gap: .65rem;
-  margin-top: .3rem;
-  padding: .8rem 1.2rem;
+  margin-top: .35rem;
+  padding: .9rem 1.2rem;
   color: var(--brand-ink);
   background: var(--brand);
   border: 1px solid var(--brand);
-  border-radius: 10px;
+  border-radius: 12px;
   font: inherit;
-  font-weight: 750;
-  font-size: .96rem;
+  font-size: 1rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: transform .2s, filter .2s, box-shadow .2s;
+  transition: filter .2s, transform .2s, opacity .2s;
 }
 
 .contact-submit:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: var(--shadow);
 }
 
 .contact-submit:disabled {
@@ -374,46 +248,20 @@
   transform: none;
 }
 
-.contact-submit svg {
-  width: 18px;
-  height: 18px;
-}
+/* STATUS */
 
 #form-status {
-  min-height: 1.4rem;
+  min-height: 1.3rem;
   margin: 0;
   font-size: .88rem;
 }
 
-#form-status.ok,
 #form-status.err {
+  color: var(--err);
   font-weight: 650;
 }
 
-/* Bottom reassurance */
-
-.contact-bottom {
-  margin-top: 3rem;
-  padding: 1.5rem;
-  text-align: center;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
-.contact-bottom h2 {
-  margin: 0 0 .4rem;
-  font-size: 1.15rem;
-}
-
-.contact-bottom p {
-  margin: 0;
-  color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.7;
-}
-
-/* Honeypot */
+/* SPAM PROTECTION */
 
 .contact-page .hp {
   position: absolute;
@@ -423,57 +271,49 @@
   overflow: hidden;
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
-@media (max-width: 52rem) {
-  .contact-layout {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .contact-info {
-    padding: 0;
-  }
-
-  .contact-info > p {
-    max-width: 100%;
-  }
-
-  .contact-main {
-    padding-top: 2.5rem;
-  }
-}
-
-@media (max-width: 35rem) {
+@media (max-width: 600px) {
   .contact-hero {
-    padding: 3rem 0;
+    padding: 3rem 1rem 2rem;
   }
 
-  .contact-hero-inner,
-  .contact-main {
-    padding-left: 1rem;
-    padding-right: 1rem;
+  .contact-hero-description {
+    font-size: .94rem;
   }
 
-  .contact-form-card {
-    padding: 1.25rem;
-    border-radius: 14px;
+  .contact-content {
+    padding: 1.7rem .85rem .5rem;
   }
 
-  .contact-form-header h2 {
-    font-size: 1.35rem;
+  .contact-card {
+    padding: 1.15rem;
+    border-radius: 16px;
   }
 
-  .contact-bottom {
-    padding: 1.2rem;
+  .contact-form {
+    gap: .9rem;
+  }
+
+  .contact-form input:not([type="checkbox"]),
+  .contact-form select {
+    min-height: 51px;
+    border-radius: 11px;
+  }
+
+  .contact-form textarea {
+    min-height: 190px;
+    border-radius: 11px;
+  }
+
+  .contact-submit {
+    min-height: 53px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .contact-page *,
-  .contact-page *::before,
-  .contact-page *::after {
-    transition-duration: .01ms !important;
+  .contact-page * {
+    transition: none !important;
   }
 }
 </style>
@@ -498,374 +338,186 @@
 
 <main id="main" class="contact-page">
 
-  <!-- HERO -->
+  <!-- CONTACT INTRODUCTION -->
 
   <section class="contact-hero">
     <div class="contact-hero-inner">
 
-      <p class="contact-eyebrow">We'd love to hear from you</p>
+      <p class="contact-eyebrow">MAXPRO LAND</p>
 
-      <h1>
-        Let's start a <span>conversation.</span>
-      </h1>
+      <h1>Send Us an Inquiry</h1>
 
       <p class="contact-hero-description">
-        Have a question, an idea, or something to share?
-        Whether it's feedback, a partnership opportunity, or a correction,
-        we're here to listen. Send us a message and we'll get back to you by email.
+        Have a question, feedback, or business inquiry?
+        Whether you're interested in digital products, software tools,
+        partnership opportunities, or have a suggestion to share,
+        feel free to contact Maxpro Land. We welcome your message
+        and will get back to you by email.
       </p>
 
     </div>
   </section>
 
-  <!-- MAIN CONTENT -->
+  <!-- CONTACT FORM -->
 
-  <section class="contact-main">
+  <section class="contact-content" aria-label="Contact form">
 
-    <div class="contact-layout">
+    <div class="contact-card">
 
-      <!-- LEFT INFORMATION -->
+      <form
+        id="contact-form"
+        class="contact-form"
+        method="post"
+        action="/api/contact"
+      >
 
-      <div class="contact-info">
+        <!-- NAME -->
 
-        <h2>
-          Get in touch with Maxpro Land.
-        </h2>
-
-        <p>
-          We believe better digital experiences start with open communication.
-          Your questions, suggestions and feedback help us improve the platform
-          and make discovering useful digital solutions easier.
-        </p>
-
-        <div class="contact-divider"></div>
-
-        <h3 class="contact-topics-heading">
-          What can we help you with?
-        </h3>
-
-        <!-- General inquiries -->
-
-        <div class="contact-topic">
-
-          <div class="contact-topic-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
-                8.5 8.5 0 0 1-7.6 4.7
-                8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
-                a8.4 8.4 0 0 1-.9-3.8
-                8.5 8.5 0 0 1 4.7-7.6
-                8.4 8.4 0 0 1 3.8-.9h.5
-                a8.5 8.5 0 0 1 8 8z"/>
-            </svg>
-          </div>
-
-          <div>
-            <h3>General inquiries</h3>
-            <p>
-              Questions about Maxpro Land, our platform, or the digital
-              solutions featured here.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Partnerships -->
-
-        <div class="contact-topic">
-
-          <div class="contact-topic-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M20 8v6M23 11h-6"/>
-            </svg>
-          </div>
-
-          <div>
-            <h3>Partnership opportunities</h3>
-            <p>
-              Interested in collaborating, promoting a digital product,
-              or exploring a business opportunity?
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Feedback -->
-
-        <div class="contact-topic">
-
-          <div class="contact-topic-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M12 20h9"/>
-              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
-            </svg>
-          </div>
-
-          <div>
-            <h3>Feedback and corrections</h3>
-            <p>
-              Found an outdated listing, incorrect information,
-              or something we could improve? Let us know.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Other -->
-
-        <div class="contact-topic">
-
-          <div class="contact-topic-icon">
-            <svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/>
-              <path d="M12 17h.01"/>
-            </svg>
-          </div>
-
-          <div>
-            <h3>Something else?</h3>
-            <p>
-              Have another question or request?
-              Simply choose the closest subject and tell us about it.
-            </p>
-          </div>
-
-        </div>
-
-        <div class="contact-note">
-
-          <h3>Our approach</h3>
-
-          <p>
-            Every message matters. We aim to review inquiries carefully
-            and respond as soon as reasonably possible.
-          </p>
-
-        </div>
-
-      </div>
-
-      <!-- RIGHT CONTACT FORM -->
-
-      <div class="contact-form-card">
-
-        <div class="contact-form-header">
-
-          <h2>Send us a message</h2>
-
-          <p>
-            Complete the form below and provide as much detail
-            as you need. Fields marked with an asterisk are required.
-          </p>
-
-        </div>
-
-        <form
-          id="contact-form"
-          class="contact-form"
-          method="post"
-          action="/api/contact"
+        <input
+          type="text"
+          id="c-name"
+          name="name"
+          placeholder="Full name *"
+          required
+          maxlength="100"
+          autocomplete="name"
+          aria-label="Full name"
         >
 
-          <!-- Name -->
+        <!-- EMAIL -->
 
-          <div class="contact-field">
+        <input
+          type="email"
+          id="c-email"
+          name="email"
+          placeholder="Email address *"
+          required
+          maxlength="200"
+          autocomplete="email"
+          aria-label="Email address"
+        >
 
-            <label for="c-name">
-              Your name <span class="required">*</span>
-            </label>
+        <!-- INQUIRY SUBJECT -->
 
-            <input
-              id="c-name"
-              name="name"
-              type="text"
-              placeholder="Enter your name"
-              required
-              maxlength="100"
-              autocomplete="name"
-            >
+        <select
+          id="c-subject"
+          name="subject"
+          class="subject-select"
+          aria-label="Select inquiry topic"
+        >
 
-          </div>
+          <option value="" selected disabled>
+            --- Select Inquiry Topic ---
+          </option>
 
-          <!-- Email -->
+          <option value="General Inquiry">
+            General Inquiry
+          </option>
 
-          <div class="contact-field">
+          <option value="Digital Products and Software">
+            Digital Products and Software
+          </option>
 
-            <label for="c-email">
-              Email address <span class="required">*</span>
-            </label>
+          <option value="Partnership Opportunity">
+            Partnership Opportunity
+          </option>
 
-            <input
-              id="c-email"
-              name="email"
-              type="email"
-              placeholder="you@example.com"
-              required
-              maxlength="200"
-              autocomplete="email"
-            >
+          <option value="Product Listing or Recommendation">
+            Product Listing or Recommendation
+          </option>
 
-            <p class="field-hint">
-              We'll use this address to respond to your inquiry.
-            </p>
+          <option value="Feedback and Suggestions">
+            Feedback and Suggestions
+          </option>
 
-          </div>
+          <option value="Correction or Report">
+            Correction or Report
+          </option>
 
-          <!-- Subject -->
+          <option value="Technical Issue">
+            Technical Issue
+          </option>
 
-          <div class="contact-field">
+          <option value="Other">
+            Other
+          </option>
 
-            <label for="c-subject">
-              What is your inquiry about?
-            </label>
+        </select>
 
-            <select id="c-subject" name="subject">
+        <!-- MESSAGE -->
 
-              <option value="" selected disabled>
-                Select an inquiry type
-              </option>
+        <textarea
+          id="c-msg"
+          name="message"
+          placeholder="Please tell us how we can help... or Your message... *"
+          rows="8"
+          required
+          minlength="10"
+          maxlength="4000"
+          aria-label="Your message"
+        ></textarea>
 
-              <option value="General Inquiry">
-                General inquiry
-              </option>
+        <div class="contact-message-info">
+          <span id="message-count">0/4000 characters</span>
+        </div>
 
-              <option value="Partnership Opportunity">
-                Partnership opportunity
-              </option>
+        <!-- HONEYPOT -->
 
-              <option value="Product or Listing Feedback">
-                Product or listing feedback
-              </option>
+        <div class="hp" aria-hidden="true">
+          <label for="c-web">Leave this field empty</label>
+          <input
+            id="c-web"
+            name="website"
+            tabindex="-1"
+            autocomplete="off"
+          >
+        </div>
 
-              <option value="Correction or Report">
-                Correction or report
-              </option>
+        <!-- PRIVACY CONSENT -->
 
-              <option value="Technical Issue">
-                Technical issue
-              </option>
+        <div class="contact-consent">
 
-              <option value="Other">
-                Other
-              </option>
+          <input
+            id="c-consent"
+            name="consent"
+            type="checkbox"
+            required
+          >
 
-            </select>
+          <label for="c-consent">
+            I agree that Maxpro Land may use my details to respond
+            to this inquiry, as described in the
+            <a href="/privacy-policy">Privacy Policy</a>. *
+          </label>
 
-          </div>
+        </div>
 
-          <!-- Message -->
+        <p class="contact-required-note">
+          * Required fields
+        </p>
 
-          <div class="contact-field">
+        <!-- SUBMIT -->
 
-            <label for="c-msg">
-              Your message <span class="required">*</span>
-            </label>
+        <button
+          class="contact-submit"
+          type="submit"
+        >
+          Send Inquiry
+        </button>
 
-            <textarea
-              id="c-msg"
-              name="message"
-              placeholder="Tell us how we can help..."
-              rows="7"
-              required
-              minlength="10"
-              maxlength="4000"
-            ></textarea>
+        <p
+          id="form-status"
+          role="status"
+          aria-live="polite"
+        ></p>
 
-            <p class="field-hint">
-              Please provide enough detail to help us understand your request.
-            </p>
+      </form>
 
-          </div>
-
-          <!-- Honeypot -->
-
-          <div class="hp" aria-hidden="true">
-
-            <label for="c-web">Leave this field empty</label>
-
-            <input
-              id="c-web"
-              name="website"
-              tabindex="-1"
-              autocomplete="off"
-            >
-
-          </div>
-
-          <!-- Privacy consent -->
-
-          <div class="contact-consent">
-
-            <input
-              id="c-consent"
-              name="consent"
-              type="checkbox"
-              required
-            >
-
-            <label for="c-consent">
-              I agree that Maxpro Land may use my submitted details
-              to respond to this message, as explained in the
-              <a href="/privacy-policy">Privacy Policy</a>.
-            </label>
-
-          </div>
-
-          <!-- Submit -->
-
-          <button class="contact-submit" type="submit">
-
-            <span>Send message</span>
-
-            <svg viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <path d="M22 2 11 13"/>
-              <path d="m22 2-7 20-4-9-9-4Z"/>
-            </svg>
-
-          </button>
-
-          <p id="form-status" role="status" aria-live="polite"></p>
-
-        </form>
-
-        <noscript>
-          <p class="notice">
-            Please enable JavaScript to submit the contact form.
-          </p>
-        </noscript>
-
-      </div>
-
-    </div>
-
-    <!-- BOTTOM SECTION -->
-
-    <div class="contact-bottom">
-
-      <h2>Thank you for connecting with Maxpro Land.</h2>
-
-      <p>
-        Your feedback helps us make the platform more useful,
-        informative and accessible to everyone.
-      </p>
+      <noscript>
+        <p class="notice">
+          The contact form needs JavaScript. Please enable it and reload this page.
+        </p>
+      </noscript>
 
     </div>
 
@@ -884,6 +536,23 @@
 </div>
 
 <div data-include="/scroll-up.html"></div>
+
+<script>
+/* Contact message character counter */
+(() => {
+  const message = document.getElementById('c-msg');
+  const counter = document.getElementById('message-count');
+
+  if (!message || !counter) return;
+
+  const updateCounter = () => {
+    counter.textContent = message.value.length + '/4000 characters';
+  };
+
+  message.addEventListener('input', updateCounter);
+  updateCounter();
+})();
+</script>
 
 </body>
 </html>
