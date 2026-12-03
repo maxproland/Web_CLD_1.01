@@ -1,10 +1,11 @@
+
 /*
   Maxpro Land: site script
   1. Global components (header.html, footer.html, scroll-up.html) are loaded into every page.
   2. Header: mobile menu, current page highlight, dark/light toggle.
   3. Scroll-up button.
   4. Marketplace and featured products (from /products.json).
-  5. Contact form (sends to /api/contact, then opens /thank-you).
+  5. Contact form (Google Apps Script Web App).
   No innerHTML is used anywhere: all content is built with textContent and DOM nodes.
 */
 (() => {
@@ -12,6 +13,11 @@
 
   const doc = document;
   const root = doc.documentElement;
+
+  /* ---------- GAS CONTACT ENDPOINT ---------- */
+
+  const CONTACT_API =
+    'https://script.google.com/macros/s/AKfycbxHwbHBxpXsl3iHoRrQsk1KllQVeO7kYv-qJU7ENPXxzCZLpEM6FUScVajjk13lXiWDeA/exec';
 
   /* ---------- Helpers ---------- */
 
@@ -50,7 +56,6 @@
 
   /* ---------- 1. Global components ---------- */
 
-  /* Fallback links shown when a component cannot be loaded (network error, blocked fetch). */
   const FALLBACK_LINKS = {
     '/header.html': {
       label: 'Primary',
@@ -104,7 +109,7 @@
       try {
         html = await fetchInclude(path);
       } catch (firstError) {
-        html = await fetchInclude(path); /* one retry for a temporary network error */
+        html = await fetchInclude(path);
       }
 
       const parsed = new DOMParser().parseFromString(html, 'text/html');
@@ -116,7 +121,6 @@
 
       mount.replaceChildren(sanitize(fragment));
     } catch (error) {
-      /* Show plain fallback links so the page is never left without navigation. */
       const fallback = buildFallback(path);
       if (fallback) mount.replaceChildren(fallback);
     }
@@ -156,8 +160,6 @@
       }
     });
 
-    /* Highlight current page. */
-
     const normalize = (path) =>
       path.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 
@@ -180,16 +182,7 @@
 
     if (langSelect) {
       const LANGS = [
-        'en',
-        'es',
-        'ar',
-        'ko',
-        'ru',
-        'fr',
-        'de',
-        'pt',
-        'ja',
-        'th'
+        'en', 'es', 'ar', 'ko', 'ru', 'fr', 'de', 'pt', 'ja', 'th'
       ];
 
       const store = {
@@ -204,9 +197,7 @@
         set(key, value) {
           try {
             localStorage.setItem(key, value);
-          } catch (error) {
-            /* Storage unavailable. */
-          }
+          } catch (error) {}
         }
       };
 
@@ -220,22 +211,14 @@
         langSelect.setAttribute('aria-busy', String(on));
       };
 
-      /* Google Translate language cookie. */
-
       function setGoogleCookie(code) {
         const value = code && code !== 'en' ? '/en/' + code : '';
-
-        const secure =
-          location.protocol === 'https:' ? ';Secure' : '';
-
+        const secure = location.protocol === 'https:' ? ';Secure' : '';
         const base = 'path=/;SameSite=Lax' + secure;
 
         if (value) {
           doc.cookie =
-            'googtrans=' + value +
-            ';' + base +
-            ';max-age=31536000';
-
+            'googtrans=' + value + ';' + base + ';max-age=31536000';
           return;
         }
 
@@ -243,19 +226,9 @@
           'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;';
 
         doc.cookie = expired + base;
-
-        doc.cookie =
-          expired +
-          'path=/;domain=' + location.hostname +
-          ';SameSite=Lax' + secure;
-
-        doc.cookie =
-          expired +
-          'path=/;domain=.' + location.hostname +
-          ';SameSite=Lax' + secure;
+        doc.cookie = expired + 'path=/;domain=' + location.hostname + ';SameSite=Lax' + secure;
+        doc.cookie = expired + 'path=/;domain=.' + location.hostname + ';SameSite=Lax' + secure;
       }
-
-      /* Load Google Translate only once per page. */
 
       let googleLoad = null;
 
@@ -267,7 +240,6 @@
 
           const finish = (error) => {
             if (settled) return;
-
             settled = true;
 
             if (error) {
@@ -298,9 +270,7 @@
               new window.google.translate.TranslateElement(
                 {
                   pageLanguage: 'en',
-                  includedLanguages: LANGS
-                    .filter((code) => code !== 'en')
-                    .join(','),
+                  includedLanguages: LANGS.filter((code) => code !== 'en').join(','),
                   autoDisplay: false
                 },
                 'mxpGoogleTranslate'
@@ -312,9 +282,7 @@
             }
           };
 
-          const existing = doc.querySelector(
-            'script[data-mxp-google-translate]'
-          );
+          const existing = doc.querySelector('script[data-mxp-google-translate]');
 
           if (existing) {
             if (window.google && window.google.translate) {
@@ -328,17 +296,11 @@
             }
           } else {
             const script = doc.createElement('script');
-
             script.src =
               'https://translate.google.com/translate_a/element.js?cb=mxpGoogleInit';
-
             script.async = true;
             script.dataset.mxpGoogleTranslate = 'true';
-
-            script.onerror = () => {
-              finish(new Error('Google Translate script failed'));
-            };
-
+            script.onerror = () => finish(new Error('Google Translate script failed'));
             doc.head.append(script);
           }
 
@@ -350,16 +312,12 @@
         return googleLoad;
       }
 
-      /* Wait until Google's language selector is available. */
-
       function waitForGoogleSelect() {
         return new Promise((resolve, reject) => {
           let attempts = 0;
 
           const check = () => {
-            const combo = doc.querySelector(
-              '#mxpGoogleTranslate select.goog-te-combo'
-            );
+            const combo = doc.querySelector('#mxpGoogleTranslate select.goog-te-combo');
 
             if (combo && combo.options.length > 1) {
               resolve(combo);
@@ -369,9 +327,7 @@
             attempts++;
 
             if (attempts >= 120) {
-              reject(
-                new Error('Google Translate language list did not load')
-              );
+              reject(new Error('Google Translate language list did not load'));
               return;
             }
 
@@ -381,8 +337,6 @@
           check();
         });
       }
-
-      /* Apply selected language. */
 
       async function applyLanguage(code) {
         if (!LANGS.includes(code)) return;
@@ -401,72 +355,50 @@
 
         try {
           setGoogleCookie(code);
-
           await loadGoogle();
 
           const combo = await waitForGoogleSelect();
-
           combo.value = code;
-
-          combo.dispatchEvent(
-            new Event('change', { bubbles: true })
-          );
+          combo.dispatchEvent(new Event('change', { bubbles: true }));
 
         } catch (error) {
           setGoogleCookie('en');
-
           store.set('mxp-lang', 'en');
-
           langSelect.value = 'en';
-
           setDir('en');
 
-          alert(
-            'Translation could not be loaded. Please check your connection and try again.'
-          );
+          alert('Translation could not be loaded. Please check your connection and try again.');
 
         } finally {
           setLoading(false);
         }
       }
 
-      /* Language selection event. */
-
       langSelect.addEventListener('change', () => {
         applyLanguage(langSelect.value);
       });
-
-      /* Restore saved language on every page. */
 
       const saved = store.get('mxp-lang');
 
       if (saved && LANGS.includes(saved)) {
         langSelect.value = saved;
-
         setDir(saved);
 
         if (saved !== 'en') {
           setLoading(true);
-
           setGoogleCookie(saved);
 
           loadGoogle()
             .then(waitForGoogleSelect)
             .then((combo) => {
               combo.value = saved;
-
-              combo.dispatchEvent(
-                new Event('change', { bubbles: true })
-              );
+              combo.dispatchEvent(new Event('change', { bubbles: true }));
             })
-            .catch(() => {
-              /* Site remains usable if Google is unavailable. */
-            })
+            .catch(() => {})
             .finally(() => {
               setLoading(false);
             });
         }
-
       } else {
         setDir('en');
       }
@@ -487,16 +419,12 @@
       sync();
 
       themeButton.addEventListener('click', () => {
-        const next =
-          root.dataset.theme === 'dark' ? 'light' : 'dark';
-
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = next;
 
         try {
           localStorage.setItem('mxp-theme', next);
-        } catch (error) {
-          /* Storage unavailable. */
-        }
+        } catch (error) {}
 
         sync();
       });
@@ -515,7 +443,6 @@
 
   function initScrollUp() {
     const button = doc.getElementById('scroll-up');
-
     if (!button) return;
 
     const update = () => {
@@ -525,10 +452,7 @@
     window.addEventListener('scroll', update, { passive: true });
 
     button.addEventListener('click', () => {
-      const smooth = !matchMedia(
-        '(prefers-reduced-motion: reduce)'
-      ).matches;
-
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.scrollTo({
         top: 0,
         behavior: smooth ? 'smooth' : 'auto'
@@ -563,9 +487,7 @@
     const children = [
       el('span', {
         class: 'badge partner',
-        text: hasAffiliate
-          ? 'Partner offer'
-          : (product.category || 'Product')
+        text: hasAffiliate ? 'Partner offer' : (product.category || 'Product')
       }),
 
       el('h3', {}, [
@@ -575,9 +497,7 @@
         })
       ]),
 
-      el('p', {
-        text: product.description || ''
-      })
+      el('p', { text: product.description || '' })
     ];
 
     if (hasAffiliate) {
@@ -585,10 +505,7 @@
         el('p', { class: 'muted' }, [
           el('small', {}, [
             doc.createTextNode('Affiliate link · '),
-            el('a', {
-              href: '/affiliate-disclosure',
-              text: 'how we earn'
-            })
+            el('a', { href: '/affiliate-disclosure', text: 'how we earn' })
           ])
         ])
       );
@@ -599,7 +516,6 @@
 
   function productButtons(product) {
     const wrapper = el('p');
-
     const affiliate = safeUrl(product.affiliateUrl);
 
     if (affiliate) {
@@ -644,18 +560,10 @@
   function showProductDetail(product, box) {
     box.replaceChildren(
       el('p', {}, [
-        el('a', {
-          href: '/marketplace',
-          text: '← All products'
-        })
+        el('a', { href: '/marketplace', text: '← All products' })
       ]),
-
       el('h1', { text: product.name }),
-
-      el('p', {
-        class: 'lead',
-        text: product.description || ''
-      })
+      el('p', { class: 'lead', text: product.description || '' })
     );
 
     const facts = el('dl', { class: 'facts' });
@@ -679,8 +587,7 @@
     if (price && price.amount != null && product.verifiedOn) {
       addFact(
         'Price',
-        price.amount + ' ' +
-        (price.currency || '') +
+        price.amount + ' ' + (price.currency || '') +
         ' (verified ' + product.verifiedOn + ')'
       );
     } else if (product.verifiedOn) {
@@ -707,14 +614,9 @@
 
     box.append(
       productButtons(product),
-
       el('p', { class: 'muted' }, [
         doc.createTextNode(disclosure),
-
-        el('a', {
-          href: '/affiliate-disclosure',
-          text: 'Affiliate Disclosure'
-        })
+        el('a', { href: '/affiliate-disclosure', text: 'Affiliate Disclosure' })
       ])
     );
   }
@@ -731,42 +633,28 @@
       const type = doc.getElementById('type');
       const form = doc.getElementById('filters');
       const chips = doc.getElementById('cat-chips');
-
       const params = new URLSearchParams(location.search);
-
-      /* Single product page. */
-
       const slug = params.get('p');
 
       if (slug) {
         const product = all.find((item) => item.slug === slug);
-
         const detail = doc.getElementById('detail-view');
 
         doc.getElementById('list-view').hidden = true;
         doc.querySelector('.hero').hidden = true;
-
         detail.hidden = false;
 
         if (product) {
           showProductDetail(product, detail);
-
           doc.title = product.name + ' | Maxpro Land';
 
           const robots = doc.querySelector('meta[name="robots"]');
-
-          if (robots) {
-            robots.content = 'noindex,follow';
-          }
+          if (robots) robots.content = 'noindex,follow';
 
         } else {
           detail.replaceChildren(
             el('h1', { text: 'Product not found' }),
-
-            el('p', {
-              text: 'This product is not in the catalog.'
-            }),
-
+            el('p', { text: 'This product is not in the catalog.' }),
             el('a', {
               class: 'btn',
               href: '/marketplace',
@@ -778,14 +666,9 @@
         return;
       }
 
-      /* Filters. */
-
       const fillSelect = (select, values, current) => {
         values.forEach((value) => {
-          select.append(el('option', {
-            value,
-            text: value
-          }));
+          select.append(el('option', { value, text: value }));
         });
 
         select.value = values.includes(current) ? current : '';
@@ -794,13 +677,7 @@
       const categories = unique(all.map((p) => p.category));
 
       fillSelect(category, categories, params.get('cat'));
-
-      fillSelect(
-        type,
-        unique(all.map((p) => p.type)),
-        params.get('type')
-      );
-
+      fillSelect(type, unique(all.map((p) => p.type)), params.get('type'));
       query.value = params.get('q') || '';
 
       const run = () => {
@@ -836,8 +713,7 @@
         } else if (matches.length) {
           status.textContent =
             matches.length + ' product' +
-            (matches.length > 1 ? 's' : '') +
-            ' found.';
+            (matches.length > 1 ? 's' : '') + ' found.';
         } else {
           status.textContent =
             'No products match your search. Try different words or reset the filters.';
@@ -845,10 +721,7 @@
 
         const next = new URLSearchParams();
 
-        if (query.value.trim()) {
-          next.set('q', query.value.trim());
-        }
-
+        if (query.value.trim()) next.set('q', query.value.trim());
         if (category.value) next.set('cat', category.value);
         if (type.value) next.set('type', type.value);
 
@@ -871,9 +744,7 @@
             });
 
             chip.addEventListener('click', () => {
-              category.value =
-                category.value === name ? '' : name;
-
+              category.value = category.value === name ? '' : name;
               run();
             });
 
@@ -909,9 +780,7 @@
     if (!box) return;
 
     loadProducts().then((all) => {
-      const featured = all
-        .filter((p) => p.featured)
-        .slice(0, 6);
+      const featured = all.filter((p) => p.featured).slice(0, 6);
 
       box.replaceChildren(...featured.map(productCard));
 
@@ -920,7 +789,6 @@
         : 'No featured products yet. The marketplace is being curated.';
 
       const categories = unique(all.map((p) => p.category));
-
       const chips = doc.getElementById('cat-chips');
 
       if (categories.length) {
@@ -937,16 +805,14 @@
       }
 
     }).catch(() => {
-      status.textContent =
-        'Featured products are unavailable right now.';
+      status.textContent = 'Featured products are unavailable right now.';
     });
   }
 
-  /* ---------- 5. Contact form ---------- */
+  /* ---------- 5. Contact form: Google Apps Script ---------- */
 
   function initContactForm() {
     const form = doc.getElementById('contact-form');
-
     if (!form) return;
 
     const status = doc.getElementById('form-status');
@@ -960,47 +826,48 @@
 
       const data = Object.fromEntries(new FormData(form));
 
-      data.consent = form.consent.checked;
-
-      data.t = Date.now() - openedAt;
+      data.consent = form.consent.checked ? 'true' : 'false';
+      data.t = String(Date.now() - openedAt);
 
       button.disabled = true;
-
       status.className = '';
       status.textContent = 'Sending…';
 
       try {
-        const response = await fetch('/api/contact', {
-          method: 'POST',
-
-          headers: {
-            'content-type': 'application/json'
-          },
-
-          body: JSON.stringify(data)
-        });
-
-        const result = await response.json().catch(() => ({}));
-
-        if (response.ok && result.ok) {
-          location.assign('/thank-you');
+        if (data.website) {
+          status.className = 'err';
+          status.textContent = 'Your message could not be submitted.';
+          button.disabled = false;
           return;
         }
 
-        status.className = 'err';
+        const payload = new URLSearchParams();
 
-        status.textContent =
-          result.error ||
-          'Sorry, your message could not be sent. Please try again later.';
+        Object.entries(data).forEach(([key, value]) => {
+          payload.append(key, String(value));
+        });
+
+        /*
+          GAS receives URL-encoded fields through e.parameter.
+          no-cors prevents browser CORS blocking of the cross-origin request.
+          The opaque response cannot confirm server-side email delivery.
+        */
+
+        await fetch(CONTACT_API, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+
+        location.assign('/thank-you');
 
       } catch (error) {
         status.className = 'err';
-
         status.textContent =
           'Network problem. Please check your connection and try again.';
-      }
 
-      button.disabled = false;
+        button.disabled = false;
+      }
     });
   }
 
