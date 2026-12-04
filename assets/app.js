@@ -1,11 +1,10 @@
-
 /*
   Maxpro Land: site script
   1. Global components (header.html, footer.html, scroll-up.html) are loaded into every page.
   2. Header: mobile menu, current page highlight, dark/light toggle.
   3. Scroll-up button.
   4. Marketplace and featured products (from /products.json).
-  5. Contact form (Google Apps Script Web App).
+  5. Contact form (Cloudflare Pages Function: POST /api/contact).
   No innerHTML is used anywhere: all content is built with textContent and DOM nodes.
 */
 (() => {
@@ -14,11 +13,9 @@
   const doc = document;
   const root = doc.documentElement;
 
-  /* ---------- GAS CONTACT ENDPOINT ---------- */
+  /* ---------- CONTACT ENDPOINT (same origin, Cloudflare Pages Function) ---------- */
 
-  const CONTACT_API =
-    'https://script.google.com/macros/s/AKfycbxHwbHBxpXsl3iHoRrQsk1KllQVeO7kYv-qJU7ENPXxzCZLpEM6FUScVajjk13lXiWDeA/exec';
-    
+  const CONTACT_API = '/api/contact';
 
   /* ---------- Helpers ---------- */
 
@@ -810,7 +807,7 @@
     });
   }
 
-  /* ---------- 5. Contact form: Google Apps Script ---------- */
+  /* ---------- 5. Contact form: Cloudflare Pages Function (/api/contact) ---------- */
 
   function initContactForm() {
     const form = doc.getElementById('contact-form');
@@ -827,48 +824,38 @@
 
       const data = Object.fromEntries(new FormData(form));
 
-      data.consent = form.consent.checked ? 'true' : 'false';
-      data.t = String(Date.now() - openedAt);
+      data.consent = form.consent.checked;
+      data.t = Date.now() - openedAt;
 
       button.disabled = true;
       status.className = '';
       status.textContent = 'Sending…';
 
       try {
-        if (data.website) {
-          status.className = 'err';
-          status.textContent = 'Your message could not be submitted.';
-          button.disabled = false;
+        const response = await fetch(CONTACT_API, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.ok) {
+          location.assign('/thank-you');
           return;
         }
 
-        const payload = new URLSearchParams();
-
-        Object.entries(data).forEach(([key, value]) => {
-          payload.append(key, String(value));
-        });
-
-        /*
-          GAS receives URL-encoded fields through e.parameter.
-          no-cors prevents browser CORS blocking of the cross-origin request.
-          The opaque response cannot confirm server-side email delivery.
-        */
-
-        await fetch(CONTACT_API, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: payload
-        });
-
-        location.assign('/thank-you');
+        status.className = 'err';
+        status.textContent =
+          result.error || 'Your message could not be sent. Please try again.';
 
       } catch (error) {
         status.className = 'err';
         status.textContent =
           'Network problem. Please check your connection and try again.';
-
-        button.disabled = false;
       }
+
+      button.disabled = false;
     });
   }
 
