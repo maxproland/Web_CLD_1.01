@@ -254,7 +254,6 @@
       description: cleanField(source.description),
       category: cleanField(source.category),
       affiliateUrl: safeUrl(source.affiliate_link),
-      officialUrl: safeUrl(source.sales_page),
       featured: cleanField(source.featured).toLowerCase() === 'true'
     };
   }
@@ -282,94 +281,34 @@
   const unique = list =>
     [...new Set(list.filter(Boolean))].sort();
 
-  function productPath(product) {
+  function slugExtension(product) {
     return '/marketplace/' + encodeURIComponent(product.slug);
   }
 
   function productCard(product) {
+    const linkAttrs = {
+      target: '_blank',
+      rel: 'sponsored noopener noreferrer',
+      text: product.name,
+      title: slugExtension(product)
+    };
+
+    if (product.affiliateUrl) {
+      linkAttrs.href = product.affiliateUrl;
+    } else {
+      linkAttrs['aria-disabled'] = 'true';
+    }
+
     return el('article', {class:'card'}, [
       el('span', {
         class:'badge partner',
         text:product.category || 'Product'
       }),
       el('h3', {}, [
-        el('a', {
-          href:productPath(product),
-          target:'_blank',
-          rel:'sponsored noopener noreferrer',
-          text:product.name,
-          title:'https://maxproland.pages.dev' + productPath(product)
-        })
+        el('a', linkAttrs)
       ]),
       el('p', {text:product.description})
     ]);
-  }
-
-  function productButtons(product) {
-    const wrapper = el('p');
-
-    if (product.affiliateUrl) {
-      wrapper.append(el('a', {
-        class:'btn primary',
-        href:product.affiliateUrl,
-        rel:'sponsored noopener noreferrer',
-        target:'_blank',
-        text:'Visit offer'
-      }));
-    } else {
-      wrapper.append(el('span', {
-        class:'btn',
-        role:'link',
-        'aria-disabled':'true',
-        text:'Offer currently unavailable'
-      }));
-    }
-
-    if (product.officialUrl) {
-      wrapper.append(' ', el('a', {
-        class:'btn',
-        href:product.officialUrl,
-        rel:'noopener noreferrer',
-        target:'_blank',
-        text:'Sales page'
-      }));
-    }
-
-    return wrapper;
-  }
-
-  function showProductDetail(product, box) {
-    box.replaceChildren(
-      el('p', {}, [
-        el('a', {href:'/marketplace',text:'← All products'})
-      ]),
-      el('h1', {text:product.name}),
-      el('p', {class:'lead',text:product.description})
-    );
-
-    if (product.category) {
-      const facts = el('dl', {class:'facts'});
-      facts.append(
-        el('dt', {text:'Category'}),
-        el('dd', {text:product.category})
-      );
-      box.append(facts);
-    }
-
-    box.append(
-      productButtons(product),
-      el('p', {class:'muted'}, [
-        doc.createTextNode(
-          product.affiliateUrl
-            ? 'This page contains a sponsored link; we may earn a commission. '
-            : 'No affiliate link is configured for this product. '
-        ),
-        el('a', {
-          href:'/affiliate-disclosure',
-          text:'Affiliate Disclosure'
-        })
-      ])
-    );
   }
 
   function initMarketplace() {
@@ -382,38 +321,6 @@
       const category = doc.getElementById('cat');
       const form = doc.getElementById('filters');
       const chips = doc.getElementById('cat-chips');
-
-      const match = location.pathname.match(
-        /^\/marketplace\/([^/]+)\/?$/
-      );
-      const slug = match ? decodeURIComponent(match[1]) : null;
-
-      if (slug) {
-        const detail = doc.getElementById('detail-view');
-        const list = doc.getElementById('list-view');
-        const hero = doc.querySelector('.hero');
-        const product = all.find(item => item.slug === slug);
-
-        if (list) list.hidden = true;
-        if (hero) hero.hidden = true;
-        if (detail) detail.hidden = false;
-
-        if (detail && product) {
-          showProductDetail(product, detail);
-          doc.title = product.name + ' | Maxpro Land';
-        } else if (detail) {
-          detail.replaceChildren(
-            el('h1', {text:'Product not found'}),
-            el('p', {text:'This product is not in the catalog.'}),
-            el('a', {
-              class:'btn',
-              href:'/marketplace',
-              text:'Back to the marketplace'
-            })
-          );
-        }
-        return;
-      }
 
       const params = new URLSearchParams(location.search);
       const categories = unique(all.map(p => p.category));
