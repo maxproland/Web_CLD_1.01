@@ -12,3 +12,4 @@
 /legal/ /terms 301
 /about /#about 301
 /about/ /#about 301
+/marketplace/* /marketplace.html 200
