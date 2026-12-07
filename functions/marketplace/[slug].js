@@ -2,10 +2,21 @@ const PRODUCTS_API = 'https://script.google.com/macros/s/AKfycbz6q24IopFYNRjIOWA
 
 const clean = value => (value == null ? '' : String(value).trim());
 
-function safeUrl(value) {
+function affiliateUrl(value) {
+  const text = clean(value).replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ');
+  if (!text) return null;
+
+  const found = text.match(/https?:\/\/[^\s"'<>]+/i);
+  let candidate = found ? found[0] : text.split(/\s+/)[0];
+
+  if (!/^https?:\/\//i.test(candidate)) {
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|\?|#|$)/i.test(candidate)) return null;
+    candidate = 'https://' + candidate;
+  }
+
   try {
-    const url = new URL(clean(value));
-    return url.protocol === 'https:' ? url.href : null;
+    const url = new URL(candidate);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
   } catch {
     return null;
   }
@@ -40,6 +51,17 @@ function go(location) {
   });
 }
 
+function problem(message) {
+  return new Response(message, {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow'
+    }
+  });
+}
+
 export async function onRequestGet({ request, params }) {
   const home = new URL('/marketplace', request.url).href;
   const wanted = String(params.slug || '').toLowerCase();
@@ -47,13 +69,12 @@ export async function onRequestGet({ request, params }) {
   try {
     const response = await fetch(PRODUCTS_API, {
       headers: { accept: 'application/json' },
-      redirect: 'follow',
-      cf: { cacheTtl: 300, cacheEverything: true }
+      redirect: 'follow'
     });
-    if (!response.ok) return go(home);
+    if (!response.ok) return problem('Products API error: ' + response.status);
 
     const data = await response.json();
-    if (!Array.isArray(data.products)) return go(home);
+    if (!Array.isArray(data.products)) return problem('Invalid database response');
 
     const used = new Set();
     for (const row of data.products) {
@@ -76,11 +97,13 @@ export async function onRequestGet({ request, params }) {
 
       if (slug !== wanted) continue;
 
-      const target = safeUrl(source.affiliate_link) || safeUrl(source.sales_page);
-      return go(target || home);
+      const target = affiliateUrl(source.affiliate_link);
+      if (target) return go(target);
+
+      return problem('Affiliate link missing or invalid for: ' + name + ' (check column affiliate_link in the Google Sheet)');
     }
-  } catch {
-    return go(home);
+  } catch (error) {
+    return problem('Redirect error: ' + (error && error.message ? error.message : 'unknown'));
   }
 
   return go(home);
