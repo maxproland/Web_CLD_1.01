@@ -295,6 +295,8 @@
       el('h3', {}, [
         el('a', {
           href:productPath(product),
+          target:'_blank',
+          rel:'sponsored noopener noreferrer',
           text:product.name,
           title:'https://maxproland.pages.dev' + productPath(product)
         })
