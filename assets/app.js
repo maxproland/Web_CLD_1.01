@@ -10,6 +10,7 @@
   const CONTACT_API = '/api/contact';
 
   const PRODUCTS_API = 'https://script.google.com/macros/s/AKfycbz6q24IopFYNRjIOWApchl6G6CZltAXVP_nj3juh5j3VMZ5cdzmSQe7xI-b47_4nSmd/exec';
+  const CACHE_KEY = 'mxp-products-v1';
 
   function el(tag, attrs = {}, children = []) {
     const node = doc.createElement(tag);
@@ -23,7 +24,12 @@
 
   function safeUrl(value) {
     try {
-      const url = new URL(value);
+      let text = String(value == null ? '' : value)
+        .replace(/[\u200B-\u200D\uFEFF]/g, '')
+        .trim();
+      if (!text) return null;
+      if (/^www\./i.test(text)) text = 'https://' + text;
+      const url = new URL(text);
       return url.protocol === 'https:' ? url.href : null;
     } catch {
       return null;
@@ -258,24 +264,64 @@
     };
   }
 
-  async function loadProducts() {
-    const response = await fetch(PRODUCTS_API, {
-      method: 'GET',
-      headers: {accept:'application/json'},
-      cache: 'no-store'
-    });
+  let productsPromise = null;
 
-    if (!response.ok) throw new Error('Products API error');
-
-    const data = await response.json();
-    if (!Array.isArray(data.products)) {
-      throw new Error('Invalid database response');
+  function fetchProducts() {
+    if (!productsPromise) {
+      productsPromise = fetch(PRODUCTS_API, {
+        method: 'GET',
+        headers: {accept:'application/json'}
+      })
+        .then(response => {
+          if (!response.ok) throw new Error('Products API error');
+          return response.json();
+        })
+        .then(data => {
+          if (!data || !Array.isArray(data.products)) {
+            throw new Error('Invalid database response');
+          }
+          const usedSlugs = new Set();
+          const list = data.products
+            .map(row => normalizeProduct(row, usedSlugs))
+            .filter(Boolean);
+          try {
+            localStorage.setItem(
+              CACHE_KEY,
+              JSON.stringify({t: Date.now(), products: list})
+            );
+          } catch {}
+          return list;
+        })
+        .catch(error => {
+          productsPromise = null;
+          throw error;
+        });
     }
+    return productsPromise;
+  }
 
-    const usedSlugs = new Set();
-    return data.products
-      .map(row => normalizeProduct(row, usedSlugs))
-      .filter(Boolean);
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return data && Array.isArray(data.products) ? data.products : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function getProducts(onData, onError) {
+    const cached = readCache();
+    if (cached) onData(cached);
+
+    fetchProducts().then(fresh => {
+      if (!cached || JSON.stringify(fresh) !== JSON.stringify(cached)) {
+        onData(fresh);
+      }
+    }).catch(() => {
+      if (!cached) onError();
+    });
   }
 
   const unique = list =>
@@ -316,56 +362,65 @@
     const status = doc.getElementById('status');
     if (!results) return;
 
-    loadProducts().then(all => {
-      const query = doc.getElementById('q');
-      const category = doc.getElementById('cat');
-      const form = doc.getElementById('filters');
-      const chips = doc.getElementById('cat-chips');
+    const query = doc.getElementById('q');
+    const category = doc.getElementById('cat');
+    const form = doc.getElementById('filters');
+    const chips = doc.getElementById('cat-chips');
+    const params = new URLSearchParams(location.search);
 
-      const params = new URLSearchParams(location.search);
+    let all = [];
+    let pendingCat = params.get('cat') || '';
+
+    if (query) query.value = params.get('q') || '';
+
+    const run = () => {
+      const term = query ? query.value.trim().toLowerCase() : '';
+      const selected = category ? category.value : '';
+
+      const matches = all.filter(p =>
+        (!selected || p.category === selected) &&
+        (!term || [p.name,p.description,p.category]
+          .join(' ').toLowerCase().includes(term))
+      );
+
+      results.replaceChildren(...matches.map(productCard));
+
+      if (status) {
+        status.textContent = !all.length
+          ? 'No products have been published yet. Please check back soon.'
+          : matches.length
+            ? matches.length + ' product' +
+              (matches.length > 1 ? 's' : '') + ' found.'
+            : 'No products match your search.';
+      }
+
+      const next = new URLSearchParams();
+      if (term) next.set('q',term);
+      if (selected) next.set('cat',selected);
+
+      history.replaceState(
+        null,'',
+        '/marketplace' + (next.toString() ? '?' + next : '')
+      );
+    };
+
+    const buildCategories = () => {
       const categories = unique(all.map(p => p.category));
 
       if (category) {
+        const keep = category.value || pendingCat;
+        pendingCat = '';
+        [...category.options].forEach(option => {
+          if (option.value) option.remove();
+        });
         categories.forEach(value =>
           category.append(el('option',{value,text:value}))
         );
-        category.value = params.get('cat') || '';
+        category.value = categories.includes(keep) ? keep : '';
       }
-      if (query) query.value = params.get('q') || '';
 
-      const run = () => {
-        const term = query ? query.value.trim().toLowerCase() : '';
-        const selected = category ? category.value : '';
-
-        const matches = all.filter(p =>
-          (!selected || p.category === selected) &&
-          (!term || [p.name,p.description,p.category]
-            .join(' ').toLowerCase().includes(term))
-        );
-
-        results.replaceChildren(...matches.map(productCard));
-
-        if (status) {
-          status.textContent = !all.length
-            ? 'No products have been published yet. Please check back soon.'
-            : matches.length
-              ? matches.length + ' product' +
-                (matches.length > 1 ? 's' : '') + ' found.'
-              : 'No products match your search.';
-        }
-
-        const next = new URLSearchParams();
-        if (term) next.set('q',term);
-        if (selected) next.set('cat',selected);
-
-        history.replaceState(
-          null,'',
-          '/marketplace' + (next.toString() ? '?' + next : '')
-        );
-      };
-
-      if (chips && categories.length) {
-        chips.hidden = false;
+      if (chips) {
+        chips.hidden = !categories.length;
         chips.replaceChildren(...categories.map(name => {
           const chip = el('button', {
             type:'button',
@@ -381,17 +436,21 @@
           return chip;
         }));
       }
+    };
 
-      if (form) {
-        ['input','change'].forEach(event =>
-          form.addEventListener(event,run)
-        );
-        form.addEventListener('reset',() => setTimeout(run));
-        form.addEventListener('submit',event => event.preventDefault());
-      }
+    if (form) {
+      ['input','change'].forEach(event =>
+        form.addEventListener(event,run)
+      );
+      form.addEventListener('reset',() => setTimeout(run));
+      form.addEventListener('submit',event => event.preventDefault());
+    }
 
+    getProducts(list => {
+      all = list;
+      buildCategories();
       run();
-    }).catch(() => {
+    }, () => {
       if (status) {
         status.textContent =
           'The product catalog could not be loaded. Please try again later.';
@@ -404,7 +463,7 @@
     const status = doc.getElementById('featured-status');
     if (!box) return;
 
-    loadProducts().then(all => {
+    getProducts(all => {
       const featured = all.filter(p => p.featured).slice(0,6);
       box.replaceChildren(...featured.map(productCard));
       if (status) {
@@ -412,7 +471,7 @@
           ? ''
           : 'No featured products yet. The marketplace is being curated.';
       }
-    }).catch(() => {
+    }, () => {
       if (status) status.textContent =
         'Featured products are unavailable right now.';
     });
