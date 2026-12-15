@@ -36,44 +36,48 @@
     }
   }
 
-  const ALLOWED_INCLUDES = ['/header.html', '/footer.html', '/scroll-up.html'];
+  /* ---------- SHARED INCLUDES (header, footer, scroll-up) ---------- */
 
-  const FALLBACK_LINKS = {
-    '/header.html': {
-      label: 'Primary',
-      links: [
-        ['Home', '/'],
-        ['Marketplace', '/marketplace'],
-        ['Our Tools', '/tools'],
-        ['Guides', '/guides'],
-        ['Healthcare', 'https://maxprohealth.pages.dev', true],
-        ['Contact', '/contact']
-      ]
-    },
-    '/footer.html': {
-      label: 'Legal',
-      links: [
-        ['Affiliate Disclosure', '/affiliate-disclosure'],
-        ['Terms of Use', '/terms'],
-        ['Privacy Policy', '/privacy-policy']
-      ]
-    }
+  const INCLUDE_URLS = {
+    '/header.html': ['/header.html', '/header'],
+    '/footer.html': ['/footer.html', '/footer'],
+    '/scroll-up.html': ['/scroll-up.html', '/scroll-up']
   };
 
-  function buildFallback(path) {
-    const config = FALLBACK_LINKS[path];
-    if (!config) return null;
-    const nav = el('nav', {'aria-label': config.label});
-    config.links.forEach(([text, href, external]) => {
-      const attrs = {href, text};
-      if (external) {
-        attrs.target = '_blank';
-        attrs.rel = 'noopener noreferrer';
-      }
-      nav.append(el('a', attrs));
-    });
-    return nav;
-  }
+  const FALLBACK_HTML = {
+    '/header.html':
+      '<header class="site-header"><div class="wrap bar">' +
+      '<a class="brand notranslate" translate="no" href="/" aria-label="Maxpro Land home">' +
+      '<img src="/assets/logo-96.png" srcset="/assets/logo-96.png 1x, /assets/logo-192.png 2x" width="44" height="44" alt="">' +
+      '<span class="brand-name">MAXPRO LAND</span></a>' +
+      '<button class="btn icon nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">' +
+      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+      '<nav id="nav" class="nav" aria-label="Primary"><ul>' +
+      '<li><a href="/">Home</a></li>' +
+      '<li><a href="/marketplace">Marketplace</a></li>' +
+      '<li><a href="/tools">Tools</a></li>' +
+      '<li><a href="/guides">Guides</a></li>' +
+      '<li><a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare &#8599;</a></li>' +
+      '<li><a href="/contact">Contact</a></li>' +
+      '</ul><div class="actions">' +
+      '<button id="theme-toggle" class="btn icon" type="button" aria-pressed="false" aria-label="Toggle color theme" title="Toggle color theme">' +
+      '<span class="i-sun" aria-hidden="true">&#9728;</span><span class="i-moon" aria-hidden="true">&#9790;</span></button>' +
+      '</div></nav></div></header>',
+    '/footer.html':
+      '<footer class="site-footer"><div class="wrap fgrid">' +
+      '<div class="fbrand"><a class="brand" href="/"><img src="/assets/logo-96.png" width="44" height="44" alt=""><span>Maxpro Land</span></a>' +
+      '<p>Digital products, software and tools: curated, explained and honestly disclosed.</p></div>' +
+      '<nav aria-label="Explore"><h2>Explore</h2><ul>' +
+      '<li><a href="/marketplace">Marketplace</a></li><li><a href="/tools">Tools</a></li><li><a href="/guides">Guides</a></li></ul></nav>' +
+      '<nav aria-label="Company"><h2>Company</h2><ul><li><a href="/contact">Contact Us</a></li></ul></nav>' +
+      '<nav aria-label="Legal"><h2>Legal</h2><ul>' +
+      '<li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>' +
+      '<li><a href="/terms">Terms of Use</a></li>' +
+      '<li><a href="/privacy-policy">Privacy Policy</a></li></ul></nav>' +
+      '</div><div class="wrap fbottom">' +
+      '<p>Some links on Maxpro Land are affiliate links. We may earn a commission at no extra cost to you. <a href="/affiliate-disclosure">How we earn</a></p>' +
+      '<p>&copy; <span data-year>2026</span> Maxpro Land. All rights reserved.</p></div></footer>'
+  };
 
   function sanitize(fragment) {
     fragment.querySelectorAll('script,iframe,object,embed,link,style')
@@ -89,23 +93,50 @@
     return fragment;
   }
 
+  function render(mount, html) {
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    const fragment = doc.createDocumentFragment();
+    [...parsed.body.childNodes].forEach(node =>
+      fragment.append(doc.importNode(node, true))
+    );
+    mount.replaceChildren(sanitize(fragment));
+  }
+
+  async function fetchInclude(path) {
+    const urls = INCLUDE_URLS[path] || [path];
+    for (const url of urls) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const response = await fetch(url, {cache: 'no-cache'});
+          if (!response.ok) continue;
+          const text = await response.text();
+          if (/<(header|footer|button)\b/i.test(text)) return text;
+        } catch {}
+      }
+    }
+    return null;
+  }
+
   async function loadInclude(mount) {
     const path = mount.dataset.include;
-    if (!ALLOWED_INCLUDES.includes(path)) return;
+    if (!INCLUDE_URLS[path]) return;
+
+    const storeKey = 'mxp-inc:' + path;
+    let html = await fetchInclude(path);
+
+    if (html) {
+      try { localStorage.setItem(storeKey, html); } catch {}
+    } else {
+      try { html = localStorage.getItem(storeKey); } catch {}
+    }
+
+    if (!html) html = FALLBACK_HTML[path] || null;
+    if (!html) return;
 
     try {
-      const response = await fetch(path);
-      if (!response.ok) throw new Error('Include failed');
-      const html = await response.text();
-      const parsed = new DOMParser().parseFromString(html, 'text/html');
-      const fragment = doc.createDocumentFragment();
-      [...parsed.body.childNodes].forEach(node =>
-        fragment.append(doc.importNode(node, true))
-      );
-      mount.replaceChildren(sanitize(fragment));
+      render(mount, html);
     } catch {
-      const fallback = buildFallback(path);
-      if (fallback) mount.replaceChildren(fallback);
+      if (FALLBACK_HTML[path]) render(mount, FALLBACK_HTML[path]);
     }
   }
 
@@ -528,16 +559,24 @@
 
   /* ---------- START ---------- */
 
-  Promise.all(
-    [...doc.querySelectorAll('[data-include]')].map(loadInclude)
-  ).then(() => {
-    initHeader();
-    initFooter();
-    initScrollUp();
-  });
+  function start() {
+    Promise.all(
+      [...doc.querySelectorAll('[data-include]')].map(loadInclude)
+    ).catch(() => {}).then(() => {
+      initHeader();
+      initFooter();
+      initScrollUp();
+    });
 
-  initMarketplace();
-  initFeatured();
-  initContactForm();
+    initMarketplace();
+    initFeatured();
+    initContactForm();
+  }
+
+  if (doc.readyState === 'loading') {
+    doc.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
 
 })();
