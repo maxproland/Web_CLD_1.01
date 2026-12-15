@@ -456,14 +456,14 @@ dl.facts dd { margin: 0; }
 .site-footer a { color: #ffffff; }
 .site-footer .brand { color: #ffffff; }
 
-.fbrand-stack {
+.site-footer .fbrand-lockup {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
 }
 
-.fbrand-name {
+.site-footer .fbrand-title {
   display: block;
   font-size: 1.1rem;
   font-weight: 700;
@@ -471,10 +471,10 @@ dl.facts dd { margin: 0; }
   white-space: nowrap;
 }
 
-.fbrand-max { color: #ffffff; }
-.fbrand-land { color: #7cc4ff; }
+.site-footer .fbrand-max { color: #ffffff; }
+.site-footer .fbrand-land { color: #7cc4ff; }
 
-.fbrand-motto {
+.site-footer .fbrand-motto {
   display: block;
   font-size: 0.62rem;
   font-weight: 600;
@@ -620,3 +620,4 @@ body { top: 0 !important; }
   color: var(--muted);
   opacity: 1;
 }
+```[cite: 9, 12, 13]
