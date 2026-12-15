@@ -395,6 +395,7 @@
 
     const query = doc.getElementById('q');
     const category = doc.getElementById('cat');
+    const sort = doc.getElementById('sort');
     const form = doc.getElementById('filters');
     const chips = doc.getElementById('cat-chips');
     const params = new URLSearchParams(location.search);
@@ -404,15 +405,32 @@
 
     if (query) query.value = params.get('q') || '';
 
+    if (sort) {
+      const requestedSort = params.get('sort') || 'default';
+      sort.value = ['default','az','za'].includes(requestedSort)
+        ? requestedSort : 'default';
+    }
+
     const run = () => {
       const term = query ? query.value.trim().toLowerCase() : '';
       const selected = category ? category.value : '';
+      const sortOrder = sort ? sort.value : 'default';
 
       const matches = all.filter(p =>
         (!selected || p.category === selected) &&
         (!term || [p.name,p.description,p.category]
           .join(' ').toLowerCase().includes(term))
       );
+
+      if (sortOrder === 'az') {
+        matches.sort((a, b) => a.name.localeCompare(b.name, undefined, {
+          sensitivity: 'base', numeric: true
+        }));
+      } else if (sortOrder === 'za') {
+        matches.sort((a, b) => b.name.localeCompare(a.name, undefined, {
+          sensitivity: 'base', numeric: true
+        }));
+      }
 
       results.replaceChildren(...matches.map(productCard));
 
@@ -428,11 +446,19 @@
       const next = new URLSearchParams();
       if (term) next.set('q',term);
       if (selected) next.set('cat',selected);
+      if (sortOrder !== 'default') next.set('sort',sortOrder);
 
       history.replaceState(
         null,'',
         '/marketplace' + (next.toString() ? '?' + next : '')
       );
+
+      if (chips) {
+        chips.querySelectorAll('button').forEach(chip => {
+          const active = chip.textContent === selected && Boolean(selected);
+          chip.setAttribute('aria-pressed', String(active));
+        });
+      }
     };
 
     const buildCategories = () => {
@@ -473,7 +499,14 @@
       ['input','change'].forEach(event =>
         form.addEventListener(event,run)
       );
-      form.addEventListener('reset',() => setTimeout(run));
+
+      form.addEventListener('reset',() => {
+        setTimeout(() => {
+          if (sort) sort.value = 'default';
+          run();
+        });
+      });
+
       form.addEventListener('submit',event => event.preventDefault());
     }
 
