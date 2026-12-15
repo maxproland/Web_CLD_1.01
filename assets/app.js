@@ -495,11 +495,11 @@
       }
     };
 
-    if (form) {
-      ['input','change'].forEach(event =>
-        form.addEventListener(event,run)
-      );
+    if (query) query.addEventListener('input', run);
+    if (category) category.addEventListener('change', run);
+    if (sort) sort.addEventListener('change', run);
 
+    if (form) {
       form.addEventListener('reset',() => {
         setTimeout(() => {
           if (sort) sort.value = 'default';
