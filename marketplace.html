@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -36,11 +35,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="site-header" data-include="/header.html"><noscript><nav class="nojs-nav" aria-label="Primary"><a href="/">Home</a><a href="/marketplace">Marketplace</a><a href="/tools">Our Tools</a><a href="/guides">Guides</a><a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare</a><a href="/contact">Contact</a></nav></noscript></div>
-
 <main id="main">
 
-<section class="hero compact">
-<div class="wrap">
+<section class="hero compact"><div class="wrap">
 <h1>Explore Products</h1>
 <p class="lead">Discover software, SaaS tools, ebooks, APIs and digital products selected for you. Search or filter by category.</p>
 
@@ -48,13 +45,7 @@
 
 <div class="f-q">
 <label for="q">Search products</label>
-<input
-type="search"
-id="q"
-name="q"
-placeholder="Search products, keywords or descriptions..."
-autocomplete="off"
->
+<input type="search" id="q" name="q" placeholder="Search products, keywords or descriptions..." autocomplete="off">
 </div>
 
 <div>
@@ -64,14 +55,20 @@ autocomplete="off"
 </select>
 </div>
 
-<button class="btn" type="reset" id="reset">Reset filters</button>
-
-</form>
+<div>
+<label for="sort">Sort by</label>
+<select id="sort" name="sort">
+<option value="default">Default order</option>
+<option value="az">Name: A–Z</option>
+<option value="za">Name: Z–A</option>
+</select>
 </div>
-</section>
+
+<button class="btn" type="reset" id="reset">Reset filters</button>
+</form>
+</div></section>
 
 <div class="wrap sec" id="list-view">
-
 <h2 class="sr">Quick category filter</h2>
 <div id="cat-chips" class="chips" role="group" aria-label="Quick category filter" hidden></div>
 
@@ -79,34 +76,18 @@ autocomplete="off"
 <p id="status" class="muted" role="status" aria-live="polite">Loading&hellip;</p>
 <div id="results" class="grid"></div>
 
-<aside class="banner">
-<div>
-<h2>Built by Maxpro Land</h2>
-<p>Looking for our own software, APIs and utilities? See Our Tools.</p>
-</div>
-<a class="btn" href="/tools">Our Tools</a>
-</aside>
+<aside class="banner"><div><h2>Built by Maxpro Land</h2><p>Looking for our own software, APIs and utilities? See Our Tools.</p></div><a class="btn" href="/tools">Our Tools</a></aside>
 
-<aside class="banner">
-<div>
-<h2>Health &amp; wellness</h2>
-<p>Looking for health products? Visit our dedicated healthcare site.</p>
-</div>
-<a class="btn" href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare site &#8599;<span class="sr"> (opens in a new tab)</span></a>
-</aside>
+<aside class="banner"><div><h2>Health &amp; wellness</h2><p>Looking for health products? Visit our dedicated healthcare site.</p></div><a class="btn" href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare site &#8599;<span class="sr"> (opens in a new tab)</span></a></aside>
 
 <p class="notice">Some offers below use affiliate links. We may earn a commission at no extra cost to you. <a href="/affiliate-disclosure">How we earn</a>. Found a broken or outdated offer? <a href="/contact">Tell us</a>.</p>
-
 </div>
 
 <article id="detail-view" class="wrap sec" hidden></article>
-
 <noscript><p class="wrap notice">The marketplace needs JavaScript to search and filter. Please enable it, or <a href="/">return to the home page</a>.</p></noscript>
-
 </main>
 
 <div id="site-footer" data-include="/footer.html"><noscript><nav class="nojs-nav" aria-label="Legal"><a href="/affiliate-disclosure">Affiliate Disclosure</a><a href="/terms">Terms of Use</a><a href="/privacy-policy">Privacy Policy</a></nav></noscript></div>
 <div data-include="/scroll-up.html"></div>
-
 </body>
 </html>
