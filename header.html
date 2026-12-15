@@ -1,45 +1,200 @@
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand" href="/">
-        <img src="/assets/logo-96.png" alt="Maxpro Land" width="40" height="40">
-        <span class="brand-lockup">
-          <span class="brand-title">MAXPRO <span>LAND</span></span>
-          <span class="brand-sub">CURATED SOLUTIONS</span>
-        </span>
-      </a>
-      <p class="footer-tagline">Digital products, software and tools: curated, explained and honestly disclosed.</p>
-    </div>
+<header class="site-header">
+  <div class="wrap bar">
 
-    <div class="footer-col">
-      <h2>EXPLORE</h2>
+    <!-- BRAND -->
+    <a class="brand notranslate" translate="no" href="/" aria-label="Maxpro Land home"
+       style="display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;direction:ltr;unicode-bidi:isolate;">
+
+      <img
+        src="/assets/logo-96.png"
+        srcset="/assets/logo-96.png 1x, /assets/logo-192.png 2x"
+        width="44"
+        height="44"
+        alt=""
+        style="border-radius:50%;flex:none;"
+      >
+
+      <span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;">
+        <span class="brand-name"
+              style="display:block;font-size:1.1rem;font-weight:700;line-height:1.2;white-space:nowrap;">
+          <span style="color:var(--brand-max);">MAXPRO</span>
+          <span style="color:var(--brand-land);">LAND</span>
+        </span>
+
+        <span style="font-size:0.62rem;font-weight:600;letter-spacing:0.12em;color:var(--brand-tag);text-transform:uppercase;white-space:nowrap;">
+          CURATED SOLUTIONS
+        </span>
+      </span>
+
+      <span class="sr">home</span>
+    </a>
+
+    <!-- MOBILE NAVIGATION -->
+    <button class="btn icon nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav"
+            aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"
+           aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"
+              fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- PRIMARY NAVIGATION -->
+    <nav id="nav" class="nav" aria-label="Primary">
       <ul>
+        <li><a href="/">Home</a></li>
         <li><a href="/marketplace">Marketplace</a></li>
         <li><a href="/tools">Tools</a></li>
         <li><a href="/guides">Guides</a></li>
+        <li>
+          <a href="https://maxprohealth.pages.dev"
+             target="_blank" rel="noopener noreferrer">
+            Healthcare
+            <span aria-hidden="true" style="color:var(--ok);">&#8599;</span>
+            <span class="sr">(separate site, opens in a new tab)</span>
+          </a>
+        </li>
+        <li><a href="/contact">Contact</a></li>
       </ul>
-    </div>
 
-    <div class="footer-col">
-      <h2>COMPANY</h2>
-      <ul>
-        <li><a href="/contact">Contact Us</a></li>
-        <li><a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare site &#8599;</a></li>
-      </ul>
-    </div>
+      <!-- NAVIGATION ACTIONS -->
+      <div class="actions">
 
-    <div class="footer-col">
-      <h2>LEGAL</h2>
-      <ul>
-        <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-        <li><a href="/terms">Terms of Use</a></li>
-        <li><a href="/privacy-policy">Privacy Policy</a></li>
-      </ul>
-    </div>
+        <!-- LANGUAGE SELECTOR -->
+        <label class="sr" for="lang">Language</label>
+
+        <div class="notranslate" translate="no" style="
+          position:relative;
+          display:inline-flex;
+          align-items:center;
+          direction:ltr;
+          unicode-bidi:isolate;
+          width:86px;
+          min-height:42px;
+          border:1px solid var(--border);
+          border-radius:var(--radius-sm);
+          background:var(--surface);
+          color:var(--text);
+          box-sizing:border-box;
+        ">
+
+          <span style="
+            position:absolute;
+            top:0;
+            left:0;
+            right:0;
+            bottom:0;
+            overflow:hidden;
+            border-radius:inherit;
+            direction:ltr;
+            unicode-bidi:isolate;
+          ">
+
+            <select
+              id="lang"
+              class="notranslate"
+              translate="no"
+              aria-label="Select language"
+              style="
+                display:block;
+                direction:ltr!important;
+                unicode-bidi:isolate;
+                text-align:left;
+                width:12em;
+                height:100%;
+                margin:0;
+                padding:0 0 0 34px!important;
+                border:0!important;
+                border-radius:0!important;
+                outline:none!important;
+                box-shadow:none!important;
+                background:var(--surface)!important;
+                color:var(--text)!important;
+                font:inherit;
+                font-weight:600;
+                cursor:pointer;
+                box-sizing:border-box;
+                -webkit-appearance:none;
+                appearance:none;
+              ">
+
+              <option value="en" selected>EN - English</option>
+              <option value="es">ES - Español</option>
+              <option value="ar">AR - العربية</option>
+              <option value="ko">KR - 한국어</option>
+              <option value="ru">RU - Русский</option>
+              <option value="fr">FR - Français</option>
+              <option value="de">DE - Deutsch</option>
+              <option value="pt">PT - Português</option>
+              <option value="ja">JP - 日本語</option>
+              <option value="th">TH - ไทย</option>
+
+            </select>
+          </span>
+
+          <!-- GLOBE ICON -->
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            style="position:absolute;left:9px;top:50%;margin-top:-8.5px;pointer-events:none;">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a15.3 15.3 0 0 1 0 20"/>
+            <path d="M12 2a15.3 15.3 0 0 0 0 20"/>
+          </svg>
+
+          <!-- CHEVRON -->
+          <span style="position:absolute;top:0;right:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:0 var(--radius-sm) var(--radius-sm) 0;pointer-events:none;">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- THEME TOGGLE -->
+        <button
+          id="theme-toggle"
+          class="btn icon"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle color theme"
+          title="Toggle color theme">
+
+          <span class="i-sun" aria-hidden="true">
+            <svg class="theme-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" focusable="false" style="display:block;">
+              <circle cx="12" cy="12" r="4.2"/>
+              <path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.9 1.9M17.2 17.2l1.9 1.9M19.1 4.9l-1.9 1.9M6.8 17.2l-1.9 1.9"/>
+            </svg>
+          </span>
+
+          <span class="i-moon" aria-hidden="true">
+            <svg class="theme-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" focusable="false" style="display:block;">
+              <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>
+            </svg>
+          </span>
+
+        </button>
+
+      </div>
+    </nav>
   </div>
-
-  <div class="wrap footer-bottom">
-    <p class="footer-disclosure">Some links on Maxpro Land are affiliate links. We may earn a commission at no extra cost to you. <a href="/affiliate-disclosure">How we earn</a></p>
-    <p class="footer-copy">&copy; <span data-year>2026</span> Maxpro Land. All rights reserved.</p>
-  </div>
-</footer>
+</header>
+```[cite: 8]
