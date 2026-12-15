@@ -443,4 +443,101 @@
         form.addEventListener(event,run)
       );
       form.addEventListener('reset',() => setTimeout(run));
-      form.addEventListener('submit',event =>
+      form.addEventListener('submit',event => event.preventDefault());
+    }
+
+    getProducts(list => {
+      all = list;
+      buildCategories();
+      run();
+    }, () => {
+      if (status) {
+        status.textContent =
+          'The product catalog could not be loaded. Please try again later.';
+      }
+    });
+  }
+
+  function initFeatured() {
+    const box = doc.getElementById('featured');
+    const status = doc.getElementById('featured-status');
+    if (!box) return;
+
+    getProducts(all => {
+      const featured = all.filter(p => p.featured).slice(0,6);
+      box.replaceChildren(...featured.map(productCard));
+      if (status) {
+        status.textContent = featured.length
+          ? ''
+          : 'No featured products yet. The marketplace is being curated.';
+      }
+    }, () => {
+      if (status) status.textContent =
+        'Featured products are unavailable right now.';
+    });
+  }
+
+  /* ---------- CONTACT FORM ---------- */
+
+  function initContactForm() {
+    const form = doc.getElementById('contact-form');
+    if (!form) return;
+
+    const status = doc.getElementById('form-status');
+    const button = form.querySelector('button[type="submit"]');
+    const openedAt = Date.now();
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form));
+      data.consent = form.consent.checked;
+      data.t = Date.now() - openedAt;
+
+      button.disabled = true;
+      status.className = '';
+      status.textContent = 'Sending…';
+
+      try {
+        const response = await fetch(CONTACT_API, {
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify(data)
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (response.ok && result.ok) {
+          location.assign('/thank-you');
+          return;
+        }
+
+        status.className = 'err';
+        status.textContent =
+          result.error || 'Your message could not be sent. Please try again.';
+      } catch {
+        status.className = 'err';
+        status.textContent =
+          'Network problem. Please check your connection and try again.';
+      }
+
+      button.disabled = false;
+    });
+  }
+
+  /* ---------- START ---------- */
+
+  Promise.all(
+    [...doc.querySelectorAll('[data-include]')].map(loadInclude)
+  ).then(() => {
+    initHeader();
+    initFooter();
+    initScrollUp();
+  });
+
+  initMarketplace();
+  initFeatured();
+  initContactForm();
+
+})();
