@@ -1,6 +1,8 @@
+
 /*
   Maxpro Land — Main Site Script
   Google Sheets API marketplace integration.
+  Google Translate integration.
 */
 (() => {
   'use strict';
@@ -8,9 +10,13 @@
   const doc = document;
   const root = doc.documentElement;
   const CONTACT_API = '/api/contact';
-
   const PRODUCTS_API = '/api/products';
   const CACHE_KEY = 'mxp-products-v1';
+
+  const LANGUAGES = ['en', 'es', 'ar', 'ko', 'ru', 'fr', 'de', 'pt', 'ja', 'th'];
+  const TRANSLATE_SCRIPT = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+
+  /* ---------- SHARED HELPERS ---------- */
 
   function el(tag, attrs = {}, children = []) {
     const node = doc.createElement(tag);
@@ -36,6 +42,134 @@
     }
   }
 
+  /* ---------- GOOGLE TRANSLATE ---------- */
+
+  function getSavedLanguage() {
+    try {
+      const saved = localStorage.getItem('mxp-lang');
+      return LANGUAGES.includes(saved) ? saved : 'en';
+    } catch {
+      return 'en';
+    }
+  }
+
+  function setLanguageCookie(code) {
+    const secure = location.protocol === 'https:' ? ';Secure' : '';
+
+    if (code === 'en') {
+      doc.cookie = 'googtrans=;path=/;max-age=0;SameSite=Lax' + secure;
+      doc.cookie = 'googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT;SameSite=Lax' + secure;
+      return;
+    }
+
+    const value = '/en/' + code;
+    doc.cookie = 'googtrans=' + value + ';path=/;SameSite=Lax' + secure;
+  }
+
+  function applyLanguageDirection(code) {
+    root.lang = code;
+    root.dir = code === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  function initializeGoogleTranslate() {
+    if (!doc.body) return;
+
+    let container = doc.getElementById('google_translate_element');
+
+    if (!container) {
+      container = doc.createElement('div');
+      container.id = 'google_translate_element';
+      container.setAttribute('aria-hidden', 'true');
+      container.style.cssText =
+        'position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none;';
+      doc.body.appendChild(container);
+    }
+
+    window.googleTranslateElementInit = function () {
+      if (!window.google || !window.google.translate ||
+          !window.google.translate.TranslateElement) {
+        return;
+      }
+
+      if (container.dataset.initialized === 'true') return;
+
+      try {
+        new window.google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'es,ar,ko,ru,fr,de,pt,ja,th',
+          autoDisplay: false,
+          multilanguagePage: true
+        }, 'google_translate_element');
+
+        container.dataset.initialized = 'true';
+      } catch (error) {
+        console.error('Google Translate initialization failed:', error);
+      }
+    };
+
+    if (window.google && window.google.translate &&
+        window.google.translate.TranslateElement) {
+      window.googleTranslateElementInit();
+      return;
+    }
+
+    if (!doc.querySelector('script[data-google-translate]')) {
+      const script = doc.createElement('script');
+      script.src = TRANSLATE_SCRIPT;
+      script.async = true;
+      script.defer = true;
+      script.dataset.googleTranslate = 'true';
+
+      script.onerror = () => {
+        console.error('Google Translate could not be loaded.');
+      };
+
+      doc.head.appendChild(script);
+    }
+  }
+
+  function initializeLanguageSelector() {
+    const langSelect = doc.getElementById('lang');
+    const currentLanguage = getSavedLanguage();
+
+    applyLanguageDirection(currentLanguage);
+
+    if (langSelect) {
+      langSelect.value = currentLanguage;
+
+      langSelect.addEventListener('change', () => {
+        const code = langSelect.value;
+
+        if (!LANGUAGES.includes(code)) return;
+
+        try {
+          localStorage.setItem('mxp-lang', code);
+        } catch {}
+
+        applyLanguageDirection(code);
+        setLanguageCookie(code);
+
+        location.reload();
+      });
+    }
+
+    if (currentLanguage !== 'en') {
+      const currentCookie = doc.cookie
+        .split(';')
+        .map(item => item.trim())
+        .find(item => item.startsWith('googtrans='));
+
+      const expected = '/en/' + currentLanguage;
+
+      if (!currentCookie ||
+          decodeURIComponent(currentCookie.substring('googtrans='.length)) !== expected) {
+        setLanguageCookie(currentLanguage);
+      }
+    }
+
+    initializeGoogleTranslate();
+  }
+
   /* ---------- SHARED INCLUDES (header, footer, scroll-up) ---------- */
 
   const INCLUDE_URLS = {
@@ -49,7 +183,8 @@
       '<header class="site-header"><div class="wrap bar">' +
       '<a class="brand notranslate" translate="no" href="/" aria-label="Maxpro Land home">' +
       '<img src="/assets/logo-96.png" srcset="/assets/logo-96.png 1x, /assets/logo-192.png 2x" width="44" height="44" alt="">' +
-      '<span class="brand-name">MAXPRO LAND</span></a>' +
+      '<span class="brand-name">MAXPRO LAND</span>' +
+      '<span class="notranslate" translate="no">CURATED SOLUTIONS</span></a>' +
       '<button class="btn icon nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
       '<nav id="nav" class="nav" aria-label="Primary"><ul>' +
@@ -60,12 +195,25 @@
       '<li><a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare &#8599;</a></li>' +
       '<li><a href="/contact">Contact</a></li>' +
       '</ul><div class="actions">' +
+      '<div class="notranslate" translate="no"><select id="lang" aria-label="Select language">' +
+      '<option value="en">EN - English</option>' +
+      '<option value="es">ES - Español</option>' +
+      '<option value="ar">AR - العربية</option>' +
+      '<option value="ko">KR - 한국어</option>' +
+      '<option value="ru">RU - Русский</option>' +
+      '<option value="fr">FR - Français</option>' +
+      '<option value="de">DE - Deutsch</option>' +
+      '<option value="pt">PT - Português</option>' +
+      '<option value="ja">JP - 日本語</option>' +
+      '<option value="th">TH - ไทย</option>' +
+      '</select></div>' +
       '<button id="theme-toggle" class="btn icon" type="button" aria-pressed="false" aria-label="Toggle color theme" title="Toggle color theme">' +
       '<span class="i-sun" aria-hidden="true">&#9728;</span><span class="i-moon" aria-hidden="true">&#9790;</span></button>' +
       '</div></nav></div></header>',
+
     '/footer.html':
       '<footer class="site-footer"><div class="wrap fgrid">' +
-      '<div class="fbrand"><a class="brand" href="/"><img src="/assets/logo-96.png" width="44" height="44" alt=""><span>Maxpro Land</span></a>' +
+      '<div class="fbrand"><a class="brand notranslate" translate="no" href="/"><img src="/assets/logo-96.png" width="44" height="44" alt=""><span>Maxpro Land</span><span>CURATED SOLUTIONS</span></a>' +
       '<p>Digital products, software and tools: curated, explained and honestly disclosed.</p></div>' +
       '<nav aria-label="Explore"><h2>Explore</h2><ul>' +
       '<li><a href="/marketplace">Marketplace</a></li><li><a href="/tools">Tools</a></li><li><a href="/guides">Guides</a></li></ul></nav>' +
@@ -82,6 +230,7 @@
   function sanitize(fragment) {
     fragment.querySelectorAll('script,iframe,object,embed,link,style')
       .forEach(node => node.remove());
+
     fragment.querySelectorAll('*').forEach(node => {
       [...node.attributes].forEach(attr => {
         if (attr.name.startsWith('on') ||
@@ -90,30 +239,36 @@
         }
       });
     });
+
     return fragment;
   }
 
   function render(mount, html) {
     const parsed = new DOMParser().parseFromString(html, 'text/html');
     const fragment = doc.createDocumentFragment();
+
     [...parsed.body.childNodes].forEach(node =>
       fragment.append(doc.importNode(node, true))
     );
+
     mount.replaceChildren(sanitize(fragment));
   }
 
   async function fetchInclude(path) {
     const urls = INCLUDE_URLS[path] || [path];
+
     for (const url of urls) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const response = await fetch(url, {cache: 'no-cache'});
           if (!response.ok) continue;
+
           const text = await response.text();
           if (/<(header|footer|button)\b/i.test(text)) return text;
         } catch {}
       }
     }
+
     return null;
   }
 
@@ -163,6 +318,7 @@
       path.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
 
     const here = normalize(location.pathname);
+
     nav?.querySelectorAll('li a').forEach(link => {
       if (link.origin === location.origin &&
           normalize(link.pathname) === here) {
@@ -171,48 +327,26 @@
     });
 
     const themeButton = doc.getElementById('theme-toggle');
+
     if (themeButton) {
       const sync = () => themeButton.setAttribute(
         'aria-pressed',
         String(root.dataset.theme === 'dark')
       );
+
       sync();
+
       themeButton.addEventListener('click', () => {
         const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
         root.dataset.theme = next;
+
         try { localStorage.setItem('mxp-theme', next); } catch {}
+
         sync();
       });
     }
 
-    /* Language control */
-    const langSelect = doc.getElementById('lang');
-    if (langSelect) {
-      const languages = ['en','es','ar','ko','ru','fr','de','pt','ja','th'];
-
-      langSelect.addEventListener('change', () => {
-        const code = langSelect.value;
-        if (!languages.includes(code)) return;
-
-        root.lang = code;
-        root.dir = code === 'ar' ? 'rtl' : 'ltr';
-
-        try { localStorage.setItem('mxp-lang', code); } catch {}
-
-        const value = code === 'en' ? '' : '/en/' + code;
-        doc.cookie = 'googtrans=' + value + ';path=/;SameSite=Lax;Secure';
-        location.reload();
-      });
-
-      try {
-        const saved = localStorage.getItem('mxp-lang');
-        if (saved && languages.includes(saved)) {
-          langSelect.value = saved;
-          root.lang = saved;
-          root.dir = saved === 'ar' ? 'rtl' : 'ltr';
-        }
-      } catch {}
-    }
+    initializeLanguageSelector();
   }
 
   function initFooter() {
@@ -229,6 +363,7 @@
       button.classList.toggle('is-visible', window.scrollY > 400);
 
     window.addEventListener('scroll', update, {passive:true});
+
     button.addEventListener('click', () => {
       window.scrollTo({
         top: 0,
@@ -236,6 +371,7 @@
           ? 'auto' : 'smooth'
       });
     });
+
     update();
   }
 
@@ -260,12 +396,14 @@
 
     const words = cleaned.match(/[a-z0-9]+/g) || [];
     const meaningful = words.filter(word => !stopWords.has(word));
+
     return (meaningful.length ? meaningful : words)
       .slice(0, 4).join('-');
   }
 
   function normalizeProduct(row, usedSlugs) {
     const source = {};
+
     Object.entries(row || {}).forEach(([key, value]) => {
       source[key.trim()] = value;
     });
@@ -280,9 +418,11 @@
 
     let slug = base;
     let suffix = 2;
+
     while (usedSlugs.has(slug)) {
       slug = base + '-' + suffix++;
     }
+
     usedSlugs.add(slug);
 
     return {
@@ -311,16 +451,20 @@
           if (!data || !Array.isArray(data.products)) {
             throw new Error('Invalid database response');
           }
+
           const usedSlugs = new Set();
+
           const list = data.products
             .map(row => normalizeProduct(row, usedSlugs))
             .filter(Boolean);
+
           try {
             localStorage.setItem(
               CACHE_KEY,
               JSON.stringify({t: Date.now(), products: list})
             );
           } catch {}
+
           return list;
         })
         .catch(error => {
@@ -328,6 +472,7 @@
           throw error;
         });
     }
+
     return productsPromise;
   }
 
@@ -335,7 +480,9 @@
     try {
       const raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return null;
+
       const data = JSON.parse(raw);
+
       return data && Array.isArray(data.products) ? data.products : null;
     } catch {
       return null;
@@ -344,6 +491,7 @@
 
   function getProducts(onData, onError) {
     const cached = readCache();
+
     if (cached) onData(cached);
 
     fetchProducts().then(fresh => {
@@ -391,6 +539,7 @@
   function initMarketplace() {
     const results = doc.getElementById('results');
     const status = doc.getElementById('status');
+
     if (!results) return;
 
     const query = doc.getElementById('q');
@@ -407,6 +556,7 @@
 
     if (sort) {
       const requestedSort = params.get('sort') || 'default';
+
       sort.value = ['default','az','za'].includes(requestedSort)
         ? requestedSort : 'default';
     }
@@ -444,6 +594,7 @@
       }
 
       const next = new URLSearchParams();
+
       if (term) next.set('q',term);
       if (selected) next.set('cat',selected);
       if (sortOrder !== 'default') next.set('sort',sortOrder);
@@ -467,29 +618,36 @@
       if (category) {
         const keep = category.value || pendingCat;
         pendingCat = '';
+
         [...category.options].forEach(option => {
           if (option.value) option.remove();
         });
+
         categories.forEach(value =>
           category.append(el('option',{value,text:value}))
         );
+
         category.value = categories.includes(keep) ? keep : '';
       }
 
       if (chips) {
         chips.hidden = !categories.length;
+
         chips.replaceChildren(...categories.map(name => {
           const chip = el('button', {
             type:'button',
             'aria-pressed':'false',
             text:name
           });
+
           chip.addEventListener('click', () => {
             if (category) {
               category.value = category.value === name ? '' : name;
             }
+
             run();
           });
+
           return chip;
         }));
       }
@@ -525,11 +683,14 @@
   function initFeatured() {
     const box = doc.getElementById('featured');
     const status = doc.getElementById('featured-status');
+
     if (!box) return;
 
     getProducts(all => {
       const featured = all.filter(p => p.featured).slice(0,6);
+
       box.replaceChildren(...featured.map(productCard));
+
       if (status) {
         status.textContent = featured.length
           ? ''
@@ -545,6 +706,7 @@
 
   function initContactForm() {
     const form = doc.getElementById('contact-form');
+
     if (!form) return;
 
     const status = doc.getElementById('form-status');
@@ -553,6 +715,7 @@
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
+
       if (!form.reportValidity()) return;
 
       const data = Object.fromEntries(new FormData(form));
