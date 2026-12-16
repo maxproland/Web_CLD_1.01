@@ -1,3 +1,4 @@
+/* assets/app.js */
 
 /*
   Maxpro Land — Main Site Script
@@ -514,12 +515,11 @@
     const linkAttrs = {
       target: '_blank',
       rel: 'sponsored noopener noreferrer',
-      text: product.name,
-      title: slugExtension(product)
+      text: product.name
     };
 
     if (product.affiliateUrl) {
-      linkAttrs.href = product.affiliateUrl;
+      linkAttrs.href = slugExtension(product);
     } else {
       linkAttrs['aria-disabled'] = 'true';
     }
