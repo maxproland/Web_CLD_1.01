@@ -189,7 +189,7 @@
       '<button class="btn icon nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
       '<nav id="nav" class="nav" aria-label="Primary"><ul>' +
-      '<li><a href="/">Home</a></li>' +
+      '<li><a href="/">Main</a></li>' +
       '<li><a href="/marketplace">Marketplace</a></li>' +
       '<li><a href="/tools">Tools</a></li>' +
       '<li><a href="/guides">Guides</a></li>' +
