@@ -168,7 +168,12 @@
       }
     }
 
-    initializeGoogleTranslate();
+    /* Load Google Translate only when a non-English language is chosen.
+       The cookie check covers browsers that block localStorage. */
+    if (currentLanguage !== 'en' ||
+        /googtrans=\/en\/(?!en\b)/.test(doc.cookie)) {
+      initializeGoogleTranslate();
+    }
   }
 
   /* ---------- SHARED INCLUDES (header, footer, scroll-up) ---------- */
