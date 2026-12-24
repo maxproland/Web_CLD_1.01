@@ -1,59 +1,57 @@
-
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <title>Contact Us | Maxpro Land</title>
 <meta name="description" content="Contact Maxpro Land with questions, partnership opportunities, feedback or corrections.">
-<meta name="robots" content="index,follow">
-
+<meta name="author" content="Maxpro Land">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://maxproland.pages.dev/contact">
-
 <meta property="og:site_name" content="Maxpro Land">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact Us | Maxpro Land">
 <meta property="og:description" content="Questions, feedback or business inquiries? Get in touch with Maxpro Land.">
 <meta property="og:url" content="https://maxproland.pages.dev/contact">
 <meta property="og:image" content="https://maxproland.pages.dev/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Maxpro Land logo">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-
-<meta name="theme-color" content="#1666ad">
-
+<meta name="twitter:title" content="Contact Us | Maxpro Land">
+<meta name="twitter:description" content="Questions, feedback or business inquiries? Get in touch with Maxpro Land.">
+<meta name="twitter:image" content="https://maxproland.pages.dev/assets/og-image.png">
+<meta name="twitter:image:alt" content="Maxpro Land logo">
+<meta name="theme-color" content="#1666ad" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","name":"Contact Us | Maxpro Land","url":"https://maxproland.pages.dev/contact","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Maxpro Land","url":"https://maxproland.pages.dev/"}}</script>
 <script src="/assets/theme-init.js"></script>
 <link rel="stylesheet" href="/assets/theme.css">
 <link rel="stylesheet" href="/assets/styles.css">
 <script src="/assets/app.js" defer></script>
-
 <style>
 /* ==========================================
    MAXPRO LAND — CONTACT PAGE
    Integrated global theme
 ========================================== */
-
 .contact-page {
   padding-bottom: 4rem;
 }
-
 /* HERO */
-
 .contact-hero {
   padding: 3.8rem 1.25rem 2.5rem;
   text-align: center;
   background: var(--hero);
   border-bottom: 1px solid var(--border);
 }
-
 .contact-hero-inner {
   max-width: 760px;
   margin: 0 auto;
 }
-
 .contact-eyebrow {
   margin: 0 0 .8rem;
   color: var(--accent);
@@ -62,7 +60,6 @@
   letter-spacing: .16em;
   text-transform: uppercase;
 }
-
 .contact-hero h1 {
   margin: 0 0 .8rem;
   font-size: clamp(2.2rem, 5vw, 3.1rem);
@@ -70,7 +67,6 @@
   letter-spacing: -.045em;
   color: var(--text);
 }
-
 .contact-hero-description {
   max-width: 680px;
   margin: 0 auto;
@@ -78,16 +74,13 @@
   font-size: 1.02rem;
   line-height: 1.8;
 }
-
 /* FORM AREA */
-
 .contact-content {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
   padding: 2.8rem 1.25rem 1rem;
 }
-
 .contact-card {
   padding: clamp(1.5rem, 4vw, 2.5rem);
   background: var(--surface-2);
@@ -95,15 +88,19 @@
   border-radius: 22px;
   box-shadow: var(--shadow);
 }
-
 .contact-form {
   display: flex;
   flex-direction: column;
   gap: 1.05rem;
 }
-
+/* LABELS */
+.contact-form .field-label {
+  margin: 0 0 -.6rem;
+  color: var(--text);
+  font-size: .86rem;
+  font-weight: 700;
+}
 /* INPUTS */
-
 .contact-form input:not([type="checkbox"]),
 .contact-form select,
 .contact-form textarea {
@@ -121,23 +118,19 @@
   line-height: 1.5;
   transition: border-color .2s, box-shadow .2s;
 }
-
 .contact-form input::placeholder,
 .contact-form textarea::placeholder {
   color: var(--muted);
   opacity: .85;
 }
-
 .contact-form select {
   cursor: pointer;
 }
-
 .contact-form textarea {
   min-height: 220px;
   resize: vertical;
   padding: 1rem;
 }
-
 .contact-form input:focus,
 .contact-form select:focus,
 .contact-form textarea:focus {
@@ -145,27 +138,20 @@
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-
 .contact-form option {
   color: var(--text);
   background: var(--surface);
 }
-
 /* NAME AND EMAIL */
-
 .contact-form input[type="text"],
 .contact-form input[type="email"] {
   height: 55px;
 }
-
 /* SUBJECT */
-
 .contact-form .subject-select {
   appearance: auto;
 }
-
 /* MESSAGE COUNTER */
-
 .contact-message-info {
   display: flex;
   justify-content: flex-end;
@@ -173,16 +159,13 @@
   color: var(--muted);
   font-size: .78rem;
 }
-
 /* PRIVACY CONSENT */
-
 .contact-consent {
   display: flex;
   align-items: flex-start;
   gap: .7rem;
   margin-top: .35rem;
 }
-
 .contact-consent input {
   flex: 0 0 17px;
   width: 17px;
@@ -191,7 +174,6 @@
   accent-color: var(--brand);
   cursor: pointer;
 }
-
 .contact-consent label {
   margin: 0;
   color: var(--muted);
@@ -200,24 +182,19 @@
   line-height: 1.7;
   cursor: pointer;
 }
-
 .contact-consent a {
   color: var(--accent);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
 /* REQUIRED FIELDS */
-
 .contact-required-note {
   margin: .3rem 0 0;
   color: var(--muted);
   font-size: .82rem;
 }
-
 /* SUBMIT BUTTON */
-
 .contact-submit {
   display: flex;
   width: 100%;
@@ -236,33 +213,26 @@
   cursor: pointer;
   transition: filter .2s, transform .2s, opacity .2s;
 }
-
 .contact-submit:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
-
 .contact-submit:disabled {
   opacity: .65;
   cursor: wait;
   transform: none;
 }
-
 /* STATUS */
-
 #form-status {
   min-height: 1.3rem;
   margin: 0;
   font-size: .88rem;
 }
-
 #form-status.err {
   color: var(--err);
   font-weight: 650;
 }
-
 /* SPAM PROTECTION */
-
 .contact-page .hp {
   position: absolute;
   left: -9999px;
@@ -270,47 +240,37 @@
   height: 1px;
   overflow: hidden;
 }
-
 /* RESPONSIVE */
-
 @media (max-width: 600px) {
   .contact-hero {
     padding: 3rem 1rem 2rem;
   }
-
   .contact-hero-description {
     font-size: .94rem;
   }
-
   .contact-content {
     padding: 1.7rem .85rem .5rem;
   }
-
   .contact-card {
     padding: 1.15rem;
     border-radius: 16px;
   }
-
   .contact-form {
     gap: .9rem;
   }
-
   .contact-form input:not([type="checkbox"]),
   .contact-form select {
     min-height: 51px;
     border-radius: 11px;
   }
-
   .contact-form textarea {
     min-height: 190px;
     border-radius: 11px;
   }
-
   .contact-submit {
     min-height: 53px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .contact-page * {
     transition: none !important;
@@ -318,35 +278,26 @@
 }
 </style>
 </head>
-
 <body>
-
 <a class="skip" href="#main">Skip to content</a>
-
 <div id="site-header" data-include="/header.html">
   <noscript>
     <nav class="nojs-nav" aria-label="Primary">
       <a href="/">Home</a>
       <a href="/marketplace">Marketplace</a>
-      <a href="/tools">Tools</a>
+      <a href="/tools">Our Tools</a>
       <a href="/guides">Guides</a>
       <a href="https://maxprohealth.pages.dev" target="_blank" rel="noopener noreferrer">Healthcare</a>
       <a href="/contact">Contact</a>
     </nav>
   </noscript>
 </div>
-
 <main id="main" class="contact-page">
-
   <!-- CONTACT INTRODUCTION -->
-
   <section class="contact-hero">
     <div class="contact-hero-inner">
-
       <p class="contact-eyebrow">MAXPRO LAND</p>
-
       <h1>Send Us an Inquiry</h1>
-
       <p class="contact-hero-description">
         Have a question, feedback, or business inquiry?
         Whether you're interested in digital products, software tools,
@@ -354,115 +305,89 @@
         feel free to contact Maxpro Land. We welcome your message
         and will get back to you by email.
       </p>
-
     </div>
   </section>
-
   <!-- CONTACT FORM -->
-
   <section class="contact-content" aria-label="Contact form">
-
     <div class="contact-card">
-
       <form
         id="contact-form"
         class="contact-form"
         method="post"
         action="/api/contact"
       >
-
         <!-- NAME -->
-
+        <label class="field-label" for="c-name">Full name *</label>
         <input
           type="text"
           id="c-name"
           name="name"
-          placeholder="Full name *"
+          placeholder="Your full name"
           required
           maxlength="100"
           autocomplete="name"
-          aria-label="Full name"
         >
-
         <!-- EMAIL -->
-
+        <label class="field-label" for="c-email">Email address *</label>
         <input
           type="email"
           id="c-email"
           name="email"
-          placeholder="Email address *"
+          placeholder="you@example.com"
           required
           maxlength="200"
           autocomplete="email"
-          aria-label="Email address"
         >
-
         <!-- INQUIRY SUBJECT -->
-
+        <label class="field-label" for="c-subject">Inquiry topic</label>
         <select
           id="c-subject"
           name="subject"
           class="subject-select"
-          aria-label="Select inquiry topic"
         >
-
           <option value="" selected disabled>
             --- Select Inquiry Topic ---
           </option>
-
           <option value="General Inquiry">
             General Inquiry
           </option>
-
           <option value="Digital Products and Software">
             Digital Products and Software
           </option>
-
           <option value="Partnership Opportunity">
             Partnership Opportunity
           </option>
-
           <option value="Product Listing or Recommendation">
             Product Listing or Recommendation
           </option>
-
           <option value="Feedback and Suggestions">
             Feedback and Suggestions
           </option>
-
           <option value="Correction or Report">
             Correction or Report
           </option>
-
           <option value="Technical Issue">
             Technical Issue
           </option>
-
           <option value="Other">
             Other
           </option>
-
         </select>
-
         <!-- MESSAGE -->
-
+        <label class="field-label" for="c-msg">Your message *</label>
         <textarea
           id="c-msg"
           name="message"
-          placeholder="Please tell us how we can help... or Your message... *"
+          placeholder="Please tell us how we can help..."
           rows="8"
           required
           minlength="10"
           maxlength="4000"
-          aria-label="Your message"
         ></textarea>
-
         <div class="contact-message-info">
           <span id="message-count">0/4000 characters</span>
         </div>
-
         <!-- HONEYPOT -->
-
         <div class="hp" aria-hidden="true">
           <label for="c-web">Leave this field empty</label>
           <input
@@ -472,59 +397,44 @@
             autocomplete="off"
           >
         </div>
-
         <!-- PRIVACY CONSENT -->
-
         <div class="contact-consent">
-
           <input
             id="c-consent"
             name="consent"
             type="checkbox"
             required
           >
-
           <label for="c-consent">
             I agree that Maxpro Land may use my details to respond
             to this inquiry, as described in the
             <a href="/privacy-policy">Privacy Policy</a>. *
           </label>
-
         </div>
-
         <p class="contact-required-note">
           * Required fields
         </p>
-
         <!-- SUBMIT -->
-
         <button
           class="contact-submit"
           type="submit"
         >
           Send Inquiry
         </button>
-
         <p
           id="form-status"
           role="status"
           aria-live="polite"
         ></p>
-
       </form>
-
       <noscript>
         <p class="notice">
           The contact form needs JavaScript. Please enable it and reload this page.
         </p>
       </noscript>
-
     </div>
-
   </section>
-
 </main>
-
 <div id="site-footer" data-include="/footer.html">
   <noscript>
     <nav class="nojs-nav" aria-label="Legal">
@@ -534,25 +444,19 @@
     </nav>
   </noscript>
 </div>
-
 <div data-include="/scroll-up.html"></div>
-
 <script>
 /* Contact message character counter */
 (() => {
   const message = document.getElementById('c-msg');
   const counter = document.getElementById('message-count');
-
   if (!message || !counter) return;
-
   const updateCounter = () => {
     counter.textContent = message.value.length + '/4000 characters';
   };
-
   message.addEventListener('input', updateCounter);
   updateCounter();
 })();
 </script>
-
 </body>
 </html>
