@@ -1,5 +1,21 @@
 const PRODUCTS_API = 'https://script.google.com/macros/s/AKfycbz6q24IopFYNRjIOWApchl6G6CZltAXVP_nj3juh5j3VMZ5cdzmSQe7xI-b47_4nSmd/exec';
 
+const FRESH_MS = 300000;
+
+/* Reuses the list saved by /api/products when it is under 5 minutes old. */
+async function loadProducts(requestUrl) {
+  const cached = await caches.default.match(new URL('/api/products', requestUrl).href);
+  if (cached && Date.now() - Number(cached.headers.get('x-cached-at') || 0) < FRESH_MS) {
+    return cached.json();
+  }
+  const response = await fetch(PRODUCTS_API, {
+    headers: { accept: 'application/json' },
+    redirect: 'follow'
+  });
+  if (!response.ok) throw new Error('Products API error: ' + response.status);
+  return response.json();
+}
+
 const clean = value => (value == null ? '' : String(value).trim());
 
 function affiliateUrl(value) {
@@ -51,9 +67,11 @@ function go(location) {
   });
 }
 
-function problem(message) {
-  return new Response(message, {
-    status: 404,
+/* Details go to the Cloudflare log; visitors see a plain message. */
+function problem(detail, status = 502) {
+  console.error(detail);
+  return new Response('This offer is temporarily unavailable. Please try again later.', {
+    status,
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'no-store',
@@ -67,13 +85,7 @@ export async function onRequestGet({ request, params }) {
   const wanted = String(params.slug || '').toLowerCase();
 
   try {
-    const response = await fetch(PRODUCTS_API, {
-      headers: { accept: 'application/json' },
-      redirect: 'follow'
-    });
-    if (!response.ok) return problem('Products API error: ' + response.status);
-
-    const data = await response.json();
+    const data = await loadProducts(request.url);
     if (!Array.isArray(data.products)) return problem('Invalid database response');
 
     const used = new Set();
@@ -100,7 +112,7 @@ export async function onRequestGet({ request, params }) {
       const target = affiliateUrl(source.affiliate_link);
       if (target) return go(target);
 
-      return problem('Affiliate link missing or invalid for: ' + name + ' (check column affiliate_link in the Google Sheet)');
+      return problem('Affiliate link missing or invalid for: ' + name + ' (check column affiliate_link in the Google Sheet)', 404);
     }
   } catch (error) {
     return problem('Redirect error: ' + (error && error.message ? error.message : 'unknown'));
