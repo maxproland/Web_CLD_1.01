@@ -1,11 +1,18 @@
 const UPSTREAM = 'https://script.google.com/macros/s/AKfycbz6q24IopFYNRjIOWApchl6G6CZltAXVP_nj3juh5j3VMZ5cdzmSQe7xI-b47_4nSmd/exec';
 const FRESH_MS = 300000;
 
+/* Browsers keep the list for 60 seconds; the edge copy is kept for a day. */
+function forBrowser(response) {
+  const copy = new Response(response.body, response);
+  copy.headers.set('cache-control', 'public, max-age=60');
+  return copy;
+}
+
 async function refresh(cache, key) {
   const upstream = await fetch(UPSTREAM, { redirect: 'follow' });
   if (!upstream.ok) throw new Error('Upstream error');
   const body = await upstream.text();
-  JSON.parse(body);
+  if (!Array.isArray(JSON.parse(body).products)) throw new Error('Invalid data');
   const response = new Response(body, {
     headers: {
       'content-type': 'application/json; charset=utf-8',
@@ -27,15 +34,15 @@ export async function onRequestGet(context) {
     if (age > FRESH_MS) {
       context.waitUntil(refresh(cache, key).catch(() => {}));
     }
-    return cached;
+    return forBrowser(cached);
   }
 
   try {
-    return await refresh(cache, key);
+    return forBrowser(await refresh(cache, key));
   } catch {
     return new Response('{"products":[]}', {
       status: 502,
-      headers: { 'content-type': 'application/json' }
+      headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }
     });
   }
 }
