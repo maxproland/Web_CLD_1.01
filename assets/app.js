@@ -1,3 +1,4 @@
+
 /* assets/app.js */
 
 /*
@@ -509,6 +510,61 @@
     });
   }
 
+  /* ---------- MARKETPLACE SEO STRUCTURED DATA ---------- */
+
+  function updateMarketplaceStructuredData(products) {
+    const results = doc.getElementById('results');
+    if (!results) return;
+
+    const scripts = doc.querySelectorAll(
+      'script[type="application/ld+json"]'
+    );
+
+    let schemaScript = null;
+    let schema = null;
+
+    for (const script of scripts) {
+      try {
+        const parsed = JSON.parse(script.textContent);
+
+        if (parsed && parsed['@type'] === 'CollectionPage') {
+          schemaScript = script;
+          schema = parsed;
+          break;
+        }
+      } catch {}
+    }
+
+    if (!schemaScript || !schema) return;
+
+    const items = (Array.isArray(products) ? products : [])
+      .filter(product => product && product.name)
+      .map((product, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Thing',
+          name: product.name,
+          ...(product.description
+            ? {description: product.description}
+            : {}),
+          ...(product.category
+            ? {category: product.category}
+            : {})
+        }
+      }));
+
+    schema.mainEntity = {
+      '@type': 'ItemList',
+      name: 'Maxpro Land Marketplace Products',
+      itemListOrder: 'https://schema.org/ItemListUnordered',
+      numberOfItems: items.length,
+      itemListElement: items
+    };
+
+    schemaScript.textContent = JSON.stringify(schema);
+  }
+
   const unique = list =>
     [...new Set(list.filter(Boolean))].sort();
 
@@ -675,6 +731,7 @@
 
     getProducts(list => {
       all = list;
+      updateMarketplaceStructuredData(all);
       buildCategories();
       run();
     }, () => {
