@@ -521,20 +521,26 @@
 
     let schemaScript = null;
     let schema = null;
+    let pageNode = null;
 
     for (const script of scripts) {
       try {
         const parsed = JSON.parse(script.textContent);
+        const nodes = parsed && Array.isArray(parsed['@graph'])
+          ? parsed['@graph'] : [parsed];
+        const page = nodes.find(node =>
+          node && node['@type'] === 'CollectionPage');
 
-        if (parsed && parsed['@type'] === 'CollectionPage') {
+        if (page) {
           schemaScript = script;
           schema = parsed;
+          pageNode = page;
           break;
         }
       } catch {}
     }
 
-    if (!schemaScript || !schema) return;
+    if (!schemaScript || !pageNode) return;
 
     const origin = location.origin || 'https://maxproland.pages.dev';
     const items = (Array.isArray(products) ? products : [])
@@ -556,7 +562,7 @@
         }
       }));
 
-    schema.mainEntity = {
+    pageNode.mainEntity = {
       '@type': 'ItemList',
       name: 'Maxpro Land Marketplace Products',
       itemListOrder: 'https://schema.org/ItemListUnordered',
