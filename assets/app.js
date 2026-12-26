@@ -1,4 +1,3 @@
-
 /* assets/app.js */
 
 /*
@@ -537,14 +536,17 @@
 
     if (!schemaScript || !schema) return;
 
+    const origin = location.origin || 'https://maxproland.pages.dev';
     const items = (Array.isArray(products) ? products : [])
       .filter(product => product && product.name)
       .map((product, index) => ({
         '@type': 'ListItem',
         position: index + 1,
+        url: origin + slugExtension(product),
         item: {
           '@type': 'Thing',
           name: product.name,
+          url: origin + slugExtension(product),
           ...(product.description
             ? {description: product.description}
             : {}),
