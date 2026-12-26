@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Maxpro Land | Discover Useful Digital Products & Tools</title>
+<title>Maxpro Land | Discover Useful Digital Products &amp; Tools</title>
 
 <meta name="description" content="Discover useful software, SaaS, digital products and practical online tools. Curated solutions, clear product information and transparent recommendations.">
 
@@ -18,23 +18,24 @@
 
 <meta property="og:site_name" content="Maxpro Land">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Maxpro Land | Discover Useful Digital Products & Tools">
+<meta property="og:title" content="Maxpro Land | Discover Useful Digital Products &amp; Tools">
 <meta property="og:description" content="Explore carefully curated software, SaaS, digital products and practical online tools with clear information and transparent recommendations.">
 <meta property="og:url" content="https://maxproland.pages.dev/">
 <meta property="og:image" content="https://maxproland.pages.dev/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Maxpro Land - Curated Digital Solutions">
 <meta property="og:locale" content="en_US">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Maxpro Land | Discover Useful Digital Products & Tools">
-<meta name="twitter:description" content="Discover useful software, SaaS, digital products and practical online tools.">
+<meta name="twitter:title" content="Maxpro Land | Discover Useful Digital Products &amp; Tools">
+<meta name="twitter:description" content="Discover useful software, SaaS, digital products and practical online tools. Curated solutions, clear product information and transparent recommendations.">
 <meta name="twitter:image" content="https://maxproland.pages.dev/assets/og-image.png">
 <meta name="twitter:image:alt" content="Maxpro Land - Curated Digital Solutions">
 
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/png" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <script src="/assets/theme-init.js"></script>
@@ -43,10 +44,6 @@
 <link rel="stylesheet" href="/assets/styles.css">
 
 <style>
-/* =========================================
-   HERO LAYOUT
-========================================= */
-
 .hero {
   padding-top: 12px;
 }
@@ -103,10 +100,6 @@
   margin-bottom: 0;
 }
 
-/* =========================================
-   HEALTHCARE GREEN SECTION
-========================================= */
-
 .healthcare-banner {
   background: #edf8f0;
   border: 1px solid #c5e5ce;
@@ -144,10 +137,6 @@
   background: #1e6538;
   border-color: #1e6538;
 }
-
-/* =========================================
-   RESPONSIVE LAYOUT
-========================================= */
 
 @media (max-width: 800px) {
   .hero {
@@ -192,7 +181,10 @@
       "@id": "https://maxproland.pages.dev/#organization",
       "name": "Maxpro Land",
       "url": "https://maxproland.pages.dev/",
-      "logo": "https://maxproland.pages.dev/assets/logo-192.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://maxproland.pages.dev/assets/logo-192.png"
+      },
       "sameAs": ["https://maxprohealth.pages.dev"]
     },
     {
@@ -200,6 +192,8 @@
       "@id": "https://maxproland.pages.dev/#website",
       "name": "Maxpro Land",
       "url": "https://maxproland.pages.dev/",
+      "description": "Discover useful software, SaaS, digital products and practical online tools. Curated solutions, clear product information and transparent recommendations.",
+      "inLanguage": "en",
       "publisher": {
         "@id": "https://maxproland.pages.dev/#organization"
       },
@@ -211,6 +205,20 @@
         },
         "query-input": "required name=search_term_string"
       }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://maxproland.pages.dev/#webpage",
+      "url": "https://maxproland.pages.dev/",
+      "name": "Maxpro Land | Discover Useful Digital Products & Tools",
+      "description": "Discover useful software, SaaS, digital products and practical online tools. Curated solutions, clear product information and transparent recommendations.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://maxproland.pages.dev/#website"
+      },
+      "about": {
+        "@id": "https://maxproland.pages.dev/#organization"
+      }
     }
   ]
 }
@@ -221,7 +229,6 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- GLOBAL HEADER -->
 <div id="site-header" data-include="/header.html">
   <noscript>
     <nav class="nojs-nav" aria-label="Primary navigation">
@@ -235,20 +242,15 @@
   </noscript>
 </div>
 
-<!-- MAIN CONTENT -->
 <main id="main">
 
-  <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-layout">
 
-      <!-- LEFT: MAIN HERO -->
       <div class="hero-main">
         <p class="eyebrow">Discover. Explore. Make Better Choices.</p>
 
-        <h1>
-          Find the Digital Solutions That Move You Forward.
-        </h1>
+        <h1>Find the Digital Solutions That Move You Forward.</h1>
 
         <p class="lead">
           Maxpro Land is your destination for discovering useful digital
@@ -257,91 +259,51 @@
           information and help you make more informed decisions.
         </p>
 
-        <form class="searchrow"
-              role="search"
-              action="/marketplace"
-              method="get">
-
-          <label class="sr" for="hero-q">
-            Search digital products and tools
-          </label>
-
-          <input
-            id="hero-q"
-            name="q"
-            type="search"
-            placeholder="Search software, SaaS, tools and digital products..."
-            autocomplete="off"
-          >
-
-          <button class="btn primary" type="submit">
-            Search
-          </button>
-
+        <form class="searchrow" role="search" action="/marketplace" method="get">
+          <label class="sr" for="hero-q">Search digital products and tools</label>
+          <input id="hero-q" name="q" type="search" placeholder="Search software, SaaS, tools and digital products..." autocomplete="off">
+          <button class="btn primary" type="submit">Search</button>
         </form>
 
         <p class="cta">
-          <a class="btn primary" href="/marketplace">
-            Explore Marketplace
-          </a>
-
-          <a class="btn" href="/tools">
-            Discover Our Tools
-          </a>
+          <a class="btn primary" href="/marketplace">Explore Marketplace</a>
+          <a class="btn" href="/tools">Discover Our Tools</a>
         </p>
-
       </div>
 
-      <!-- RIGHT: ABOUT US CARD -->
       <aside class="hero-about" id="about" aria-labelledby="hero-about-heading">
-
         <p class="eyebrow">About Us</p>
-
-        <h2 id="hero-about-heading">
-          Welcome to Maxpro Land
-        </h2>
-
+        <h2 id="hero-about-heading">Welcome to Maxpro Land</h2>
         <p class="hero-about-intro">
           A curated destination for discovering digital products,
           useful software and practical online solutions.
         </p>
-
         <p>
           Finding suitable solutions among countless digital products,
           platforms and tools can be challenging. Maxpro Land makes
           discovery easier by bringing relevant solutions together
           in one place.
         </p>
-
         <p>
           We focus on thoughtful product curation, clear information
           and helping visitors explore solutions suited to their needs.
           We also develop our own digital tools and utilities to offer
           practical solutions beyond product discovery.
         </p>
-
         <p>
           Whether you are looking for business software, productivity
           tools or useful digital resources, Maxpro Land helps you
           discover more.
         </p>
-
       </aside>
 
     </div>
   </section>
 
-
-  <!-- TWO MAIN PLATFORMS -->
   <section class="wrap sec" aria-labelledby="platforms-heading">
-
     <div>
       <p class="eyebrow">Explore Maxpro Land</p>
-
-      <h2 id="platforms-heading">
-        Two Ways to Discover Digital Solutions
-      </h2>
-
+      <h2 id="platforms-heading">Two Ways to Discover Digital Solutions</h2>
       <p class="lead">
         Explore selected third-party products or discover practical
         digital solutions developed under the Maxpro Land brand.
@@ -349,13 +311,9 @@
     </div>
 
     <div class="grid two">
-
       <article class="card">
-
         <span class="badge partner">Curated Products</span>
-
         <h3>Marketplace</h3>
-
         <p>
           Discover software, SaaS platforms, digital downloads,
           business resources and other useful online solutions.
@@ -363,70 +321,50 @@
           information to help you understand their features,
           usefulness and limitations.
         </p>
-
         <p>
-          <a class="btn" href="/marketplace">
-            Explore the Marketplace
-          </a>
+          <a class="btn" href="/marketplace">Explore the Marketplace</a>
         </p>
-
       </article>
 
       <article class="card own">
-
         <span class="badge brand">Maxpro Land Projects</span>
-
         <h3>Our Tools</h3>
-
         <p>
           Discover digital utilities and solutions developed
           by Maxpro Land, including APIs, online tools,
           converters, automation utilities and other
           practical projects.
         </p>
-
         <p>
-          <a class="btn" href="/tools">
-            Explore Our Tools
-          </a>
+          <a class="btn" href="/tools">Explore Our Tools</a>
         </p>
-
       </article>
-
     </div>
   </section>
 
+  <section class="wrap sec" aria-labelledby="landscape-heading">
+    <p class="eyebrow">The Digital Landscape</p>
+    <h2 id="landscape-heading">How People Discover Digital Products Today</h2>
+    <p class="lead">Online discovery has changed. Search engines, social platforms, creator content, communities and AI assistants all shape how people find software and digital tools. Maxpro Land brings that discovery into one focused place.</p>
+    <div class="grid three">
+      <article class="card">
+        <h3>More Choice, More Noise</h3>
+        <p>New software, platforms and digital products launch every day. Finding relevant solutions now depends on clear presentation as much as on availability.</p>
+      </article>
+      <article class="card">
+        <h3>Specialized and Independent Solutions</h3>
+        <p>Alongside large platforms, smaller specialized tools and independent creators now serve very specific needs, from automation to creative work.</p>
+      </article>
+      <article class="card">
+        <h3>Discovery and Creation Together</h3>
+        <p>Maxpro Land connects third-party products with digital tools we build ourselves, so visitors can explore, and use, practical solutions in one place.</p>
+      </article>
+    </div>
+  </section>
 
-  <!-- DIGITAL LANDSCAPE -->
-<section class="wrap sec" aria-labelledby="landscape-heading">
-<p class="eyebrow">The Digital Landscape</p>
-<h2 id="landscape-heading">How People Discover Digital Products Today</h2>
-<p class="lead">Online discovery has changed. Search engines, social platforms, creator content, communities and AI assistants all shape how people find software and digital tools. Maxpro Land brings that discovery into one focused place.</p>
-<div class="grid three">
-<article class="card">
-<h3>More Choice, More Noise</h3>
-<p>New software, platforms and digital products launch every day. Finding relevant solutions now depends on clear presentation as much as on availability.</p>
-</article>
-<article class="card">
-<h3>Specialized and Independent Solutions</h3>
-<p>Alongside large platforms, smaller specialized tools and independent creators now serve very specific needs, from automation to creative work.</p>
-</article>
-<article class="card">
-<h3>Discovery and Creation Together</h3>
-<p>Maxpro Land connects third-party products with digital tools we build ourselves, so visitors can explore, and use, practical solutions in one place.</p>
-</article>
-</div>
-</section>
-
-<!-- WHY MAXPRO LAND -->
   <section class="wrap sec" aria-labelledby="why-heading">
-
     <p class="eyebrow">Our Approach</p>
-
-    <h2 id="why-heading">
-      A Clearer Way to Discover Digital Products
-    </h2>
-
+    <h2 id="why-heading">A Clearer Way to Discover Digital Products</h2>
     <p class="lead">
       Finding the right digital solution should be easier.
       Our goal is to make product discovery more useful,
@@ -434,62 +372,42 @@
     </p>
 
     <div class="grid three">
-
       <article class="card">
-
         <h3>Thoughtful Curation</h3>
-
         <p>
           We select and present digital products based on
           relevant considerations such as usefulness,
           market relevance, available customer feedback,
           product reputation and overall value.
         </p>
-
       </article>
 
       <article class="card">
-
         <h3>Clear Product Information</h3>
-
         <p>
           We aim to present meaningful product details,
           features, pricing information where available,
           and relevant limitations so visitors can
           better understand what they are considering.
         </p>
-
       </article>
 
       <article class="card">
-
         <h3>Transparent Recommendations</h3>
-
         <p>
           We clearly disclose qualifying affiliate
           relationships and aim to present products
           based on their relevance and usefulness,
           not simply promotional claims.
         </p>
-
       </article>
-
     </div>
-
   </section>
 
-
-  <!-- GUIDES -->
   <section class="wrap sec" aria-labelledby="guides-heading">
-
     <div class="card">
-
       <p class="eyebrow">Make Informed Decisions</p>
-
-      <h2 id="guides-heading">
-        Know What to Look for Before Choosing
-      </h2>
-
+      <h2 id="guides-heading">Know What to Look for Before Choosing</h2>
       <p>
         Choosing digital products involves more than
         comparing features or promotional offers.
@@ -497,104 +415,58 @@
         limitations, suitability and long-term value
         can help you make better decisions.
       </p>
-
       <p>
         Explore our guides for practical information
         and useful considerations when evaluating
         software, SaaS platforms and other digital solutions.
       </p>
-
       <p>
-        <a class="btn primary" href="/guides">
-          Explore Our Guides
-        </a>
+        <a class="btn primary" href="/guides">Explore Our Guides</a>
       </p>
-
     </div>
-
   </section>
 
-
-  <!-- HEALTHCARE DESTINATION -->
-  <section class="wrap sec"
-           aria-labelledby="healthcare-heading">
-
+  <section class="wrap sec" aria-labelledby="healthcare-heading">
     <div class="healthcare-banner">
-
       <div>
-
         <p class="eyebrow">Our Dedicated Healthcare Platform</p>
-
-        <h2 id="healthcare-heading">
-          Looking for Health & Wellness Solutions?
-        </h2>
-
+        <h2 id="healthcare-heading">Looking for Health &amp; Wellness Solutions?</h2>
         <p>
           Explore health and wellness products, resources
           and information through our dedicated
           healthcare-focused platform.
         </p>
-
       </div>
 
       <a class="btn primary"
          href="https://maxprohealth.pages.dev"
          target="_blank"
          rel="noopener noreferrer">
-
-        Visit MaxproHealth &#8599;
-
-        <span class="sr">
-          (opens in a new tab)
-        </span>
-
+        Visit MaxproHealth <span aria-hidden="true">&#8599;</span>
+        <span class="sr">(opens in a new tab)</span>
       </a>
-
     </div>
-
   </section>
 
-
-  <!-- FINAL CTA -->
-  <section class="wrap sec"
-           aria-labelledby="final-cta-heading">
-
+  <section class="wrap sec" aria-labelledby="final-cta-heading">
     <div class="card">
-
       <p class="eyebrow">Start Exploring</p>
-
-      <h2 id="final-cta-heading">
-        Your Next Useful Digital Solution Starts Here.
-      </h2>
-
+      <h2 id="final-cta-heading">Your Next Useful Digital Solution Starts Here.</h2>
       <p>
         Explore our marketplace, discover practical tools
         and find digital resources that can help move
         your projects and ideas forward.
       </p>
-
       <p class="cta">
-
-        <a class="btn primary" href="/marketplace">
-          Explore Marketplace
-        </a>
-
-        <a class="btn" href="/tools">
-          Discover Our Tools
-        </a>
-
+        <a class="btn primary" href="/marketplace">Explore Marketplace</a>
+        <a class="btn" href="/tools">Discover Our Tools</a>
       </p>
-
     </div>
-
   </section>
 
 </main>
 
-
-<!-- GLOBAL FOOTER -->
 <div id="site-footer" data-include="/footer.html">
-
   <noscript>
     <nav class="nojs-nav" aria-label="Legal navigation">
       <a href="/about">About Us</a>
@@ -605,10 +477,8 @@
       <a href="/privacy-policy">Privacy Policy</a>
     </nav>
   </noscript>
-
 </div>
 
-<!-- BACK TO TOP -->
 <div data-include="/scroll-up.html"></div>
 
 </body>
