@@ -56,15 +56,16 @@ function makeSlug(title) {
   return (meaningful.length ? meaningful : words).slice(0, 4).join('-');
 }
 
-function go(location) {
-  return new Response(null, {
-    status: 302,
-    headers: {
-      Location: location,
-      'Cache-Control': 'no-store',
-      'X-Robots-Tag': 'noindex, nofollow'
-    }
-  });
+function go(location, status = 302) {
+  const headers = {
+    Location: location,
+    'Cache-Control': status === 301 ? 'public, max-age=3600' : 'no-store',
+    'X-Robots-Tag': 'noindex, nofollow'
+  };
+  if (status === 301) {
+    headers['X-Content-Type-Options'] = 'nosniff';
+  }
+  return new Response(null, { status, headers });
 }
 
 /* Details go to the Cloudflare log; visitors see a plain message. */
@@ -80,9 +81,21 @@ function problem(detail, status = 502) {
   });
 }
 
+function normalizeSlug(raw) {
+  try {
+    return decodeURIComponent(String(raw || '')).trim().toLowerCase();
+  } catch {
+    return String(raw || '').trim().toLowerCase();
+  }
+}
+
 export async function onRequestGet({ request, params }) {
   const home = new URL('/marketplace', request.url).href;
-  const wanted = String(params.slug || '').toLowerCase();
+  const wanted = normalizeSlug(params.slug);
+
+  if (!wanted) {
+    return go(home, 301);
+  }
 
   try {
     const data = await loadProducts(request.url);
@@ -110,7 +123,7 @@ export async function onRequestGet({ request, params }) {
       if (slug !== wanted) continue;
 
       const target = affiliateUrl(source.affiliate_link);
-      if (target) return go(target);
+      if (target) return go(target, 302);
 
       return problem('Affiliate link missing or invalid for: ' + name + ' (check column affiliate_link in the Google Sheet)', 404);
     }
@@ -118,5 +131,5 @@ export async function onRequestGet({ request, params }) {
     return problem('Redirect error: ' + (error && error.message ? error.message : 'unknown'));
   }
 
-  return go(home);
+  return go(home, 301);
 }
