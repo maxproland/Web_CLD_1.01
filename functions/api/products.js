@@ -17,7 +17,8 @@ async function refresh(cache, key) {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'public, max-age=86400',
-      'x-cached-at': String(Date.now())
+      'x-cached-at': String(Date.now()),
+      'x-robots-tag': 'noindex, nofollow'
     }
   });
   await cache.put(key, response.clone());
@@ -42,7 +43,11 @@ export async function onRequestGet(context) {
   } catch {
     return new Response('{"products":[]}', {
       status: 502,
-      headers: { 'content-type': 'application/json', 'cache-control': 'no-store' }
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'x-robots-tag': 'noindex, nofollow'
+      }
     });
   }
 }
