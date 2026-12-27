@@ -819,6 +819,7 @@
           'Network problem. Please check your connection and try again.';
       }
 
+      window.turnstile?.reset();
       button.disabled = false;
     });
   }
