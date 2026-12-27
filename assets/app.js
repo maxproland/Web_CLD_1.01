@@ -30,13 +30,21 @@
   }
 
   function safeUrl(value) {
+    const text = String(value == null ? '' : value)
+      .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, ' ')
+      .trim();
+    if (!text) return null;
+
+    const found = text.match(/https?:\/\/[^\s"'<>]+/i);
+    let candidate = found ? found[0] : text.split(/\s+/)[0];
+
+    if (!/^https?:\/\//i.test(candidate)) {
+      if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/|\?|#|$)/i.test(candidate)) return null;
+      candidate = 'https://' + candidate;
+    }
+
     try {
-      let text = String(value == null ? '' : value)
-        .replace(/[\u200B-\u200D\uFEFF]/g, '')
-        .trim();
-      if (!text) return null;
-      if (/^www\./i.test(text)) text = 'https://' + text;
-      const url = new URL(text);
+      const url = new URL(candidate);
       return url.protocol === 'https:' ? url.href : null;
     } catch {
       return null;
@@ -555,9 +563,6 @@
           url: origin + slugExtension(product),
           ...(product.description
             ? {description: product.description}
-            : {}),
-          ...(product.category
-            ? {category: product.category}
             : {})
         }
       }));
