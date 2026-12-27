@@ -2,18 +2,24 @@ const PRODUCTS_API = 'https://script.google.com/macros/s/AKfycbz6q24IopFYNRjIOWA
 
 const FRESH_MS = 300000;
 
-/* Reuses the list saved by /api/products when it is under 5 minutes old. */
-async function loadProducts(requestUrl) {
-  const cached = await caches.default.match(new URL('/api/products', requestUrl).href);
-  if (cached && Date.now() - Number(cached.headers.get('x-cached-at') || 0) < FRESH_MS) {
-    return cached.json();
-  }
+async function fetchProducts(cache, key) {
   const response = await fetch(PRODUCTS_API, {
     headers: { accept: 'application/json' },
     redirect: 'follow'
   });
   if (!response.ok) throw new Error('Products API error: ' + response.status);
-  return response.json();
+  const body = await response.text();
+  const data = JSON.parse(body);
+  if (!Array.isArray(data.products)) throw new Error('Invalid database response');
+  await cache.put(key, new Response(body, {
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'public, max-age=86400',
+      'x-cached-at': String(Date.now()),
+      'x-robots-tag': 'noindex, nofollow'
+    }
+  }));
+  return data;
 }
 
 const clean = value => (value == null ? '' : String(value).trim());
@@ -89,7 +95,32 @@ function normalizeSlug(raw) {
   }
 }
 
-export async function onRequestGet({ request, params }) {
+function findProduct(data, wanted) {
+  const used = new Set();
+  for (const row of data.products) {
+    const source = {};
+    Object.entries(row || {}).forEach(([key, value]) => {
+      source[key.trim()] = value;
+    });
+
+    const name = clean(source.name_post);
+    const status = clean(source.status).toLowerCase();
+    if (!name || status !== 'live') continue;
+
+    const base = makeSlug(name);
+    if (!base) continue;
+
+    let slug = base;
+    let suffix = 2;
+    while (used.has(slug)) slug = base + '-' + suffix++;
+    used.add(slug);
+
+    if (slug === wanted) return { name, target: affiliateUrl(source.affiliate_link) };
+  }
+  return null;
+}
+
+export async function onRequestGet({ request, params, waitUntil }) {
   const home = new URL('/marketplace', request.url).href;
   const wanted = normalizeSlug(params.slug);
 
@@ -98,34 +129,28 @@ export async function onRequestGet({ request, params }) {
   }
 
   try {
-    const data = await loadProducts(request.url);
-    if (!Array.isArray(data.products)) return problem('Invalid database response');
+    const cache = caches.default;
+    const key = new URL('/api/products', request.url).href;
+    const cached = await cache.match(key);
+    let product = null;
 
-    const used = new Set();
-    for (const row of data.products) {
-      const source = {};
-      Object.entries(row || {}).forEach(([key, value]) => {
-        source[key.trim()] = value;
-      });
+    /* Answer from the saved list at once; refresh an old list in the background. */
+    if (cached) {
+      const age = Date.now() - Number(cached.headers.get('x-cached-at') || 0);
+      product = findProduct(await cached.json(), wanted);
+      if (product && product.target && age > FRESH_MS) {
+        waitUntil(fetchProducts(cache, key).catch(error => console.error(error)));
+      }
+    }
 
-      const name = clean(source.name_post);
-      const status = clean(source.status).toLowerCase();
-      if (!name || status !== 'live') continue;
+    /* No saved list, or the product or its link is not in it: ask the Sheet. */
+    if (!product || !product.target) {
+      product = findProduct(await fetchProducts(cache, key), wanted);
+    }
 
-      const base = makeSlug(name);
-      if (!base) continue;
-
-      let slug = base;
-      let suffix = 2;
-      while (used.has(slug)) slug = base + '-' + suffix++;
-      used.add(slug);
-
-      if (slug !== wanted) continue;
-
-      const target = affiliateUrl(source.affiliate_link);
-      if (target) return go(target, 302);
-
-      return problem('Affiliate link missing or invalid for: ' + name + ' (check column affiliate_link in the Google Sheet)', 404);
+    if (product) {
+      if (product.target) return go(product.target, 302);
+      return problem('Affiliate link missing or invalid for: ' + product.name + ' (check column affiliate_link in the Google Sheet)', 404);
     }
   } catch (error) {
     return problem('Redirect error: ' + (error && error.message ? error.message : 'unknown'));
