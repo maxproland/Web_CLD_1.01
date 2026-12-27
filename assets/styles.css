@@ -145,6 +145,13 @@ main { min-height: 60vh; padding-bottom: 3rem; }
   .brand-name { display: inline; }
 }
 
+/* Narrow desktop: keep the menu clear of the site name */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .bar { grid-template-columns: auto minmax(0, 1fr); }
+  .nav,
+  .nav.open { justify-content: flex-end; }
+}
+
 /* ---------- Forms and buttons ---------- */
 input, select, textarea {
   font: inherit;
