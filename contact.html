@@ -150,8 +150,22 @@
   height: 55px;
 }
 /* SUBJECT */
-.contact-form .subject-select {
-  appearance: auto;
+.contact-form select.subject-select[name] {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 3.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231668b0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 22px;
+}
+:root[data-theme="dark"] .contact-form select.subject-select[name] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cc0ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+[dir="rtl"] .contact-form select.subject-select[name] {
+  padding-right: 1rem;
+  padding-left: 3.5rem;
+  background-position: left 1.1rem center;
 }
 /* MESSAGE COUNTER */
 .contact-message-info {
