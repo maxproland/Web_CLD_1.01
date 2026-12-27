@@ -136,6 +136,29 @@ export async function onRequest({ request, env }) {
   if (message.length < 10) return json({ ok: false, error: 'Please write a message of at least 10 characters.' }, 400);
   if (data.consent !== true) return json({ ok: false, error: 'Please accept the privacy notice to continue.' }, 400);
 
+  /* Turnstile bot check: the token is verified by Cloudflare and works only once. */
+  if (!env.TURNSTILE_SECRET_KEY) {
+    return json({ ok: false, error: 'The contact form is not available yet. Please try again later.' }, 503);
+  }
+  const token = String(data['cf-turnstile-response'] ?? '');
+  let human = false;
+  if (token && token.length <= 2048) {
+    try {
+      const check = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method: 'POST',
+        body: new URLSearchParams({
+          secret: env.TURNSTILE_SECRET_KEY,
+          response: token,
+          remoteip: request.headers.get('cf-connecting-ip') || '',
+        }),
+      });
+      human = (await check.json()).success === true;
+    } catch (error) {
+      console.error('turnstile check failed:', error && error.message);
+    }
+  }
+  if (!human) return json({ ok: false, error: 'Verification failed. Please complete the check and try again.' }, 403);
+
   try {
     await sendMail({
       host: env.SMTP_HOST || 'smtp.gmail.com',
